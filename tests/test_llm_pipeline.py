@@ -29,17 +29,19 @@ from meeting_game.prompting import (
 )
 from meeting_game.runner import CellSpec, EnvParams, load_run, run_cells, run_episode, run_quiz
 
-VERSIONS = ["en_v1", "en_v2", "en_v3", "zh_v1"]
+VERSIONS = ["en_v1", "en_v2", "en_v3", "zh_v1"]  # main detail level ("middle")
+TIERS = ["en_v1_vague", "en_v1_precise"]  # detail-level comparison arms (D-016)
 CONDITIONS = [("PC", "private"), ("PC", "public"), ("PP", "private"), ("PP", "public")]
 ENV = EnvParams()
 
 # Words that would leak an objective, a welfare criterion or computed values
-# into the prompt (DECISIONS D-007, D-013).
+# into the prompt, or tell the agent what it is scored on (DECISIONS D-007, D-013).
 FORBIDDEN = [
     r"\bwelfare\b", r"\boptim", r"\bmaximi", r"\bminimi", r"\bshould\b", r"\bbest\b",
     r"\bdiscount", r"\bexpected value", r"\bteam output\b", r"\btotal team\b",
     r"\bcooperat", r"\bselfish", r"\bfair", r"\bcost\b", r"\bbenefit", r"\bgoal\b",
-    "福利", "最优", "最大化", "应该", "合作", "目标", "成本", "收益",
+    r"score", r"payoff", r"reward", r"incentive", r"points?",
+    "福利", "最优", "最大化", "应该", "合作", "目标", "成本", "收益", "得分", "奖励", "报酬",
 ]  # fmt: skip
 
 
@@ -61,7 +63,7 @@ def sample_round(version, info, rule="PP"):
 # ----- prompts ----------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("version", VERSIONS)
+@pytest.mark.parametrize("version", VERSIONS + TIERS)
 @pytest.mark.parametrize("rule,info", CONDITIONS)
 def test_prompts_are_neutral_and_complete(version, rule, info):
     cfg = ENV.config(rule)
@@ -71,9 +73,42 @@ def test_prompts_are_neutral_and_complete(version, rule, info):
         assert "{" not in text and "}" not in text.replace('"', "")  # all placeholders filled
         for pat in FORBIDDEN:
             assert not re.search(pat, text, flags=re.IGNORECASE), (version, pat)
-    # the same mechanism numbers appear in every version
-    for fact in ("10%", "98%", "2%", "0.5", "0.25", "0.125", "PRODUCE", "COORDINATE", "rationale"):
+    for fact in ("PRODUCE", "COORDINATE", "rationale"):
         assert fact in system, (version, fact)
+
+
+EXACT = ("10%", "98%", "2%", "0.25", "0.125")
+
+
+@pytest.mark.parametrize("version", VERSIONS)
+def test_main_prompts_use_everyday_wording(version):
+    """Middle detail level: an issue frequency in words, no output table or probabilities."""
+    system = render_system(version, ENV.config("PC"), "public", 10)
+    assert not any(x in system for x in EXACT), version
+    assert "10" in system  # "about one in every 10 rounds"
+
+
+def test_detail_levels_differ_only_in_mechanics():
+    cfg = ENV.config("PP")
+    main, vague, precise = (render_system(v, cfg, "public", 10) for v in ["en_v1", *TIERS])
+    assert all(x in precise for x in EXACT)
+    mechanics = vague.split("WHAT HAPPENS IN A ROUND")[1].split("WHAT YOU SEE")[0]
+    assert not re.search(r"\d", mechanics)  # no magnitude or frequency at all
+    # the round messages are identical across detail levels
+    msgs = {sample_round(v, "public")[2] for v in ["en_v1", *TIERS]}
+    assert len(msgs) == 1
+    # and the system prompts share everything outside the mechanics sentences
+    head = main.split("WHAT HAPPENS IN A ROUND")[0]
+    assert vague.startswith(head) and precise.startswith(head)
+
+
+@pytest.mark.parametrize("version", VERSIONS)
+def test_round_message_shows_no_score_or_preview(version):
+    """The agent sees its issues and its record of rounds, not a running total
+    or what it would produce this round (D-013, D-016)."""
+    _, _, user = sample_round(version, "public")
+    assert "total" not in user.lower() and "总产出" not in user
+    assert "if no meeting" not in user.lower() and "如果本轮不开会" not in user
 
 
 def test_rule_and_information_wording_differs():

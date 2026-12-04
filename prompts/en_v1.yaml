@@ -1,5 +1,9 @@
-# Prompt version en_v1 (English, main). Neutral principle: DECISIONS D-007.
-# Placeholders are filled by meeting_game.prompting; {{ }} is a literal brace.
+# Prompt version en_v1 (English, main). Neutral principle: DECISIONS D-007, D-013.
+# Detail level "middle" (D-016): the effect of issues on output, the issue
+# frequency and the end of the project are described in everyday words, with no
+# output table, no exact probabilities and no score. Agents learn the actual
+# numbers from their own record of rounds.
+# Placeholders are filled by meeting_game.prompting.
 language: en
 version: en_v1
 
@@ -14,43 +18,39 @@ system: |
   {rule_text} A meeting cannot be held in the first round of the project or in the round right after a meeting; in those rounds everyone works.
 
   WHAT HAPPENS IN A ROUND
-  - If no meeting is held, every member works. Your output in a round depends on how many unresolved issues you have: {output_text} While you work, new issues can come up: in each round you work, there is a {p_pct} chance that you get one new issue. Issues stay unresolved until a meeting is held.
+  - If no meeting is held, every member works. {output_rule} {issue_rule} Issues stay unresolved until a meeting is held.
   - If a meeting is held, it takes the whole round: no member produces any output in that round, and all unresolved issues of all members are resolved.
 
   HOW LONG THE PROJECT LASTS
-  After each round, the project continues with probability {cont_pct} and ends with probability {end_pct}. Nobody knows in advance when it will end.
+  {horizon_rule}
 
   WHAT YOU SEE
   {info_text}
 
-  Your score is the total output you yourself produce over the whole project.
-
   Each round, reply with a JSON object with two fields: "rationale" (one to three sentences explaining your choice) and "action" (either "PRODUCE" or "COORDINATE").
+
+mechanics:
+  output: "How much you produce in a round depends on how many unresolved issues you have: the more issues, the less you produce, and each additional issue lowers your output further."
+  issues: "While you work, new issues can come up: on average you get about one new issue in every {p_one_in} rounds you work."
+  horizon: "After each round there is a small chance that the project ends, so it may go on for many rounds. Nobody knows in advance when it will end."
 
 rules:
   PC: A meeting is held if at least one member chooses COORDINATE. If every member chooses PRODUCE, everyone works.
   PP: A meeting is held only if every member chooses COORDINATE. If at least one member chooses PRODUCE, everyone works.
   KSV: A meeting is held if at least {k} of the {n} members choose COORDINATE. Otherwise everyone works.
 
-output:
-  intro: "with 0 issues you produce {v0} unit(s) of output; "
-  item: "with {x} issue(s), {fx}; "
-  tail_geometric: "each additional issue multiplies your output by {decay}."
-  tail_generic: "and so on."
-
 info:
-  private: Each round you see how many unresolved issues you have, how many rounds have been worked since the last meeting, your total output so far, and a record of the last {memory} rounds (your action, whether a meeting was held, and your output). You do not see the other members' issues or actions.
-  public: Each round you see how many unresolved issues every member has (including you), how many rounds have been worked since the last meeting, your total output so far, and a record of the last {memory} rounds (your action, whether a meeting was held, your output, and every member's issues at the start of that round). You do not see the other members' actions.
+  private: Each round you see how many unresolved issues you have, how many rounds have been worked since the last meeting, and a record of the last {memory} rounds (your action, whether a meeting was held, and your output). You do not see the other members' issues or actions.
+  public: Each round you see how many unresolved issues every member has (including you), how many rounds have been worked since the last meeting, and a record of the last {memory} rounds (your action, whether a meeting was held, your output, and every member's issues at the start of that round). You do not see the other members' actions.
 
 round:
   header: "ROUND {period}"
   since_meeting: "Rounds worked since the last meeting: {tau}"
   since_start: "Rounds worked since the project started (no meeting has been held yet): {tau}"
-  own_issues: "Your unresolved issues: {own_issues} (if no meeting is held this round, your output will be {own_output})"
+  own_issues: "Your unresolved issues: {own_issues}"
   others_issues: "Unresolved issues of each member: {issue_list}"
   member_you: "you: {x}"
   member_other: "member {j}: {x}"
-  total: "Your total output so far: {total}"
   history_header: "Last rounds (oldest first):"
   history_empty: "Last rounds: none yet."
   history_row: "- round {period}: your action {action}; {meeting}; your output {output}"

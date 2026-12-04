@@ -1,10 +1,14 @@
 """Prompt templates (prompts/*.yaml), agent observations and rendering (Phase 1.4).
 
 The system prompt states the mechanism only: actions, aggregation rule, what a
-round does, issue probability, productivity, continuation probability, what
-the agent sees, and that its score is its own output. It never states an
-objective to maximize, team welfare, optimal play, or computed values
-(DECISIONS D-007, D-013).
+round does, how issues affect output, how often issues arise, how the project
+ends, and what the agent sees. It never states a score, an objective, team
+welfare, optimal play, or computed values (DECISIONS D-007, D-013).
+
+How precisely the mechanics are described is the template's "detail level"
+(D-016): the main versions use everyday words ("middle"); en_v1_vague and
+en_v1_precise are the comparison arms. A template may "extend" another one and
+override only some of its sections.
 """
 
 from __future__ import annotations
@@ -52,6 +56,10 @@ def load_template(version: str) -> dict:
     path = PROMPT_DIR / f"{version}.yaml"
     with path.open(encoding="utf-8") as f:
         t = yaml.safe_load(f)
+    if "extends" in t:
+        merged = dict(load_template(t.pop("extends")))
+        merged.update(t)
+        t = merged
     if t.get("version") != version:
         raise ValueError(f"{path} declares version {t.get('version')!r}")
     return t
@@ -83,8 +91,9 @@ def rule_key(rule: Rule) -> str:
     return "KSV"
 
 
-def _output_text(t: dict, config: GameConfig, member: int) -> str:
-    o = t["output"]
+def _output_table(t: dict, config: GameConfig, member: int) -> str:
+    """Exact output by number of issues (precise detail level only)."""
+    o = t["output_table"]
     f = lambda x: float(  # noqa: E731
         config.productivity(np.eye(config.n, dtype=int)[member] * x)[member]
     )
@@ -107,13 +116,20 @@ def render_system(
     t = load_template(version)
     p = float(config.arrivals.marginal(config.n)[member])
     rule_text = t["rules"][rule_key(config.rule)].format(k=config.rule.k, n=config.n)
+    values = dict(
+        p_pct=pct(p),
+        p_one_in=str(round(1 / p)) if p > 0 else "never",
+        cont_pct=pct(config.delta),
+        end_pct=pct(1 - config.delta),
+        output_table=_output_table(t, config, member) if "output_table" in t else "",
+    )
+    mech = {k: v.format(**values) for k, v in t["mechanics"].items()}
     return t["system"].format(
         n=config.n,
         rule_text=rule_text,
-        output_text=_output_text(t, config, member),
-        p_pct=pct(p),
-        cont_pct=pct(config.delta),
-        end_pct=pct(1 - config.delta),
+        output_rule=mech["output"],
+        issue_rule=mech["issues"],
+        horizon_rule=mech["horizon"],
         info_text=t["info"][info].format(memory=memory),
     ).strip()
 
@@ -132,16 +148,17 @@ class HistoryItem:
 
 @dataclass(frozen=True)
 class Observation:
-    """Everything one member sees at the start of a round."""
+    """One member's view at the start of a round (plus two fields that are
+    computed for analysis but not rendered)."""
 
     member: int
     period: int
     tau: int
     met_before: bool
     own_issues: int
-    own_output_if_work: float
+    own_output_if_work: float  # kept for analysis; not shown to the agent (D-016)
     issues: tuple[int, ...] | None  # public only
-    total_output: float
+    total_output: float  # kept for analysis; not shown to the agent (D-013)
     history: tuple[HistoryItem, ...]
 
 
@@ -193,11 +210,10 @@ def render_round(version: str, obs: Observation) -> str:
     lines = [
         r["header"].format(period=obs.period),
         since.format(tau=obs.tau),
-        r["own_issues"].format(own_issues=obs.own_issues, own_output=num(obs.own_output_if_work)),
+        r["own_issues"].format(own_issues=obs.own_issues),
     ]
     if obs.issues is not None:
         lines.append(r["others_issues"].format(issue_list=_issue_list(r, obs.issues, obs.member)))
-    lines.append(r["total"].format(total=num(obs.total_output)))
     if obs.history:
         lines.append(r["history_header"])
         for h in obs.history:

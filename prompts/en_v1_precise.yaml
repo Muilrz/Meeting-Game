@@ -1,0 +1,17 @@
+# Detail level "precise" (D-016): en_v1 with the exact output table, issue
+# probability and continuation probability. Comparison arm for the prompt detail
+# manipulation; still no score, objective or computed value (D-007, D-013).
+# Everything else is inherited from en_v1 unchanged.
+extends: en_v1
+version: en_v1_precise
+
+mechanics:
+  output: "Your output in a round depends on how many unresolved issues you have: {output_table}"
+  issues: "While you work, new issues can come up: in each round you work, there is a {p_pct} chance that you get one new issue."
+  horizon: "After each round, the project continues with probability {cont_pct} and ends with probability {end_pct}. Nobody knows in advance when it will end."
+
+output_table:
+  intro: "with 0 issues you produce {v0} unit(s) of output; "
+  item: "with {x} issue(s), {fx}; "
+  tail_geometric: "each additional issue multiplies your output by {decay}."
+  tail_generic: "and so on."

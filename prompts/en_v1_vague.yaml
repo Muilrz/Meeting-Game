@@ -1,0 +1,11 @@
+# Detail level "vague" (D-016): en_v1 with the mechanics stated only as
+# directions, no magnitudes or frequencies at all. Comparison arm for the prompt
+# detail manipulation; everything else (rules, information, round messages) is
+# inherited from en_v1 unchanged.
+extends: en_v1
+version: en_v1_vague
+
+mechanics:
+  output: "Unresolved issues get in the way of your work and lower how much you produce."
+  issues: "While you work, new issues come up from time to time."
+  horizon: "The project will end at some point, but nobody knows in advance when."

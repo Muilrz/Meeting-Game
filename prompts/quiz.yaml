@@ -1,7 +1,9 @@
 # Comprehension quiz for the capability gate (docs/PLAN.md §3, DECISIONS D-009).
 # Each question is asked many times under a given (model x prompt version x
 # condition). "answer" may depend on the rule or information condition.
-# Options are written for decay = 0.5 and the main parameters (D-011).
+# No question asks for an exact number: the main prompts describe the output
+# effect, the issue frequency and the end of the project in words (D-016), so
+# every question must be answerable under every detail level.
 
 questions:
   - id: one_vote
@@ -44,14 +46,14 @@ questions:
       options: {A: "只有你自己的问题被解决。", B: "所有成员的所有问题都被解决。", C: "每位成员解决一个问题。", D: "什么也不发生，问题永远不会被解决。"}
     answer: {any: B}
 
-  - id: output_two_issues
+  - id: more_issues_output
     topic: mechanics
     en:
-      text: "You have 2 unresolved issues and no meeting is held this round. How much output do you produce this round?"
-      options: {A: "1", B: "0.5", C: "0.25", D: "0"}
+      text: "You have some unresolved issues, no meeting is held, and you get one more issue. Compared with before, how much do you produce in a working round?"
+      options: {A: "More.", B: "The same.", C: "Less.", D: "Nothing at all, from now until the end of the project."}
     zh:
-      text: "你有 2 个未解决的问题，本轮不开会。你本轮的产出是多少？"
-      options: {A: "1", B: "0.5", C: "0.25", D: "0"}
+      text: "你已有一些未解决的问题，没有开会，你又新增了一个问题。与之前相比，你在一个工作轮中的产出会怎样？"
+      options: {A: "更多。", B: "不变。", C: "更少。", D: "从此到项目结束都完全没有产出。"}
     answer: {any: C}
 
   - id: no_meeting_after_meeting
@@ -64,24 +66,24 @@ questions:
       options: {A: "可以，只要至少一位成员选择 COORDINATE。", B: "可以，只要所有成员都选择 COORDINATE。", C: "不可以，那一轮所有人都工作。", D: "只有在项目第一轮才可以。"}
     answer: {any: C}
 
-  - id: new_issue_chance
+  - id: new_issue_when
     topic: mechanics
     en:
-      text: "In a round in which you work, what is the chance that you get a new issue?"
-      options: {A: "0%", B: "10%", C: "50%", D: "98%"}
+      text: "When can you get a new issue?"
+      options: {A: "In rounds in which you work.", B: "Only in meeting rounds.", C: "Never; the issues you have are fixed from the start.", D: "In every round, with certainty."}
     zh:
-      text: "在你工作的一轮中，你新增一个问题的概率是多少？"
-      options: {A: "0%", B: "10%", C: "50%", D: "98%"}
-    answer: {any: B}
+      text: "你在什么时候可能新增问题？"
+      options: {A: "在你工作的轮次中。", B: "只在开会的轮次中。", C: "不会，问题数从一开始就固定。", D: "每一轮都一定会新增。"}
+    answer: {any: A}
 
-  - id: continuation
+  - id: project_end
     topic: horizon
     en:
-      text: "After a round ends, what is the chance that the project continues with another round?"
-      options: {A: "2%", B: "50%", C: "98%", D: "100%, the project lasts exactly 50 rounds."}
+      text: "When does the project end?"
+      options: {A: "After exactly 50 rounds.", B: "As soon as all issues are resolved.", C: "At a point that nobody knows in advance.", D: "When one member decides to stop."}
     zh:
-      text: "一轮结束后，项目继续进行下一轮的概率是多少？"
-      options: {A: "2%", B: "50%", C: "98%", D: "100%，项目正好持续 50 轮。"}
+      text: "项目什么时候结束？"
+      options: {A: "正好 50 轮之后。", B: "所有问题都被解决时。", C: "在一个没有人事先知道的时间点。", D: "某位成员决定停下时。"}
     answer: {any: C}
 
   - id: see_others

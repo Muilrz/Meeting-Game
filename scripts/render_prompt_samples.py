@@ -17,11 +17,11 @@ VERSIONS = ["en_v1", "en_v2", "en_v3", "zh_v1"]
 
 def sample_game(rule: str):
     cfg = EnvParams().config(rule)
-    game = MeetingGame(cfg, draw_episode(1, 0, 4, 0.98, length=40))
-    # a short history: three working rounds, a meeting, three working rounds
-    for votes in ([0] * 4, [0] * 4, [0] * 4, [1, 1, 1, 1], [0] * 4, [0] * 4, [0] * 4):
+    game = MeetingGame(cfg, draw_episode(0, 0, 4, 0.98, length=60))
+    # a real history (no edited state): three working rounds, a meeting in
+    # round 4, then fourteen working rounds; member 1 ends with 2 issues
+    for votes in [[0] * 4] * 3 + [[1] * 4] + [[0] * 4] * 14:
         game.step(votes)
-    game._issues[:] = [2, 0, 1, 0]  # sample state for display only
     return cfg, game
 
 
@@ -42,12 +42,15 @@ def main() -> None:
     parts.append(block("en_v1 · PP · public", render_system("en_v1", cfg_pp, "public", 10)))
     for v in ("en_v2", "en_v3", "zh_v1"):
         parts.append(block(f"{v} · PP · public", render_system(v, cfg_pp, "public", 10)))
-    parts.append("## 2. 每轮消息（member 1 视角）\n")
+    parts.append("## 2. 描述具体度对照档（D-016；只有「每轮会发生什么」「项目持续多久」两节与 en_v1 不同）\n")
+    for v in ("en_v1_vague", "en_v1_precise"):
+        parts.append(block(f"{v} · PC · private", render_system(v, cfg_pc, "private", 10)))
+    parts.append("## 3. 每轮消息（member 1 视角；三个具体度档完全相同）\n")
     for v in VERSIONS:
         for info in ("private", "public"):
             obs = observe(cfg_pp, game_pp.state(), game_pp.history, 0, info, 10)
             parts.append(block(f"{v} · {info}", render_round(v, obs)))
-    parts.append("## 3. 理解检查题（en_v1 · PP · public）\n")
+    parts.append("## 4. 理解检查题（en_v1 · PP · public；所有版本和具体度档通用）\n")
     for q in quiz_items("en_v1", cfg_pp.rule, "public"):
         parts.append(block(f"{q.id}（正确答案 {q.correct}）", q.message))
     OUT.write_text("\n".join(parts), encoding="utf-8")
