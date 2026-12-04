@@ -43,7 +43,7 @@
 | 步骤 | 内容 | 验收物 | 计划时间 | 状态 |
 |---|---|---|---|---|
 | 1.0 工程底座 | 目录、uv 环境、README / PLAN / DECISIONS、`.gitignore`、`.env.example` | 一条命令装好环境；推送到 GitHub | 第 1 周 | ✅ |
-| 1.1 环境 | Meeting Game：状态 `(x, τ)`、Bernoulli issue 到达、统一触发规则 `Y=C ⇔ [τ≥m ∧ #C≥K] ∨ [τ≥M]`（覆盖 PC/PP/K-out-of-S/FI/HS/PC-C_min/PP-C_max）、两种生产函数、随机结束、共同随机数 | `docs/phase1/env-spec.md` + 单元测试 | 第 1 周 | ✅ |
+| 1.1 环境 | Meeting Game：状态 `(x, τ)`、Bernoulli issue 到达、统一触发规则 `Y=C ⇔ [τ≥m ∧ #C≥K] ∨ [τ≥M]`（覆盖 PC/PP/K-out-of-S/FI/HS/PC-C_min/PP-C_max）、多种生产函数（主实验几何型，另有二元 / 阈值 / 线性 / 查表型）、随机结束、共同随机数 | `docs/phase1/env-spec.md` + 单元测试 | 第 1 周 | ✅ |
 | 1.2 Benchmark | ① 复现 Roels & Corbett：`V^PC/V^FB ≥ 1/(1+δ)`、`V^PP/V^FB ≥ 1−δ²`、Table 6 FI≈76%；② 渐进型下的社会最优；③ 个体理性均衡（迭代最优反应；private 信息用信念近似） | 复现测试全部通过；benchmark 说明文档；参数校准结果 | 第 1 周 | ✅ |
 | 1.3 反事实价值 | 任意状态下 P/C 的个人值差 Δπ、团队值差 ΔW（含延续价值）；定义误协调 / 漏协调 | 与 DP 交叉验证的测试 | 第 1 周 | ⏳ |
 | 1.4 LLM 框架 | 供应商无关调用层；每轮 4 个 agent 独立调用；规则理解检查题；完整日志（模型快照 ID、effort、原始请求/响应、token 用量）；缓存、重试、并发 | `docs/phase1/prompt-design.md` + `prompts/` 下各版本 | 第 2 周 | ⏳ |

@@ -55,6 +55,8 @@ Y = C  ⇔  τ ≥ 1  ∧  ( [ τ ≥ m  ∧  #{i ∈ S : a_i = C} ≥ K ]  ∨ 
 | HS_j-Cmin(T) | C ⇔ τ ≥ T−1 且 a_j = C | S={j}, K=1, m=T−1 |
 | HS_j-Cmax(T) | P ⇔ τ < T−1 且 a_j = P | S={j}, K=1, M=T−1 |
 
+规则另有向量化版本 `coordinate_many` 和 `tau_relevant`（规则用到的最大 τ 阈值），供 DP 使用，测试中逐项验证与 `coordinate` 一致（1.2 新增）。
+
 注意 PP 容易写反：R&C 式 (2) 定义的是「何时生产」。所有规则都满足 R&C 的单调性：更多人选 C、或 τ 更大，都不会把 C 变成 P（测试中逐一验证）。
 
 ---
@@ -68,7 +70,8 @@ Y = C  ⇔  τ ≥ 1  ∧  ( [ τ ≥ m  ∧  #{i ∈ S : a_i = C} ≥ K ]  ∨ 
 | `Binary(v, base=0)` | `v` 若 x=0，否则 `base` | R&C Assumption 1(ii)（base=0）与 Appendix B（base>0）；复现文献 |
 | `Threshold(v, tolerance)` | `v` 若 x ≤ tolerance，否则 0 | R&C Table 6 中「能容忍若干 issue」的变体 |
 | `Linear(v, zero_at)` | `v·max(0, 1 − x/zero_at)` | R&C Table 6 中线性递减的变体 |
-| **`Geometric(v, decay)`** | `v·decay^x` | **主实验**（D-002），暂定 `decay = 0.5` |
+| **`Geometric(v, decay)`** | `v·decay^x` | **主实验**（D-002），`decay = 0.5`（D-011 校准） |
+| `Tabular(values)` | 查表：`values[min(x, len−1)]` | 任意递减形状；复现 R&C Table 6 的「λ·v + (1−λ)·线性」组合形式（1.2 新增） |
 
 参数可以是标量（同质）或长度为 n 的数组（异质）。代码里几何衰减的参数叫 `decay`，避免和 R&C Table 6 里表示容忍度的 θ 混淆；PLAN / DECISIONS 中写的 θ 即 `decay`。
 
@@ -80,6 +83,9 @@ Y = C  ⇔  τ ≥ 1  ∧  ( [ τ ≥ m  ∧  #{i ∈ S : a_i = C} ≥ K ]  ∨ 
 |---|---|---|
 | `Independent(p)` | 每个生产期，成员 i 独立地以概率 `p_i` 新增 1 个 issue（R&C Assumption 1(i)：每期至多 1 个） | 主实验，`p_i = 0.1`（暂定） |
 | `PerfectlyCorrelated(p)` | 每个生产期，以概率 p 所有人同时各新增 1 个 issue | 复现 R&C Table 6 / Proposition 6 |
+| `Joint(vectors, probs)` | 任意给定的 0/1 到达向量联合分布 | 复现 R&C Table 6 的不完全相关、不对称情形（1.2 新增） |
+
+每个到达过程都提供 `patterns(n)`，列出全部可能的到达向量及其概率，供 DP 使用（1.2 新增）。
 
 ---
 
