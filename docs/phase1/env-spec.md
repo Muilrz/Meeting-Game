@@ -75,7 +75,7 @@ Y = C  ⇔  τ ≥ 1  ∧  ( [ τ ≥ m  ∧  #{i ∈ S : a_i = C} ≥ K ]  ∨ 
 | **`Geometric(v, decay)`** | `v·decay^x` | **主实验**（D-002），`decay = 0.5`（D-011 校准） |
 | `Tabular(values)` | 查表：`values[min(x, len−1)]` | 任意递减形状；复现 R&C Table 6 的形式：x ≤ θ 时为 `λ·v + (1−λ)·2v(θ+1−x)/(θ+2)`，x > θ 时为 0（1.2 新增） |
 
-参数可以是标量（同质）或长度为 n 的数组（异质）。代码里几何衰减的参数叫 `decay`，避免和 R&C Table 6 里表示容忍度的 θ 混淆；PLAN / DECISIONS 中写的 θ 即 `decay`。
+参数可以是标量（同质）或长度为 n 的数组（异质）。代码里几何衰减的参数叫 `decay`，避免和 R&C Table 6 里表示容忍度的 θ 混淆；PLAN / DECISIONS 中写作 d（`f = v·d^x`）。
 
 ---
 
