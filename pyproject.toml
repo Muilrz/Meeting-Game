@@ -1,0 +1,31 @@
+[project]
+name = "meeting-game"
+version = "0.1.0"
+description = "LLM multi-agent Meeting Game experiments: behavior discovery, structural estimation, scheduling optimization"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "statsmodels>=0.14",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+    "pydantic>=2.7",
+    "openai>=1.40",
+    "python-dotenv>=1.0",
+    "tqdm>=4.66",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meeting_game"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
