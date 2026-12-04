@@ -14,6 +14,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
+import numpy as np
+
 ALL: Literal["all"] = "all"
 
 
@@ -72,6 +74,27 @@ class Rule:
             return False
         idx = range(len(votes)) if self.voters is None else self.voters
         return sum(bool(votes[i]) for i in idx) >= needed
+
+    def coordinate_many(self, votes: np.ndarray, tau: np.ndarray) -> np.ndarray:
+        """Vectorized ``coordinate``: ``votes`` has shape ``(..., n)``, ``tau``
+        broadcasts against ``votes[..., 0]``; returns a bool array."""
+        votes = np.asarray(votes, dtype=bool)
+        tau = np.asarray(tau)
+        n = votes.shape[-1]
+        out = np.zeros(np.broadcast_shapes(votes.shape[:-1], tau.shape), dtype=bool)
+        needed = self.votes_needed(n)
+        if needed is not None:
+            cols = votes if self.voters is None else votes[..., list(self.voters)]
+            out |= (cols.sum(axis=-1) >= needed) & (tau >= self.m)
+        if self.big_m is not None:
+            out |= tau >= self.big_m
+        return out & (tau >= 1)
+
+    @property
+    def tau_relevant(self) -> int:
+        """Largest tau threshold the rule looks at; for larger tau the rule
+        behaves the same, so DP state spaces can cap tau here."""
+        return max(1, self.m, self.big_m or 1)
 
 
 # ----- Named rules from R&C Table 2 -------------------------------------------------

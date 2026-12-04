@@ -75,6 +75,36 @@ class Linear(Productivity):
 
 
 @dataclass(frozen=True)
+class Tabular(Productivity):
+    """Output given by a table: f(x) = values[min(x, len(values) - 1)].
+
+    The last entry applies to every larger issue count. ``values`` is a
+    sequence (same for every member) or one sequence per member.
+    """
+
+    values: Sequence[float] | Sequence[Sequence[float]] = (1.0, 0.0)
+
+    def __post_init__(self) -> None:
+        t = np.asarray(self.values, dtype=float)
+        if t.ndim not in (1, 2) or t.shape[-1] < 1:
+            raise ValueError("values must be a non-empty 1-D or 2-D table")
+        if np.any(np.diff(t, axis=-1) > 0) or np.any(t[..., 0] <= 0):
+            raise ValueError("table must start positive and be non-increasing")
+
+    @property
+    def v(self) -> np.ndarray:  # type: ignore[override]
+        return np.asarray(self.values, dtype=float)[..., 0]
+
+    def _f(self, x: np.ndarray) -> np.ndarray:
+        t = np.asarray(self.values, dtype=float)
+        idx = np.minimum(x.astype(int), t.shape[-1] - 1)
+        if t.ndim == 1:
+            return t[idx]
+        members = np.broadcast_to(np.arange(t.shape[0]), idx.shape)
+        return t[members, idx]
+
+
+@dataclass(frozen=True)
 class Geometric(Productivity):
     """v * decay**x: each issue cuts output by a constant fraction. Main
     experiment specification (DECISIONS D-002)."""
