@@ -314,7 +314,7 @@ def _private_votes(
         np.add.at(num, xi, occ * gain[i])
         np.add.at(den, xi, occ)
         visited = den > 1e-14
-        own = np.where(visited, num >= -TIE_TOL * np.maximum(den, 1e-300), False)
+        own = visited & (num >= -TIE_TOL * den)
         vote_i = own[xi]  # (Gx, nt)
         new[i] = np.where(visited[xi], vote_i, previous[i])
     return new
