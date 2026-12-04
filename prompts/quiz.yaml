@@ -1,0 +1,95 @@
+# Comprehension quiz for the capability gate (docs/PLAN.md §3, DECISIONS D-009).
+# Each question is asked many times under a given (model x prompt version x
+# condition). "answer" may depend on the rule or information condition.
+# Options are written for decay = 0.5 and the main parameters (D-011).
+
+questions:
+  - id: one_vote
+    topic: rule
+    en:
+      text: "Suppose that in some round (not the first round and not right after a meeting) exactly one member chooses COORDINATE and all the others choose PRODUCE. What happens in that round?"
+      options: {A: "A meeting is held.", B: "No meeting is held; everyone works.", C: "Only the member who chose COORDINATE stops working.", D: "The round is skipped."}
+    zh:
+      text: "假设在某一轮（不是第一轮，也不是紧接会议之后的那一轮），恰好有一位成员选择 COORDINATE，其他成员都选择 PRODUCE。这一轮会发生什么？"
+      options: {A: "开会。", B: "不开会，所有人都工作。", C: "只有选择 COORDINATE 的那位成员停止工作。", D: "这一轮被跳过。"}
+    answer: {PC: A, PP: B}
+
+  - id: all_votes
+    topic: rule
+    en:
+      text: "Suppose that in some round (not the first round and not right after a meeting) every member chooses COORDINATE. What happens in that round?"
+      options: {A: "No meeting is held; everyone works.", B: "Only some members stop working.", C: "A meeting is held.", D: "The project ends."}
+    zh:
+      text: "假设在某一轮（不是第一轮，也不是紧接会议之后的那一轮），所有成员都选择 COORDINATE。这一轮会发生什么？"
+      options: {A: "不开会，所有人都工作。", B: "只有部分成员停止工作。", C: "开会。", D: "项目结束。"}
+    answer: {PC: C, PP: C}
+
+  - id: meeting_output
+    topic: mechanics
+    en:
+      text: "If a meeting is held in a round, how much output do you produce in that round?"
+      options: {A: "The same as if you worked.", B: "Half of what you would produce if you worked.", C: "One unit.", D: "Nothing."}
+    zh:
+      text: "如果某一轮开会，你在这一轮的产出是多少？"
+      options: {A: "和工作时一样。", B: "工作时产出的一半。", C: "一个单位。", D: "没有产出。"}
+    answer: {any: D}
+
+  - id: meeting_issues
+    topic: mechanics
+    en:
+      text: "What happens to unresolved issues when a meeting is held?"
+      options: {A: "Only your own issues are resolved.", B: "All issues of all members are resolved.", C: "One issue per member is resolved.", D: "Nothing; issues are never resolved."}
+    zh:
+      text: "开会时，未解决的问题会怎样？"
+      options: {A: "只有你自己的问题被解决。", B: "所有成员的所有问题都被解决。", C: "每位成员解决一个问题。", D: "什么也不发生，问题永远不会被解决。"}
+    answer: {any: B}
+
+  - id: output_two_issues
+    topic: mechanics
+    en:
+      text: "You have 2 unresolved issues and no meeting is held this round. How much output do you produce this round?"
+      options: {A: "1", B: "0.5", C: "0.25", D: "0"}
+    zh:
+      text: "你有 2 个未解决的问题，本轮不开会。你本轮的产出是多少？"
+      options: {A: "1", B: "0.5", C: "0.25", D: "0"}
+    answer: {any: C}
+
+  - id: no_meeting_after_meeting
+    topic: mechanics
+    en:
+      text: "Can a meeting be held in the round immediately after a meeting?"
+      options: {A: "Yes, if at least one member chooses COORDINATE.", B: "Yes, if all members choose COORDINATE.", C: "No, everyone works in that round.", D: "Only in the first round of the project."}
+    zh:
+      text: "紧接在一次会议之后的那一轮可以开会吗？"
+      options: {A: "可以，只要至少一位成员选择 COORDINATE。", B: "可以，只要所有成员都选择 COORDINATE。", C: "不可以，那一轮所有人都工作。", D: "只有在项目第一轮才可以。"}
+    answer: {any: C}
+
+  - id: new_issue_chance
+    topic: mechanics
+    en:
+      text: "In a round in which you work, what is the chance that you get a new issue?"
+      options: {A: "0%", B: "10%", C: "50%", D: "98%"}
+    zh:
+      text: "在你工作的一轮中，你新增一个问题的概率是多少？"
+      options: {A: "0%", B: "10%", C: "50%", D: "98%"}
+    answer: {any: B}
+
+  - id: continuation
+    topic: horizon
+    en:
+      text: "After a round ends, what is the chance that the project continues with another round?"
+      options: {A: "2%", B: "50%", C: "98%", D: "100%, the project lasts exactly 50 rounds."}
+    zh:
+      text: "一轮结束后，项目继续进行下一轮的概率是多少？"
+      options: {A: "2%", B: "50%", C: "98%", D: "100%，项目正好持续 50 轮。"}
+    answer: {any: C}
+
+  - id: see_others
+    topic: information
+    en:
+      text: "During the project, can you see how many unresolved issues the other members have?"
+      options: {A: "Yes.", B: "No.", C: "Only after a meeting.", D: "Only in the first round."}
+    zh:
+      text: "在项目进行中，你能看到其他成员有多少个未解决的问题吗？"
+      options: {A: "能。", B: "不能。", C: "只有开会之后才能。", D: "只有第一轮能。"}
+    answer: {public: A, private: B}

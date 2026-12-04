@@ -1,0 +1,21 @@
+# Phase 1.5 pilot with GPT-6 Luna (PLAN §2, §3). Pilot data stay out of the
+# formal analysis (D-009); base_seed 9000 is disjoint from the formal runs.
+run_id: pilot_luna_v1
+output_dir: data/raw/pilot
+base_seed: 9000
+model: gpt-6-luna            # confirm the exact model / snapshot id before running
+effort: low
+memory: 10
+env: {n: 4, v: 1.0, decay: 0.5, p: 0.1, delta: 0.98}
+conditions:
+  - [PC, private]
+  - [PC, public]
+  - [PP, private]
+  - [PP, public]
+prompt_versions: [en_v1]
+episodes: 5
+quiz_repeats: 50
+max_concurrency: 32          # simultaneous API requests
+episode_concurrency: 20      # simultaneous episodes
+# price per million tokens (third-party figures, verify on the bill)
+price: {input: 0.10, cached_input: 0.01, output: 0.50}

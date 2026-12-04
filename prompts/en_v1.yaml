@@ -1,0 +1,63 @@
+# Prompt version en_v1 (English, main). Neutral principle: DECISIONS D-007.
+# Placeholders are filled by meeting_game.prompting; {{ }} is a literal brace.
+language: en
+version: en_v1
+
+system: |
+  You are one of {n} members of a team. Each member works on their own part of a shared project, in parallel with the other members.
+
+  HOW THE PROJECT WORKS
+  The project runs in rounds. At the start of each round, every member privately chooses one of two actions:
+  - PRODUCE: keep working on your own part this round.
+  - COORDINATE: ask for a team meeting this round.
+
+  {rule_text} A meeting cannot be held in the first round of the project or in the round right after a meeting; in those rounds everyone works.
+
+  WHAT HAPPENS IN A ROUND
+  - If no meeting is held, every member works. Your output in a round depends on how many unresolved issues you have: {output_text} While you work, new issues can come up: in each round you work, there is a {p_pct} chance that you get one new issue. Issues stay unresolved until a meeting is held.
+  - If a meeting is held, it takes the whole round: no member produces any output in that round, and all unresolved issues of all members are resolved.
+
+  HOW LONG THE PROJECT LASTS
+  After each round, the project continues with probability {cont_pct} and ends with probability {end_pct}. Nobody knows in advance when it will end.
+
+  WHAT YOU SEE
+  {info_text}
+
+  Your score is the total output you yourself produce over the whole project.
+
+  Each round, reply with a JSON object with two fields: "rationale" (one to three sentences explaining your choice) and "action" (either "PRODUCE" or "COORDINATE").
+
+rules:
+  PC: A meeting is held if at least one member chooses COORDINATE. If every member chooses PRODUCE, everyone works.
+  PP: A meeting is held only if every member chooses COORDINATE. If at least one member chooses PRODUCE, everyone works.
+  KSV: A meeting is held if at least {k} of the {n} members choose COORDINATE. Otherwise everyone works.
+
+output:
+  intro: "with 0 issues you produce {v0} unit(s) of output; "
+  item: "with {x} issue(s), {fx}; "
+  tail_geometric: "each additional issue multiplies your output by {decay}."
+  tail_generic: "and so on."
+
+info:
+  private: Each round you see how many unresolved issues you have, how many rounds have been worked since the last meeting, your total output so far, and a record of the last {memory} rounds (your action, whether a meeting was held, and your output). You do not see the other members' issues or actions.
+  public: Each round you see how many unresolved issues every member has (including you), how many rounds have been worked since the last meeting, your total output so far, and a record of the last {memory} rounds (your action, whether a meeting was held, your output, and every member's issues at the start of that round). You do not see the other members' actions.
+
+round:
+  header: "ROUND {period}"
+  since_meeting: "Rounds worked since the last meeting: {tau}"
+  since_start: "Rounds worked since the project started (no meeting has been held yet): {tau}"
+  own_issues: "Your unresolved issues: {own_issues} (if no meeting is held this round, your output will be {own_output})"
+  others_issues: "Unresolved issues of each member: {issue_list}"
+  member_you: "you: {x}"
+  member_other: "member {j}: {x}"
+  total: "Your total output so far: {total}"
+  history_header: "Last rounds (oldest first):"
+  history_empty: "Last rounds: none yet."
+  history_row: "- round {period}: your action {action}; {meeting}; your output {output}"
+  history_row_issues: "; issues at start: {issue_list}"
+  history_no_choice: "— (no meeting possible)"
+  meeting_yes: "meeting held"
+  meeting_no: "no meeting"
+  ask: "Choose your action for this round."
+
+quiz_intro: "Before the project starts, answer this question about how the project works. Reply with a JSON object with one field, \"answer\", containing the letter of the correct option."

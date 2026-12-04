@@ -46,7 +46,7 @@
 | 1.1 环境 | Meeting Game：状态 `(x, τ)`、Bernoulli issue 到达、统一触发规则 `Y=C ⇔ [τ≥m ∧ #C≥K] ∨ [τ≥M]`（覆盖 PC/PP/K-out-of-S/FI/HS/PC-C_min/PP-C_max）、四种生产函数（主实验几何型，另有二元 / 阈值 / 线性；查表型于 1.2 新增）、随机结束、共同随机数 | `docs/phase1/env-spec.md` + 单元测试 | 第 1 周 | ✅ |
 | 1.2 Benchmark | ① 复现 Roels & Corbett：`V^PC/V^FB ≥ 1/(1+δ)`、`V^PP/V^FB ≥ 1−δ²`、Table 6 FI≈76%；② 几何型下的社会最优；③ 个体理性均衡（迭代最优反应；private 信息用信念近似） | 复现测试全部通过；benchmark 说明文档；参数校准结果 | 第 1 周 | ✅ |
 | 1.3 反事实价值 | 任意状态下 P/C 的个人值差 Δπ、团队值差 ΔW（含延续价值）；定义误协调 / 漏协调 | 与 DP 交叉验证的测试 | 第 1 周 | ✅ |
-| 1.4 LLM 框架 | 供应商无关调用层；每轮 4 个 agent 独立调用；规则理解检查题；完整日志（模型快照 ID、effort、原始请求/响应、token 用量）；缓存、重试、并发 | `docs/phase1/prompt-design.md` + `prompts/` 下各版本 | 第 2 周 | ⏳ |
+| 1.4 LLM 框架 | 供应商无关调用层；每轮 4 个 agent 独立调用；规则理解检查题；完整日志（模型快照 ID、effort、原始请求/响应、token 用量）；缓存、重试、并发 | `docs/phase1/prompt-design.md` + `prompts/` 下各版本 | 第 2 周 | ✅ 代码完成；prompt 措辞待审阅 |
 | 1.5 试跑 + 能力闸门 | Luna 与 Sol 各跑同一套小规模试跑，对照检查（见 §3）；实测 token 与费用 | 试跑报告 → **先汇报用户再开主实验** | 第 2 周 | ⏳ |
 | 1.6 正式实验 | 主实验 + 中文版本 + 长局实验 + effort 稳健性（规模见 §4） | `data/raw/` 原始日志 | 第 3 周 | ⏳ |
 | 1.7 分析 | 个体 / 团队协调率与转化率；福利 vs 两个 benchmark；6 个指标；Logit + 按局聚类稳健标准误；2×2 主效应与交互；prompt 版本稳健性；长局中的行为漂移 | `results/` 下的表和图 + 分析说明 | 第 3 周 | ⏳ |
@@ -130,3 +130,4 @@ Luna 是小模型，风险在于**读不懂规则**，而不是「不够理性�
 | 2026-12-04 | 1.2 完成：`dp.py`（社会最优、规则下理性均衡 public/private、固定间隔）；完整复现 R&C Table 3（75 格）、Table 4（100 格）、Table 6（24 行）及 Proposition 1/3/6，104 个测试通过；12 格参数校准，选定 p=0.1、decay=0.5；发现 decay 较高时 PC 下存在搭便车导致的非对称均衡 |
 | 2026-12-04 | 明确主实验生产函数为几何型并补充理由（D-002 改写）；函数形式稳健性检验纳入 1.9 |
 | 2026-12-04 | 1.3 完成：`counterfactual.py`（Δπ、ΔW，含延续价值；社会最优与理性均衡两种参照）、`metrics.py`（15 项指标，按局汇总供聚类推断）；基准策略指标表 `results/tables/benchmark_metrics_phase1.csv`；115 个测试通过 |
+| 2026-12-04 | 1.4 完成（待审阅）：4 个 prompt 版本（en_v1/v2/v3、zh_v1）+ 9 道理解检查题；`prompting.py`、`llm.py`（OpenAI 结构化输出、缓存、重试）、`runner.py`（跑局、JSONL 日志、断点续跑、读日志、检查题）；`run_experiment.py` 默认只估算费用，`--yes` 才调用；dry-run 全流程通过；142 个测试通过；新增 D-013–D-015 |

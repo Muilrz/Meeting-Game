@@ -24,3 +24,6 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Dry-run outputs (scripted agents, no API)
+data/raw/dryrun/

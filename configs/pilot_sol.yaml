@@ -1,0 +1,20 @@
+# Phase 1.5 pilot with GPT-6.2 Sol, same settings as pilot_luna.yaml, for the
+# capability-gate comparison (PLAN §3). Not reused in the formal analysis.
+run_id: pilot_sol_v1
+output_dir: data/raw/pilot
+base_seed: 9000
+model: gpt-6.2-sol           # confirm the exact model / snapshot id before running
+effort: low
+memory: 10
+env: {n: 4, v: 1.0, decay: 0.5, p: 0.1, delta: 0.98}
+conditions:
+  - [PC, private]
+  - [PC, public]
+  - [PP, private]
+  - [PP, public]
+prompt_versions: [en_v1]
+episodes: 5
+quiz_repeats: 50
+max_concurrency: 16
+episode_concurrency: 20
+price: {input: 2.00, cached_input: 0.10, output: 10.00}
