@@ -55,9 +55,11 @@ Y = C  ⇔  τ ≥ 1  ∧  ( [ τ ≥ m  ∧  #{i ∈ S : a_i = C} ≥ K ]  ∨ 
 | HS_j-Cmin(T) | C ⇔ τ ≥ T−1 且 a_j = C | S={j}, K=1, m=T−1 |
 | HS_j-Cmax(T) | P ⇔ τ < T−1 且 a_j = P | S={j}, K=1, M=T−1 |
 
-规则另有向量化版本 `coordinate_many` 和 `tau_relevant`（规则用到的最大 τ 阈值），供 DP 使用，测试中逐项验证与 `coordinate` 一致（1.2 新增）。
-
 注意 PP 容易写反：R&C 式 (2) 定义的是「何时生产」。所有规则都满足 R&C 的单调性：更多人选 C、或 τ 更大，都不会把 C 变成 P（测试中逐一验证）。
+
+供 DP 使用的两个辅助接口（1.2 新增）：
+- `coordinate_many(votes, tau)`：`coordinate` 的向量化版本，一次计算多个状态的团队结果。测试中对 PC、PP、HS、kSV、FI、PC-Cmin、PP-Cmax 各抽 200 组随机投票和 τ，与 `coordinate` 逐一比对一致；HS 的两种带周期变体未单独比对。
+- `tau_relevant`：规则用到的最大 τ 阈值，DP 据此决定 τ 截断到哪里（更大的 τ 下规则行为不变）。没有直接的单元测试，在文献复现测试中被间接使用。
 
 ---
 
@@ -71,7 +73,7 @@ Y = C  ⇔  τ ≥ 1  ∧  ( [ τ ≥ m  ∧  #{i ∈ S : a_i = C} ≥ K ]  ∨ 
 | `Threshold(v, tolerance)` | `v` 若 x ≤ tolerance，否则 0 | R&C Table 6 中「能容忍若干 issue」的变体 |
 | `Linear(v, zero_at)` | `v·max(0, 1 − x/zero_at)` | R&C Table 6 中线性递减的变体 |
 | **`Geometric(v, decay)`** | `v·decay^x` | **主实验**（D-002），`decay = 0.5`（D-011 校准） |
-| `Tabular(values)` | 查表：`values[min(x, len−1)]` | 任意递减形状；复现 R&C Table 6 的「λ·v + (1−λ)·线性」组合形式（1.2 新增） |
+| `Tabular(values)` | 查表：`values[min(x, len−1)]` | 任意递减形状；复现 R&C Table 6 的形式：x ≤ θ 时为 `λ·v + (1−λ)·2v(θ+1−x)/(θ+2)`，x > θ 时为 0（1.2 新增） |
 
 参数可以是标量（同质）或长度为 n 的数组（异质）。代码里几何衰减的参数叫 `decay`，避免和 R&C Table 6 里表示容忍度的 θ 混淆；PLAN / DECISIONS 中写的 θ 即 `decay`。
 
