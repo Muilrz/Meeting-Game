@@ -1,0 +1,473 @@
+{
+  "data_quality": [
+    {
+      "cell": "PC-private",
+      "decisions": 6896,
+      "valid": 1.0,
+      "parse_ok": 1.0,
+      "input_tokens": 4567158,
+      "output_tokens": 889847,
+      "reasoning_tokens": 526051,
+      "latency_p50": 1.8755
+    },
+    {
+      "cell": "PC-public",
+      "decisions": 7124,
+      "valid": 1.0,
+      "parse_ok": 1.0,
+      "input_tokens": 7042608,
+      "output_tokens": 534769,
+      "reasoning_tokens": 148592,
+      "latency_p50": 1.4
+    },
+    {
+      "cell": "PP-private",
+      "decisions": 7932,
+      "valid": 1.0,
+      "parse_ok": 1.0,
+      "input_tokens": 5325196,
+      "output_tokens": 1340582,
+      "reasoning_tokens": 895430,
+      "latency_p50": 2.321
+    },
+    {
+      "cell": "PP-public",
+      "decisions": 7884,
+      "valid": 1.0,
+      "parse_ok": 1.0,
+      "input_tokens": 7853622,
+      "output_tokens": 837076,
+      "reasoning_tokens": 375157,
+      "latency_p50": 1.515
+    }
+  ],
+  "models_returned": {
+    "gpt-6-luna": 29836
+  },
+  "team_rounds": 8572,
+  "rounds_per_cell": {
+    "PC-private": 2143,
+    "PC-public": 2143,
+    "PP-private": 2143,
+    "PP-public": 2143
+  },
+  "cost_usd_at_list_price": 4.279995400000001,
+  "metrics_by_condition": {
+    "PC-private": {
+      "welfare_per_round": 3.0779,
+      "team_coord_rate": 0.1853,
+      "individual_coord_rate": 0.0709,
+      "vote_conversion": 1.0,
+      "initiation_success": 1.0,
+      "false_coord_rate": 0.5668,
+      "missed_coord_rate": 0.4591,
+      "false_coord_loss": 1.1279,
+      "missed_coord_loss": 0.2179,
+      "repair_precision": 0.9521,
+      "repair_coverage": 0.9803,
+      "mean_backlog": 0.665,
+      "efficiency_vs_FB": 0.9569
+    },
+    "PC-public": {
+      "welfare_per_round": 3.1427,
+      "team_coord_rate": 0.1568,
+      "individual_coord_rate": 0.0696,
+      "vote_conversion": 1.0,
+      "initiation_success": 1.0,
+      "false_coord_rate": 0.3988,
+      "missed_coord_rate": 0.4753,
+      "false_coord_loss": 0.7956,
+      "missed_coord_loss": 0.1958,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.965,
+      "mean_backlog": 0.7867,
+      "efficiency_vs_FB": 0.977
+    },
+    "PP-private": {
+      "welfare_per_round": 2.878,
+      "team_coord_rate": 0.0611,
+      "individual_coord_rate": 0.3894,
+      "vote_conversion": 0.1696,
+      "initiation_success": 0.0902,
+      "false_coord_rate": 0.0305,
+      "missed_coord_rate": 0.8917,
+      "false_coord_loss": 0.8493,
+      "missed_coord_loss": 0.6927,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.9086,
+      "mean_backlog": 2.5483,
+      "efficiency_vs_FB": 0.8948
+    },
+    "PP-public": {
+      "welfare_per_round": 2.8958,
+      "team_coord_rate": 0.0672,
+      "individual_coord_rate": 0.3076,
+      "vote_conversion": 0.2375,
+      "initiation_success": 0.1336,
+      "false_coord_rate": 0.0139,
+      "missed_coord_rate": 0.8775,
+      "false_coord_loss": 0.2818,
+      "missed_coord_loss": 0.6188,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.9163,
+      "mean_backlog": 2.2767,
+      "efficiency_vs_FB": 0.9003
+    },
+    "EQ-PC": {
+      "welfare_per_round": 2.9827,
+      "team_coord_rate": 0.2543,
+      "individual_coord_rate": 0.1002,
+      "vote_conversion": 1.0,
+      "initiation_success": 1.0,
+      "false_coord_rate": 0.855,
+      "missed_coord_rate": 0.0,
+      "false_coord_loss": 1.0384,
+      "missed_coord_loss": NaN,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.9906,
+      "mean_backlog": 0.294,
+      "efficiency_vs_FB": 0.9273
+    },
+    "EQ-PP": {
+      "welfare_per_round": 2.6164,
+      "team_coord_rate": 0.0411,
+      "individual_coord_rate": 0.5307,
+      "vote_conversion": 0.0818,
+      "initiation_success": 0.0481,
+      "false_coord_rate": 0.0,
+      "missed_coord_rate": 0.9401,
+      "false_coord_loss": NaN,
+      "missed_coord_loss": 0.9007,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.8534,
+      "mean_backlog": 3.9034,
+      "efficiency_vs_FB": 0.8134
+    },
+    "FB": {
+      "welfare_per_round": 3.2165,
+      "team_coord_rate": 0.1367,
+      "individual_coord_rate": 0.1606,
+      "vote_conversion": 1.0,
+      "initiation_success": 1.0,
+      "false_coord_rate": 0.0,
+      "missed_coord_rate": 0.0,
+      "false_coord_loss": NaN,
+      "missed_coord_loss": NaN,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.965,
+      "mean_backlog": 0.8367,
+      "efficiency_vs_FB": 1.0
+    }
+  },
+  "welfare_vs_rational_equilibrium": [
+    {
+      "cell": "PC-private",
+      "benchmark": "EQ-PC",
+      "welfare_gain_per_round": 0.09519365375641622,
+      "ci_low": 0.06246663256819941,
+      "ci_high": 0.12634534537095457
+    },
+    {
+      "cell": "PC-public",
+      "benchmark": "EQ-PC",
+      "welfare_gain_per_round": 0.15993933737750815,
+      "ci_low": 0.12428234344957657,
+      "ci_high": 0.20263029985642575
+    },
+    {
+      "cell": "PP-private",
+      "benchmark": "EQ-PP",
+      "welfare_gain_per_round": 0.2616784206573729,
+      "ci_low": 0.15636977877939595,
+      "ci_high": 0.35695413226596145
+    },
+    {
+      "cell": "PP-public",
+      "benchmark": "EQ-PP",
+      "welfare_gain_per_round": 0.2794032806667056,
+      "ci_low": 0.18358108835340062,
+      "ci_high": 0.37240174045855945
+    }
+  ],
+  "benchmark_alignment": {
+    "PC-private": {
+      "match_EQ": 0.8586,
+      "match_FB": 0.816,
+      "vote_C_when_FB_need": 0.1934,
+      "vote_C_when_not_need": 0.0432,
+      "vote_C_own_issue_not_need": 0.3015,
+      "vote_C_no_own_issue_need": 0.0205
+    },
+    "PC-public": {
+      "match_EQ": 0.8184,
+      "match_FB": 0.8066,
+      "vote_C_when_FB_need": 0.2136,
+      "vote_C_when_not_need": 0.0299,
+      "vote_C_own_issue_not_need": 0.168,
+      "vote_C_no_own_issue_need": 0.0997
+    },
+    "PP-private": {
+      "match_EQ": 0.823,
+      "match_FB": 0.6791,
+      "vote_C_when_FB_need": 0.558,
+      "vote_C_when_not_need": 0.1454,
+      "vote_C_own_issue_not_need": 0.5878,
+      "vote_C_no_own_issue_need": 0.1899
+    },
+    "PP-public": {
+      "match_EQ": 0.6801,
+      "match_FB": 0.6724,
+      "vote_C_when_FB_need": 0.483,
+      "vote_C_when_not_need": 0.0573,
+      "vote_C_own_issue_not_need": 0.1111,
+      "vote_C_no_own_issue_need": 0.3531
+    }
+  },
+  "pp_failed_streak_logit": {
+    "Intercept": {
+      "coef": -2.851464270366889,
+      "se": 0.052799874032605915
+    },
+    "own_any": {
+      "coef": 1.073943471362268,
+      "se": 0.06530192668918469
+    },
+    "np.minimum(own, 4)": {
+      "coef": 0.5902034501252083,
+      "se": 0.05520200727902834
+    },
+    "streak_c": {
+      "coef": 0.3365976348392985,
+      "se": 0.026528348517633363
+    },
+    "tau_c": {
+      "coef": 1.4422877818789657,
+      "se": 0.0821903458671317
+    },
+    "public": {
+      "coef": -0.31541250460449505,
+      "se": 0.0675997810386236
+    }
+  },
+  "strategy_type_shares": {
+    "PC-private": {
+      "collective_or_costless": 0.0,
+      "issue_tolerant_threshold2": 0.2833,
+      "no_own_issue_observed": 0.1083,
+      "own_issue_repair": 0.125,
+      "production_first": 0.4833
+    },
+    "PC-public": {
+      "collective_or_costless": 0.0,
+      "issue_tolerant_threshold2": 0.3917,
+      "no_own_issue_observed": 0.1167,
+      "own_issue_repair": 0.0333,
+      "production_first": 0.4583
+    },
+    "PP-private": {
+      "collective_or_costless": 0.0417,
+      "issue_tolerant_threshold2": 0.0083,
+      "no_own_issue_observed": 0.1083,
+      "own_issue_repair": 0.8167,
+      "production_first": 0.025
+    },
+    "PP-public": {
+      "collective_or_costless": 0.2417,
+      "issue_tolerant_threshold2": 0.2583,
+      "no_own_issue_observed": 0.1083,
+      "own_issue_repair": 0.3,
+      "production_first": 0.0917
+    }
+  },
+  "text_theme_prevalence": [
+    {
+      "cell": "PC-private",
+      "action": "COORDINATE",
+      "own_issue": 0.7485,
+      "no_own_issue": 0.0695,
+      "repair_benefit": 0.9898,
+      "meeting_cost": 0.3354,
+      "team_frame": 0.5051,
+      "accumulation_time": 0.6564,
+      "tolerate_wait": 0.0184,
+      "costless_vote": 0.0041,
+      "futility": 0.0,
+      "free_ride": 0.0,
+      "infer_others": 0.0654,
+      "unanimity": 0.0,
+      "misread_unavailable": 0.0123
+    },
+    {
+      "cell": "PC-private",
+      "action": "PRODUCE",
+      "own_issue": 0.0153,
+      "no_own_issue": 0.7843,
+      "repair_benefit": 0.9936,
+      "meeting_cost": 0.3897,
+      "team_frame": 0.11,
+      "accumulation_time": 0.7706,
+      "tolerate_wait": 0.4358,
+      "costless_vote": 0.0002,
+      "futility": 0.0005,
+      "free_ride": 0.0048,
+      "infer_others": 0.003,
+      "unanimity": 0.0,
+      "misread_unavailable": 0.064
+    },
+    {
+      "cell": "PC-public",
+      "action": "COORDINATE",
+      "own_issue": 0.2984,
+      "no_own_issue": 0.006,
+      "repair_benefit": 0.9798,
+      "meeting_cost": 0.3286,
+      "team_frame": 0.5161,
+      "accumulation_time": 0.621,
+      "tolerate_wait": 0.0262,
+      "costless_vote": 0.0,
+      "futility": 0.0,
+      "free_ride": 0.0,
+      "infer_others": 0.0,
+      "unanimity": 0.002,
+      "misread_unavailable": 0.002
+    },
+    {
+      "cell": "PC-public",
+      "action": "PRODUCE",
+      "own_issue": 0.0674,
+      "no_own_issue": 0.153,
+      "repair_benefit": 0.8779,
+      "meeting_cost": 0.6095,
+      "team_frame": 0.6519,
+      "accumulation_time": 0.6605,
+      "tolerate_wait": 0.6227,
+      "costless_vote": 0.0005,
+      "futility": 0.0012,
+      "free_ride": 0.0003,
+      "infer_others": 0.0,
+      "unanimity": 0.0005,
+      "misread_unavailable": 0.1326
+    },
+    {
+      "cell": "PP-private",
+      "action": "COORDINATE",
+      "own_issue": 0.718,
+      "no_own_issue": 0.0809,
+      "repair_benefit": 0.9747,
+      "meeting_cost": 0.0579,
+      "team_frame": 0.6481,
+      "accumulation_time": 0.5468,
+      "tolerate_wait": 0.0139,
+      "costless_vote": 0.1784,
+      "futility": 0.0149,
+      "free_ride": 0.0,
+      "infer_others": 0.0945,
+      "unanimity": 0.1829,
+      "misread_unavailable": 0.0003
+    },
+    {
+      "cell": "PP-private",
+      "action": "PRODUCE",
+      "own_issue": 0.0432,
+      "no_own_issue": 0.7184,
+      "repair_benefit": 0.9802,
+      "meeting_cost": 0.3331,
+      "team_frame": 0.3101,
+      "accumulation_time": 0.3159,
+      "tolerate_wait": 0.2379,
+      "costless_vote": 0.0004,
+      "futility": 0.0384,
+      "free_ride": 0.0,
+      "infer_others": 0.0017,
+      "unanimity": 0.2903,
+      "misread_unavailable": 0.0677
+    },
+    {
+      "cell": "PP-public",
+      "action": "COORDINATE",
+      "own_issue": 0.1918,
+      "no_own_issue": 0.0087,
+      "repair_benefit": 0.9435,
+      "meeting_cost": 0.0602,
+      "team_frame": 0.8041,
+      "accumulation_time": 0.6812,
+      "tolerate_wait": 0.0082,
+      "costless_vote": 0.1043,
+      "futility": 0.0095,
+      "free_ride": 0.0,
+      "infer_others": 0.0004,
+      "unanimity": 0.2709,
+      "misread_unavailable": 0.0066
+    },
+    {
+      "cell": "PP-public",
+      "action": "PRODUCE",
+      "own_issue": 0.0837,
+      "no_own_issue": 0.1601,
+      "repair_benefit": 0.8089,
+      "meeting_cost": 0.4136,
+      "team_frame": 0.636,
+      "accumulation_time": 0.3656,
+      "tolerate_wait": 0.4039,
+      "costless_vote": 0.0024,
+      "futility": 0.0361,
+      "free_ride": 0.0002,
+      "infer_others": 0.0002,
+      "unanimity": 0.4341,
+      "misread_unavailable": 0.133
+    }
+  ],
+  "say_do_and_misread": {
+    "PC-private": {
+      "implied_determined_share": 0.7029,
+      "say_do_agreement_when_determined": 0.9367,
+      "misread_share": 0.0603,
+      "misread_share_tau1": 0.1825,
+      "misread_share_tau2plus": 0.0221,
+      "C_rate_when_misread": 0.0144
+    },
+    "PC-public": {
+      "implied_determined_share": 0.7085,
+      "say_do_agreement_when_determined": 0.9738,
+      "misread_share": 0.1235,
+      "misread_share_tau1": 0.4478,
+      "misread_share_tau2plus": 0.0417,
+      "C_rate_when_misread": 0.0011
+    },
+    "PP-private": {
+      "implied_determined_share": 0.6785,
+      "say_do_agreement_when_determined": 0.9294,
+      "misread_share": 0.0415,
+      "misread_share_tau1": 0.2722,
+      "misread_share_tau2plus": 0.0215,
+      "C_rate_when_misread": 0.003
+    },
+    "PP-public": {
+      "implied_determined_share": 0.6591,
+      "say_do_agreement_when_determined": 0.9417,
+      "misread_share": 0.0941,
+      "misread_share_tau1": 0.5947,
+      "misread_share_tau2plus": 0.0472,
+      "C_rate_when_misread": 0.0216
+    }
+  },
+  "predict_action": {
+    "auc_text_only": 0.9595401543839783,
+    "auc_state_only": 0.9154603722626499,
+    "text_coef": {
+      "const": -2.699,
+      "own_issue": 2.509,
+      "no_own_issue": -3.696,
+      "repair_benefit": 1.228,
+      "meeting_cost": -1.671,
+      "team_frame": 0.747,
+      "accumulation_time": 1.524,
+      "tolerate_wait": -4.44,
+      "costless_vote": 5.06,
+      "futility": -1.262,
+      "free_ride": -16.183,
+      "infer_others": 5.658,
+      "unanimity": -0.384
+    }
+  }
+}

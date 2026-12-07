@@ -1,0 +1,1463 @@
+{
+  "params": {
+    "alpha": 0.7090237363886904,
+    "lambda": 1.4144944837138185,
+    "b_tau1": -2.3156007344262806,
+    "b0_cell": {
+      "PC-private": -1.2501235856865311,
+      "PC-public": -1.6858718470692184,
+      "PP-private": -2.5806020638950264,
+      "PP-public": -2.4938134697433227
+    },
+    "alpha_ci": [
+      0.6813475631607298,
+      0.7409914765422025
+    ],
+    "lambda_ci": [
+      1.3565893615599638,
+      1.5031585516986374
+    ]
+  },
+  "first_best": {
+    "welfare_per_round": 3.2136684313490727,
+    "team_coord_rate": 0.13948832582980056,
+    "individual_coord_rate": 0.16540743214691742,
+    "missed_coord_rate": 0.0,
+    "false_coord_rate": 0.0,
+    "mean_backlog": 0.8193883372181543,
+    "repair_precision": 1.0,
+    "repair_coverage_approx": 0.9514178265513922,
+    "vote_conversion": 1.0
+  },
+  "static_secs": 102.85617876052856,
+  "static_best_by_family": [
+    {
+      "family": "K2-of-4",
+      "label": "K2-pub",
+      "info": "public",
+      "welfare_per_round": 3.1363,
+      "efficiency_vs_FB": 0.9759,
+      "team_coord_rate": 0.1096,
+      "missed_coord_rate": 0.6839,
+      "false_coord_rate": 0.0807
+    },
+    {
+      "family": "K2-of-4-Cmin",
+      "label": "K2-m2-pub",
+      "info": "public",
+      "welfare_per_round": 3.1363,
+      "efficiency_vs_FB": 0.9759,
+      "team_coord_rate": 0.1096,
+      "missed_coord_rate": 0.6839,
+      "false_coord_rate": 0.0806
+    },
+    {
+      "family": "K2-of-4-Cmax",
+      "label": "K2-M12-pub",
+      "info": "public",
+      "welfare_per_round": 3.1355,
+      "efficiency_vs_FB": 0.9757,
+      "team_coord_rate": 0.1135,
+      "missed_coord_rate": 0.6755,
+      "false_coord_rate": 0.1159
+    },
+    {
+      "family": "K2-of-4-Cmin-Cmax",
+      "label": "K2-m2-M12-pub",
+      "info": "public",
+      "welfare_per_round": 3.1355,
+      "efficiency_vs_FB": 0.9757,
+      "team_coord_rate": 0.1135,
+      "missed_coord_rate": 0.6756,
+      "false_coord_rate": 0.1159
+    },
+    {
+      "family": "PC-Cmin",
+      "label": "K1-m4-pub",
+      "info": "public",
+      "welfare_per_round": 3.1306,
+      "efficiency_vs_FB": 0.9742,
+      "team_coord_rate": 0.1431,
+      "missed_coord_rate": 0.5788,
+      "false_coord_rate": 0.3258
+    },
+    {
+      "family": "PC-Cmin-Cmax",
+      "label": "K1-m4-M12-pub",
+      "info": "public",
+      "welfare_per_round": 3.1253,
+      "efficiency_vs_FB": 0.9725,
+      "team_coord_rate": 0.1445,
+      "missed_coord_rate": 0.5806,
+      "false_coord_rate": 0.3352
+    },
+    {
+      "family": "HS",
+      "label": "HS-K1-pub",
+      "info": "public",
+      "welfare_per_round": 3.1231,
+      "efficiency_vs_FB": 0.9718,
+      "team_coord_rate": 0.1221,
+      "missed_coord_rate": 0.6676,
+      "false_coord_rate": 0.2068
+    },
+    {
+      "family": "PC",
+      "label": "K1-pub",
+      "info": "public",
+      "welfare_per_round": 3.1121,
+      "efficiency_vs_FB": 0.9684,
+      "team_coord_rate": 0.1713,
+      "missed_coord_rate": 0.4245,
+      "false_coord_rate": 0.4608
+    },
+    {
+      "family": "PC-Cmax",
+      "label": "K1-M12-pub",
+      "info": "public",
+      "welfare_per_round": 3.1055,
+      "efficiency_vs_FB": 0.9663,
+      "team_coord_rate": 0.1732,
+      "missed_coord_rate": 0.4255,
+      "false_coord_rate": 0.469
+    },
+    {
+      "family": "K2-of-4",
+      "label": "K2-pri",
+      "info": "private",
+      "welfare_per_round": 3.0916,
+      "efficiency_vs_FB": 0.962,
+      "team_coord_rate": 0.1126,
+      "missed_coord_rate": 0.7317,
+      "false_coord_rate": 0.1946
+    },
+    {
+      "family": "K2-of-4-Cmin",
+      "label": "K2-m2-pri",
+      "info": "private",
+      "welfare_per_round": 3.0916,
+      "efficiency_vs_FB": 0.962,
+      "team_coord_rate": 0.1126,
+      "missed_coord_rate": 0.7317,
+      "false_coord_rate": 0.1946
+    },
+    {
+      "family": "K2-of-4-Cmax",
+      "label": "K2-M12-pri",
+      "info": "private",
+      "welfare_per_round": 3.0915,
+      "efficiency_vs_FB": 0.962,
+      "team_coord_rate": 0.1141,
+      "missed_coord_rate": 0.7287,
+      "false_coord_rate": 0.2046
+    },
+    {
+      "family": "K2-of-4-Cmin-Cmax",
+      "label": "K2-m2-M12-pri",
+      "info": "private",
+      "welfare_per_round": 3.0915,
+      "efficiency_vs_FB": 0.962,
+      "team_coord_rate": 0.114,
+      "missed_coord_rate": 0.7287,
+      "false_coord_rate": 0.2046
+    },
+    {
+      "family": "K3-of-4-Cmax",
+      "label": "K3-M8-pub",
+      "info": "public",
+      "welfare_per_round": 3.088,
+      "efficiency_vs_FB": 0.9609,
+      "team_coord_rate": 0.1113,
+      "missed_coord_rate": 0.7459,
+      "false_coord_rate": 0.2023
+    },
+    {
+      "family": "K3-of-4-Cmin-Cmax",
+      "label": "K3-m2-M8-pub",
+      "info": "public",
+      "welfare_per_round": 3.088,
+      "efficiency_vs_FB": 0.9609,
+      "team_coord_rate": 0.1113,
+      "missed_coord_rate": 0.7459,
+      "false_coord_rate": 0.2023
+    },
+    {
+      "family": "PC-Cmin",
+      "label": "K1-m5-pri",
+      "info": "private",
+      "welfare_per_round": 3.0732,
+      "efficiency_vs_FB": 0.9563,
+      "team_coord_rate": 0.1432,
+      "missed_coord_rate": 0.672,
+      "false_coord_rate": 0.3819
+    },
+    {
+      "family": "PC-Cmin-Cmax",
+      "label": "K1-m5-M12-pri",
+      "info": "private",
+      "welfare_per_round": 3.0732,
+      "efficiency_vs_FB": 0.9563,
+      "team_coord_rate": 0.1432,
+      "missed_coord_rate": 0.672,
+      "false_coord_rate": 0.3821
+    },
+    {
+      "family": "PP-Cmax",
+      "label": "K4-M6-pub",
+      "info": "public",
+      "welfare_per_round": 3.0704,
+      "efficiency_vs_FB": 0.9554,
+      "team_coord_rate": 0.135,
+      "missed_coord_rate": 0.7025,
+      "false_coord_rate": 0.3514
+    },
+    {
+      "family": "PP-Cmin-Cmax",
+      "label": "K4-m2-M6-pub",
+      "info": "public",
+      "welfare_per_round": 3.0704,
+      "efficiency_vs_FB": 0.9554,
+      "team_coord_rate": 0.135,
+      "missed_coord_rate": 0.7025,
+      "false_coord_rate": 0.3514
+    },
+    {
+      "family": "K3-of-4-Cmax",
+      "label": "K3-M6-pri",
+      "info": "private",
+      "welfare_per_round": 3.0676,
+      "efficiency_vs_FB": 0.9545,
+      "team_coord_rate": 0.1347,
+      "missed_coord_rate": 0.7051,
+      "false_coord_rate": 0.3522
+    },
+    {
+      "family": "K3-of-4-Cmin-Cmax",
+      "label": "K3-m2-M6-pri",
+      "info": "private",
+      "welfare_per_round": 3.0676,
+      "efficiency_vs_FB": 0.9545,
+      "team_coord_rate": 0.1347,
+      "missed_coord_rate": 0.7051,
+      "false_coord_rate": 0.3522
+    },
+    {
+      "family": "PP-Cmax",
+      "label": "K4-M6-pri",
+      "info": "private",
+      "welfare_per_round": 3.0668,
+      "efficiency_vs_FB": 0.9543,
+      "team_coord_rate": 0.1343,
+      "missed_coord_rate": 0.7067,
+      "false_coord_rate": 0.3516
+    },
+    {
+      "family": "PP-Cmin-Cmax",
+      "label": "K4-m2-M6-pri",
+      "info": "private",
+      "welfare_per_round": 3.0668,
+      "efficiency_vs_FB": 0.9543,
+      "team_coord_rate": 0.1343,
+      "missed_coord_rate": 0.7067,
+      "false_coord_rate": 0.3516
+    },
+    {
+      "family": "FI",
+      "label": "K5-M6-pri",
+      "info": "private",
+      "welfare_per_round": 3.0668,
+      "efficiency_vs_FB": 0.9543,
+      "team_coord_rate": 0.1343,
+      "missed_coord_rate": 0.7068,
+      "false_coord_rate": 0.3516
+    },
+    {
+      "family": "K3-of-4",
+      "label": "K3-pub",
+      "info": "public",
+      "welfare_per_round": 3.0561,
+      "efficiency_vs_FB": 0.951,
+      "team_coord_rate": 0.0843,
+      "missed_coord_rate": 0.8089,
+      "false_coord_rate": 0.0082
+    },
+    {
+      "family": "K3-of-4-Cmin",
+      "label": "K3-m2-pub",
+      "info": "public",
+      "welfare_per_round": 3.0561,
+      "efficiency_vs_FB": 0.951,
+      "team_coord_rate": 0.0843,
+      "missed_coord_rate": 0.8089,
+      "false_coord_rate": 0.0082
+    },
+    {
+      "family": "HS",
+      "label": "HS-K1-pri",
+      "info": "private",
+      "welfare_per_round": 3.0415,
+      "efficiency_vs_FB": 0.9464,
+      "team_coord_rate": 0.1365,
+      "missed_coord_rate": 0.7222,
+      "false_coord_rate": 0.3832
+    },
+    {
+      "family": "K3-of-4",
+      "label": "K3-pri",
+      "info": "private",
+      "welfare_per_round": 2.9964,
+      "efficiency_vs_FB": 0.9324,
+      "team_coord_rate": 0.0775,
+      "missed_coord_rate": 0.8454,
+      "false_coord_rate": 0.0416
+    },
+    {
+      "family": "K3-of-4-Cmin",
+      "label": "K3-m2-pri",
+      "info": "private",
+      "welfare_per_round": 2.9964,
+      "efficiency_vs_FB": 0.9324,
+      "team_coord_rate": 0.0775,
+      "missed_coord_rate": 0.8454,
+      "false_coord_rate": 0.0416
+    },
+    {
+      "family": "PC",
+      "label": "K1-pri",
+      "info": "private",
+      "welfare_per_round": 2.985,
+      "efficiency_vs_FB": 0.9288,
+      "team_coord_rate": 0.2026,
+      "missed_coord_rate": 0.5168,
+      "false_coord_rate": 0.6039
+    },
+    {
+      "family": "PC-Cmax",
+      "label": "K1-M12-pri",
+      "info": "private",
+      "welfare_per_round": 2.9844,
+      "efficiency_vs_FB": 0.9287,
+      "team_coord_rate": 0.2028,
+      "missed_coord_rate": 0.5166,
+      "false_coord_rate": 0.6045
+    },
+    {
+      "family": "PP",
+      "label": "K4-pub",
+      "info": "public",
+      "welfare_per_round": 2.9513,
+      "efficiency_vs_FB": 0.9184,
+      "team_coord_rate": 0.0682,
+      "missed_coord_rate": 0.8698,
+      "false_coord_rate": 0.0006
+    },
+    {
+      "family": "PP-Cmin",
+      "label": "K4-m2-pub",
+      "info": "public",
+      "welfare_per_round": 2.9513,
+      "efficiency_vs_FB": 0.9184,
+      "team_coord_rate": 0.0682,
+      "missed_coord_rate": 0.8698,
+      "false_coord_rate": 0.0006
+    },
+    {
+      "family": "PP",
+      "label": "K4-pri",
+      "info": "private",
+      "welfare_per_round": 2.85,
+      "efficiency_vs_FB": 0.8869,
+      "team_coord_rate": 0.0582,
+      "missed_coord_rate": 0.9004,
+      "false_coord_rate": 0.0108
+    },
+    {
+      "family": "PP-Cmin",
+      "label": "K4-m2-pri",
+      "info": "private",
+      "welfare_per_round": 2.85,
+      "efficiency_vs_FB": 0.8869,
+      "team_coord_rate": 0.0582,
+      "missed_coord_rate": 0.9004,
+      "false_coord_rate": 0.0108
+    }
+  ],
+  "simulator_base_rules": [
+    {
+      "label": "K1-pri",
+      "welfare_per_round": 2.985,
+      "team_coord_rate": 0.2026,
+      "individual_coord_rate": 0.0767,
+      "vote_conversion": 1.0,
+      "missed_coord_rate": 0.5168,
+      "false_coord_rate": 0.6039,
+      "mean_backlog": 0.7283
+    },
+    {
+      "label": "K4-pri",
+      "welfare_per_round": 2.85,
+      "team_coord_rate": 0.0582,
+      "individual_coord_rate": 0.4073,
+      "vote_conversion": 0.1548,
+      "missed_coord_rate": 0.9004,
+      "false_coord_rate": 0.0108,
+      "mean_backlog": 2.5657
+    },
+    {
+      "label": "K1-pub",
+      "welfare_per_round": 3.1121,
+      "team_coord_rate": 0.1713,
+      "individual_coord_rate": 0.0669,
+      "vote_conversion": 1.0,
+      "missed_coord_rate": 0.4245,
+      "false_coord_rate": 0.4608,
+      "mean_backlog": 0.7359
+    },
+    {
+      "label": "K4-pub",
+      "welfare_per_round": 2.9513,
+      "team_coord_rate": 0.0682,
+      "individual_coord_rate": 0.3461,
+      "vote_conversion": 0.2157,
+      "missed_coord_rate": 0.8698,
+      "false_coord_rate": 0.0006,
+      "mean_backlog": 2.1547
+    }
+  ],
+  "adaptive_exact": {
+    "welfare_per_round": 3.1932692033043106,
+    "team_coord_rate": 0.12645095845215865,
+    "individual_coord_rate": 0.10918071676532418,
+    "missed_coord_rate": 0.39729380471677334,
+    "false_coord_rate": 0.00034709803464561407,
+    "mean_backlog": 0.9765445252610894,
+    "repair_precision": 0.9999999998718763,
+    "repair_coverage_approx": 0.9429639878020396,
+    "vote_conversion": 0.47598271489682775,
+    "public_share": 0.7372326561158721,
+    "share_K1": 0.2449922428961834,
+    "share_K2": 0.0,
+    "share_K3": 0.0,
+    "share_K4": 0.7550077571038165,
+    "efficiency_vs_FB": 0.9936523544726117
+  },
+  "adaptive_exact_private_only": {
+    "welfare_per_round": 3.182711128254717,
+    "team_coord_rate": 0.12387921000223433,
+    "individual_coord_rate": 0.1543143680539944,
+    "missed_coord_rate": 0.4571554005325536,
+    "false_coord_rate": 0.009346817870400885,
+    "mean_backlog": 1.0213457261057501,
+    "repair_precision": 0.999597244157016,
+    "repair_coverage_approx": 0.9405224099984305,
+    "vote_conversion": 0.31159442688378414,
+    "public_share": 0.0,
+    "share_K1": 0.263302196861379,
+    "share_K2": 0.0,
+    "share_K3": 0.0,
+    "share_K4": 0.7366978031386209,
+    "efficiency_vs_FB": 0.9903669890794053
+  },
+  "adaptive_exact_public_only": {
+    "welfare_per_round": 3.1928136436232473,
+    "team_coord_rate": 0.1259974685515278,
+    "individual_coord_rate": 0.0959853610478374,
+    "missed_coord_rate": 0.4065577089852733,
+    "false_coord_rate": 0.0005046831348988249,
+    "mean_backlog": 0.9825049056752428,
+    "repair_precision": 0.9999999998718121,
+    "repair_coverage_approx": 0.9426455361979241,
+    "vote_conversion": 0.5400773084896064,
+    "public_share": 1.0,
+    "share_K1": 0.24775665244540002,
+    "share_K2": 0.0,
+    "share_K3": 0.0,
+    "share_K4": 0.7522433475546001,
+    "efficiency_vs_FB": 0.9935105975705556
+  },
+  "adaptive_consistent_members": {
+    "welfare_per_round": 3.1955210638617646,
+    "team_coord_rate": 0.12749076000042653,
+    "individual_coord_rate": 0.06728710150461989,
+    "missed_coord_rate": 0.3752170874422716,
+    "false_coord_rate": 1.5383375578120314e-06,
+    "mean_backlog": 0.9631241976558119,
+    "repair_precision": 0.9999999999574791,
+    "repair_coverage_approx": 0.9436807520104169,
+    "vote_conversion": 0.7983022642237626,
+    "public_share": 0.6530358603976352,
+    "share_K1": 0.23864524640386822,
+    "share_K2": 0.0,
+    "share_K3": 0.0,
+    "share_K4": 0.761354753596132,
+    "efficiency_vs_FB": 0.99435306788022,
+    "iterations": {
+      "iter": 17,
+      "policy_changes": 0,
+      "max_q_change": 9.951256704221478e-07
+    }
+  },
+  "q_learning": {
+    "welfare_per_round": 3.159954495743117,
+    "team_coord_rate": 0.11618912158910684,
+    "individual_coord_rate": 0.13151633068061316,
+    "missed_coord_rate": 0.6342826743680804,
+    "false_coord_rate": 0.09411812030390121,
+    "mean_backlog": 1.137991019738372,
+    "repair_precision": 0.9999215535597833,
+    "repair_coverage_approx": 0.934298166396772,
+    "vote_conversion": 0.4227046196795821,
+    "public_share": 0.5348304944577428,
+    "share_K1": 0.15871476010676966,
+    "share_K2": 0.26505809958121496,
+    "share_K3": 0.41296428066400703,
+    "share_K4": 0.1632628596480084,
+    "efficiency_vs_FB": 0.9832857879543576,
+    "learning_curve": [
+      {
+        "simulated_rounds": 10000,
+        "welfare_per_round": 3.0273863673329964,
+        "net": 3.0273863673329964
+      },
+      {
+        "simulated_rounds": 16000,
+        "welfare_per_round": 3.091304821855873,
+        "net": 3.091304821855873
+      },
+      {
+        "simulated_rounds": 28000,
+        "welfare_per_round": 3.0272716240446806,
+        "net": 3.0272716240446806
+      },
+      {
+        "simulated_rounds": 46000,
+        "welfare_per_round": 3.1174692877651555,
+        "net": 3.1174692877651555
+      },
+      {
+        "simulated_rounds": 78000,
+        "welfare_per_round": 3.1710676065272385,
+        "net": 3.1710676065272385
+      },
+      {
+        "simulated_rounds": 132000,
+        "welfare_per_round": 3.172636388668591,
+        "net": 3.172636388668591
+      },
+      {
+        "simulated_rounds": 224000,
+        "welfare_per_round": 3.1374919733180238,
+        "net": 3.1374919733180238
+      },
+      {
+        "simulated_rounds": 376000,
+        "welfare_per_round": 3.1620064251239355,
+        "net": 3.1620064251239355
+      },
+      {
+        "simulated_rounds": 632000,
+        "welfare_per_round": 3.180721042554035,
+        "net": 3.180721042554035
+      },
+      {
+        "simulated_rounds": 1062000,
+        "welfare_per_round": 3.1712354798440052,
+        "net": 3.1712354798440052
+      },
+      {
+        "simulated_rounds": 1786000,
+        "welfare_per_round": 3.172339222694292,
+        "net": 3.172339222694292
+      },
+      {
+        "simulated_rounds": 3000000,
+        "welfare_per_round": 3.159954495743117,
+        "net": 3.159954495743117
+      }
+    ]
+  },
+  "linear_adp": {
+    "welfare_per_round": 3.1931686001643986,
+    "team_coord_rate": 0.12618419707464823,
+    "individual_coord_rate": 0.10966901113632094,
+    "missed_coord_rate": 0.40265376729247815,
+    "false_coord_rate": 0.0003472000048126566,
+    "mean_backlog": 0.9811994636253671,
+    "repair_precision": 0.9999999998718383,
+    "repair_coverage_approx": 0.9427095782367293,
+    "vote_conversion": 0.4730845078182769,
+    "public_share": 0.7387095285442952,
+    "share_K1": 0.24426217582651488,
+    "share_K2": 0.0,
+    "share_K3": 0.0,
+    "share_K4": 0.7557378241734851,
+    "efficiency_vs_FB": 0.9936210497060929,
+    "weights": {
+      "const": 113.1363,
+      "xbar": 1.3849,
+      "xmax": -0.8109,
+      "n_with_issue": -1.3443,
+      "tau": -0.0881,
+      "tau2": 0.0405,
+      "xbar_tau": 0.0519
+    }
+  },
+  "time_switch_best": [
+    {
+      "info": "public",
+      "K_before": 2,
+      "K_after": 1,
+      "switch_tau": 6,
+      "welfare_per_round": 3.1476,
+      "team_coord_rate": 0.132,
+      "individual_coord_rate": 0.0977,
+      "missed_coord_rate": 0.5874,
+      "false_coord_rate": 0.227,
+      "mean_backlog": 1.0115,
+      "repair_precision": 0.9943,
+      "repair_coverage_approx": 0.9405,
+      "vote_conversion": 0.6672,
+      "public_share": 1.0,
+      "share_K1": 0.2412,
+      "share_K2": 0.7588,
+      "share_K3": 0.0,
+      "share_K4": 0.0,
+      "net": 3.1476
+    },
+    {
+      "info": "public",
+      "K_before": 2,
+      "K_after": 1,
+      "switch_tau": 7,
+      "welfare_per_round": 3.1475,
+      "team_coord_rate": 0.1262,
+      "individual_coord_rate": 0.1042,
+      "missed_coord_rate": 0.6122,
+      "false_coord_rate": 0.1896,
+      "mean_backlog": 1.0653,
+      "repair_precision": 0.9963,
+      "repair_coverage_approx": 0.9378,
+      "vote_conversion": 0.6343,
+      "public_share": 1.0,
+      "share_K1": 0.1775,
+      "share_K2": 0.8225,
+      "share_K3": 0.0,
+      "share_K4": 0.0,
+      "net": 3.1475
+    },
+    {
+      "info": "public",
+      "K_before": 2,
+      "K_after": 1,
+      "switch_tau": 8,
+      "welfare_per_round": 3.1463,
+      "team_coord_rate": 0.1219,
+      "individual_coord_rate": 0.1096,
+      "missed_coord_rate": 0.6309,
+      "false_coord_rate": 0.1605,
+      "mean_backlog": 1.1095,
+      "repair_precision": 0.9975,
+      "repair_coverage_approx": 0.9355,
+      "vote_conversion": 0.6117,
+      "public_share": 1.0,
+      "share_K1": 0.1299,
+      "share_K2": 0.8701,
+      "share_K3": 0.0,
+      "share_K4": 0.0,
+      "net": 3.1463
+    },
+    {
+      "info": "public",
+      "K_before": 2,
+      "K_after": 1,
+      "switch_tau": 5,
+      "welfare_per_round": 3.1457,
+      "team_coord_rate": 0.1393,
+      "individual_coord_rate": 0.0901,
+      "missed_coord_rate": 0.5554,
+      "false_coord_rate": 0.2737,
+      "mean_backlog": 0.9483,
+      "repair_precision": 0.9913,
+      "repair_coverage_approx": 0.9438,
+      "vote_conversion": 0.7153,
+      "public_share": 1.0,
+      "share_K1": 0.3262,
+      "share_K2": 0.6738,
+      "share_K3": 0.0,
+      "share_K4": 0.0,
+      "net": 3.1457
+    },
+    {
+      "info": "public",
+      "K_before": 2,
+      "K_after": 1,
+      "switch_tau": 9,
+      "welfare_per_round": 3.1448,
+      "team_coord_rate": 0.1186,
+      "individual_coord_rate": 0.1139,
+      "missed_coord_rate": 0.645,
+      "false_coord_rate": 0.1384,
+      "mean_backlog": 1.1449,
+      "repair_precision": 0.9984,
+      "repair_coverage_approx": 0.9337,
+      "vote_conversion": 0.5962,
+      "public_share": 1.0,
+      "share_K1": 0.0946,
+      "share_K2": 0.9054,
+      "share_K3": 0.0,
+      "share_K4": 0.0,
+      "net": 3.1448
+    }
+  ],
+  "test_set_simulation": {
+    "PC-private": {
+      "welfare_per_round": 2.9881,
+      "team_coord_rate": 0.2021,
+      "individual_coord_rate": 0.0761,
+      "false_coord_rate": 0.6014,
+      "missed_coord_rate": 0.5128,
+      "repair_precision": 0.8032,
+      "repair_coverage": 0.951,
+      "mean_backlog": 0.7248,
+      "vote_conversion": 1.0
+    },
+    "PC-public": {
+      "welfare_per_round": 3.1177,
+      "team_coord_rate": 0.1704,
+      "individual_coord_rate": 0.0661,
+      "false_coord_rate": 0.4574,
+      "missed_coord_rate": 0.4231,
+      "repair_precision": 0.9619,
+      "repair_coverage": 0.9515,
+      "mean_backlog": 0.7299,
+      "vote_conversion": 1.0
+    },
+    "PP-private": {
+      "welfare_per_round": 2.8563,
+      "team_coord_rate": 0.0575,
+      "individual_coord_rate": 0.4061,
+      "false_coord_rate": 0.0098,
+      "missed_coord_rate": 0.9006,
+      "repair_precision": 0.9996,
+      "repair_coverage": 0.8564,
+      "mean_backlog": 2.552,
+      "vote_conversion": 0.1535
+    },
+    "PP-public": {
+      "welfare_per_round": 2.9576,
+      "team_coord_rate": 0.0669,
+      "individual_coord_rate": 0.3436,
+      "false_coord_rate": 0.0009,
+      "missed_coord_rate": 0.8717,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.8704,
+      "mean_backlog": 2.1485,
+      "vote_conversion": 0.2131
+    },
+    "best static (K2-pub)": {
+      "welfare_per_round": 3.1388,
+      "team_coord_rate": 0.1085,
+      "individual_coord_rate": 0.1271,
+      "false_coord_rate": 0.0755,
+      "missed_coord_rate": 0.6874,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.9229,
+      "mean_backlog": 1.2555,
+      "vote_conversion": 0.5556
+    },
+    "best FI (K5-M6-pri)": {
+      "welfare_per_round": 3.0696,
+      "team_coord_rate": 0.134,
+      "individual_coord_rate": 0.0,
+      "false_coord_rate": 0.3527,
+      "missed_coord_rate": 0.7091,
+      "repair_precision": 0.9142,
+      "repair_coverage": 0.9284,
+      "mean_backlog": 1.1634,
+      "vote_conversion": 0.0
+    },
+    "adaptive (exact DP)": {
+      "welfare_per_round": 3.1965,
+      "team_coord_rate": 0.1261,
+      "individual_coord_rate": 0.1092,
+      "false_coord_rate": 0.0003,
+      "missed_coord_rate": 0.3932,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.9409,
+      "mean_backlog": 0.9705,
+      "vote_conversion": 0.4734
+    },
+    "adaptive (Q-learning)": {
+      "welfare_per_round": 3.1642,
+      "team_coord_rate": 0.115,
+      "individual_coord_rate": 0.1311,
+      "false_coord_rate": 0.0948,
+      "missed_coord_rate": 0.6394,
+      "repair_precision": 0.9998,
+      "repair_coverage": 0.9285,
+      "mean_backlog": 1.1361,
+      "vote_conversion": 0.4196
+    },
+    "adaptive (linear ADP)": {
+      "welfare_per_round": 3.1957,
+      "team_coord_rate": 0.126,
+      "individual_coord_rate": 0.1094,
+      "false_coord_rate": 0.0003,
+      "missed_coord_rate": 0.3978,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.9403,
+      "mean_backlog": 0.9754,
+      "vote_conversion": 0.4719
+    },
+    "time switch K2->K1 at tau 6 (public)": {
+      "welfare_per_round": 3.1519,
+      "team_coord_rate": 0.1309,
+      "individual_coord_rate": 0.0971,
+      "false_coord_rate": 0.2299,
+      "missed_coord_rate": 0.5916,
+      "repair_precision": 0.9944,
+      "repair_coverage": 0.9367,
+      "mean_backlog": 1.0079,
+      "vote_conversion": 0.6632
+    },
+    "first best": {
+      "welfare_per_round": 3.2148,
+      "team_coord_rate": 0.1388,
+      "individual_coord_rate": 0.1647,
+      "false_coord_rate": 0.0,
+      "missed_coord_rate": 0.0,
+      "repair_precision": 1.0,
+      "repair_coverage": 0.9482,
+      "mean_backlog": 0.8206,
+      "vote_conversion": 1.0
+    }
+  },
+  "test_set_welfare_ci": {
+    "PC-private": [
+      2.9810164165864874,
+      2.9951690623399894
+    ],
+    "PC-public": [
+      3.109636554439488,
+      3.125626076748064
+    ],
+    "PP-private": [
+      2.8425115777088905,
+      2.869591777165865
+    ],
+    "PP-public": [
+      2.947143889759388,
+      2.968925982879485
+    ],
+    "best static (K2-pub)": [
+      3.1309595759644497,
+      3.1469824898803647
+    ],
+    "best FI (K5-M6-pri)": [
+      3.0625352759510576,
+      3.077182418452934
+    ],
+    "adaptive (exact DP)": [
+      3.1891721896209018,
+      3.2039694422781273
+    ],
+    "adaptive (Q-learning)": [
+      3.1560734817649614,
+      3.1722334073634566
+    ],
+    "adaptive (linear ADP)": [
+      3.1885157665636177,
+      3.2033642018074944
+    ],
+    "time switch K2->K1 at tau 6 (public)": [
+      3.144338392055121,
+      3.159235221242031
+    ],
+    "first best": [
+      3.2072977834182272,
+      3.2222559667843287
+    ]
+  },
+  "robustness": [
+    {
+      "case": "main",
+      "adaptive_welfare": 3.1933,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1363,
+      "PC-public": 3.1121,
+      "PP-public": 2.9513,
+      "PC-private": 2.985,
+      "PP-private": 2.85,
+      "adaptive_gain_over_best_static": 0.057,
+      "adaptive_share_K1": 0.245,
+      "adaptive_public_share": 0.7372
+    },
+    {
+      "case": "alpha low (CI)",
+      "adaptive_welfare": 3.193,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1347,
+      "PC-public": 3.1088,
+      "PP-public": 2.9442,
+      "PC-private": 2.9814,
+      "PP-private": 2.8451,
+      "adaptive_gain_over_best_static": 0.0583,
+      "adaptive_share_K1": 0.2455,
+      "adaptive_public_share": 0.7223
+    },
+    {
+      "case": "alpha high (CI)",
+      "adaptive_welfare": 3.1936,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.138,
+      "PC-public": 3.1156,
+      "PP-public": 2.9589,
+      "PC-private": 2.9889,
+      "PP-private": 2.8555,
+      "adaptive_gain_over_best_static": 0.0556,
+      "adaptive_share_K1": 0.2444,
+      "adaptive_public_share": 0.7479
+    },
+    {
+      "case": "lambda low (CI)",
+      "adaptive_welfare": 3.1928,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1337,
+      "PC-public": 3.1075,
+      "PP-public": 2.9426,
+      "PC-private": 2.9776,
+      "PP-private": 2.8422,
+      "adaptive_gain_over_best_static": 0.0591,
+      "adaptive_share_K1": 0.2458,
+      "adaptive_public_share": 0.7196
+    },
+    {
+      "case": "lambda high (CI)",
+      "adaptive_welfare": 3.194,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.14,
+      "PC-public": 3.1184,
+      "PP-public": 2.9637,
+      "PC-private": 2.9958,
+      "PP-private": 2.8609,
+      "adaptive_gain_over_best_static": 0.054,
+      "adaptive_share_K1": 0.2437,
+      "adaptive_public_share": 0.7444
+    },
+    {
+      "case": "K2/K3 intercept PC-like",
+      "adaptive_welfare": 3.1933,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1477,
+      "PC-public": 3.1121,
+      "PP-public": 2.9513,
+      "PC-private": 2.985,
+      "PP-private": 2.85,
+      "adaptive_gain_over_best_static": 0.0456,
+      "adaptive_share_K1": 0.245,
+      "adaptive_public_share": 0.7372
+    },
+    {
+      "case": "K2/K3 intercept PP-like",
+      "adaptive_welfare": 3.1933,
+      "best_static_vote_rule": "K1-pub",
+      "best_static_welfare": 3.1121,
+      "PC-public": 3.1121,
+      "PP-public": 2.9513,
+      "PC-private": 2.985,
+      "PP-private": 2.85,
+      "adaptive_gain_over_best_static": 0.0812,
+      "adaptive_share_K1": 0.245,
+      "adaptive_public_share": 0.7372
+    },
+    {
+      "case": "no tau=1 artefact (prompt fixed)",
+      "adaptive_welfare": 3.1939,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1368,
+      "PC-public": 3.0982,
+      "PP-public": 2.9517,
+      "PC-private": 2.9585,
+      "PP-private": 2.8501,
+      "adaptive_gain_over_best_static": 0.0571,
+      "adaptive_share_K1": 0.2423,
+      "adaptive_public_share": 0.739
+    },
+    {
+      "case": "selfish members (alpha=0)",
+      "adaptive_welfare": 3.1944,
+      "best_static_vote_rule": "K2-pri",
+      "best_static_welfare": 3.1025,
+      "PC-public": 2.9325,
+      "PP-public": 2.3355,
+      "PC-private": 2.8406,
+      "PP-private": 2.5871,
+      "adaptive_gain_over_best_static": 0.0919,
+      "adaptive_share_K1": 0.2331,
+      "adaptive_public_share": 0.1149
+    },
+    {
+      "case": "team-welfare members (alpha=1)",
+      "adaptive_welfare": 3.1962,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1502,
+      "PC-public": 3.1374,
+      "PP-public": 3.0043,
+      "PC-private": 3.0148,
+      "PP-private": 2.8912,
+      "adaptive_gain_over_best_static": 0.046,
+      "adaptive_share_K1": 0.2391,
+      "adaptive_public_share": 0.8244
+    },
+    {
+      "case": "latent-class team (0, 0, 0, 0) (weight 0.02)",
+      "adaptive_welfare": 3.1961,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1483,
+      "PC-public": 3.1211,
+      "PP-public": 2.9957,
+      "PC-private": 2.9671,
+      "PP-private": 2.8548,
+      "adaptive_gain_over_best_static": 0.0478,
+      "adaptive_share_K1": 0.2366,
+      "adaptive_public_share": 0.7177
+    },
+    {
+      "case": "latent-class team (0, 0, 0, 1) (weight 0.07)",
+      "adaptive_welfare": 3.1995,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1462,
+      "PC-public": 3.1339,
+      "PP-public": 2.9544,
+      "PC-private": 2.9998,
+      "PP-private": 2.8355,
+      "adaptive_gain_over_best_static": 0.0533,
+      "adaptive_share_K1": 0.2287,
+      "adaptive_public_share": 0.7497
+    },
+    {
+      "case": "latent-class team (0, 0, 0, 2) (weight 0.05)",
+      "adaptive_welfare": 3.1938,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.141,
+      "PC-public": 3.1066,
+      "PP-public": 2.981,
+      "PC-private": 2.958,
+      "PP-private": 2.8532,
+      "adaptive_gain_over_best_static": 0.0527,
+      "adaptive_share_K1": 0.2426,
+      "adaptive_public_share": 0.6955
+    },
+    {
+      "case": "latent-class team (0, 0, 1, 1) (weight 0.12)",
+      "adaptive_welfare": 3.2019,
+      "best_static_vote_rule": "K1-pub",
+      "best_static_welfare": 3.1462,
+      "PC-public": 3.1462,
+      "PP-public": 2.9269,
+      "PC-private": 3.0326,
+      "PP-private": 2.8217,
+      "adaptive_gain_over_best_static": 0.0557,
+      "adaptive_share_K1": 0.2218,
+      "adaptive_public_share": 0.6051
+    },
+    {
+      "case": "latent-class team (0, 0, 1, 2) (weight 0.15)",
+      "adaptive_welfare": 3.1979,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1393,
+      "PC-public": 3.1199,
+      "PP-public": 2.9433,
+      "PC-private": 2.989,
+      "PP-private": 2.8341,
+      "adaptive_gain_over_best_static": 0.0586,
+      "adaptive_share_K1": 0.2335,
+      "adaptive_public_share": 0.7173
+    },
+    {
+      "case": "latent-class team (0, 0, 2, 2) (weight 0.05)",
+      "adaptive_welfare": 3.1905,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1319,
+      "PC-public": 3.0915,
+      "PP-public": 2.9635,
+      "PC-private": 2.9495,
+      "PP-private": 2.8508,
+      "adaptive_gain_over_best_static": 0.0586,
+      "adaptive_share_K1": 0.2506,
+      "adaptive_public_share": 0.6897
+    },
+    {
+      "case": "latent-class team (0, 1, 1, 1) (weight 0.09)",
+      "adaptive_welfare": 3.2038,
+      "best_static_vote_rule": "K1-pub",
+      "best_static_welfare": 3.1582,
+      "PC-public": 3.1582,
+      "PP-public": 2.9069,
+      "PC-private": 3.0627,
+      "PP-private": 2.8086,
+      "adaptive_gain_over_best_static": 0.0456,
+      "adaptive_share_K1": 0.2153,
+      "adaptive_public_share": 0.5155
+    },
+    {
+      "case": "latent-class team (0, 1, 1, 2) (weight 0.17)",
+      "adaptive_welfare": 3.2008,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1377,
+      "PC-public": 3.1326,
+      "PP-public": 2.9169,
+      "PC-private": 3.0207,
+      "PP-private": 2.821,
+      "adaptive_gain_over_best_static": 0.0631,
+      "adaptive_share_K1": 0.2255,
+      "adaptive_public_share": 0.6234
+    },
+    {
+      "case": "latent-class team (0, 1, 2, 2) (weight 0.10)",
+      "adaptive_welfare": 3.1958,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1307,
+      "PC-public": 3.1055,
+      "PP-public": 2.9307,
+      "PC-private": 2.9791,
+      "PP-private": 2.8321,
+      "adaptive_gain_over_best_static": 0.065,
+      "adaptive_share_K1": 0.2397,
+      "adaptive_public_share": 0.7444
+    },
+    {
+      "case": "latent-class team (0, 2, 2, 2) (weight 0.02)",
+      "adaptive_welfare": 3.1856,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.12,
+      "PC-public": 3.0755,
+      "PP-public": 2.944,
+      "PC-private": 2.941,
+      "PP-private": 2.8473,
+      "adaptive_gain_over_best_static": 0.0656,
+      "adaptive_share_K1": 0.2618,
+      "adaptive_public_share": 0.7076
+    },
+    {
+      "case": "latent-class team (1, 1, 1, 1) (weight 0.02)",
+      "adaptive_welfare": 3.2054,
+      "best_static_vote_rule": "K1-pub",
+      "best_static_welfare": 3.17,
+      "PC-public": 3.17,
+      "PP-public": 2.8913,
+      "PC-private": 3.0889,
+      "PP-private": 2.7928,
+      "adaptive_gain_over_best_static": 0.0354,
+      "adaptive_share_K1": 0.209,
+      "adaptive_public_share": 0.5146
+    },
+    {
+      "case": "latent-class team (1, 1, 1, 2) (weight 0.06)",
+      "adaptive_welfare": 3.203,
+      "best_static_vote_rule": "K1-pub",
+      "best_static_welfare": 3.1448,
+      "PC-public": 3.1448,
+      "PP-public": 2.8976,
+      "PC-private": 3.051,
+      "PP-private": 2.8089,
+      "adaptive_gain_over_best_static": 0.0582,
+      "adaptive_share_K1": 0.2186,
+      "adaptive_public_share": 0.5256
+    },
+    {
+      "case": "latent-class team (1, 1, 2, 2) (weight 0.06)",
+      "adaptive_welfare": 3.1994,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.1298,
+      "PC-public": 3.1184,
+      "PP-public": 2.9063,
+      "PC-private": 3.0094,
+      "PP-private": 2.8195,
+      "adaptive_gain_over_best_static": 0.0697,
+      "adaptive_share_K1": 0.2302,
+      "adaptive_public_share": 0.6234
+    },
+    {
+      "case": "latent-class team (1, 2, 2, 2) (weight 0.02)",
+      "adaptive_welfare": 3.1929,
+      "best_static_vote_rule": "K2-pub",
+      "best_static_welfare": 3.12,
+      "PC-public": 3.0905,
+      "PP-public": 2.9165,
+      "PC-private": 2.9695,
+      "PP-private": 2.8293,
+      "adaptive_gain_over_best_static": 0.0729,
+      "adaptive_share_K1": 0.2478,
+      "adaptive_public_share": 0.7428
+    }
+  ],
+  "operating_cost_scenarios": [
+    {
+      "c_C": 0.0,
+      "c_I": 0.0,
+      "c_K": 0.0,
+      "best_static": "K2-pub",
+      "best_static_net": 3.1363,
+      "adaptive_net": 3.1933,
+      "adaptive_public_share": 0.7372,
+      "adaptive_meeting_rate": 0.1265
+    },
+    {
+      "c_C": 0.0,
+      "c_I": 0.0,
+      "c_K": 0.02,
+      "best_static": "HS-K1-pub",
+      "best_static_net": 3.1231,
+      "adaptive_net": 3.1933,
+      "adaptive_public_share": 0.7372,
+      "adaptive_meeting_rate": 0.1265
+    },
+    {
+      "c_C": 0.0,
+      "c_I": 0.05,
+      "c_K": 0.0,
+      "best_static": "K2-pri",
+      "best_static_net": 3.0916,
+      "adaptive_net": 3.1872,
+      "adaptive_public_share": 0.0566,
+      "adaptive_meeting_rate": 0.1253
+    },
+    {
+      "c_C": 0.0,
+      "c_I": 0.05,
+      "c_K": 0.02,
+      "best_static": "HS-K1-pub",
+      "best_static_net": 3.0731,
+      "adaptive_net": 3.1872,
+      "adaptive_public_share": 0.0566,
+      "adaptive_meeting_rate": 0.1253
+    },
+    {
+      "c_C": 0.0,
+      "c_I": 0.1,
+      "c_K": 0.0,
+      "best_static": "K2-pri",
+      "best_static_net": 3.0916,
+      "adaptive_net": 3.1851,
+      "adaptive_public_share": 0.0358,
+      "adaptive_meeting_rate": 0.125
+    },
+    {
+      "c_C": 0.0,
+      "c_I": 0.1,
+      "c_K": 0.02,
+      "best_static": "K2-pri",
+      "best_static_net": 3.0716,
+      "adaptive_net": 3.1851,
+      "adaptive_public_share": 0.0358,
+      "adaptive_meeting_rate": 0.125
+    },
+    {
+      "c_C": 0.5,
+      "c_I": 0.0,
+      "c_K": 0.0,
+      "best_static": "K2-pub",
+      "best_static_net": 3.0815,
+      "adaptive_net": 3.1302,
+      "adaptive_public_share": 0.7419,
+      "adaptive_meeting_rate": 0.1248
+    },
+    {
+      "c_C": 0.5,
+      "c_I": 0.0,
+      "c_K": 0.02,
+      "best_static": "HS-K1-pub",
+      "best_static_net": 3.062,
+      "adaptive_net": 3.1302,
+      "adaptive_public_share": 0.7419,
+      "adaptive_meeting_rate": 0.1248
+    },
+    {
+      "c_C": 0.5,
+      "c_I": 0.05,
+      "c_K": 0.0,
+      "best_static": "K2-m2-pri",
+      "best_static_net": 3.0353,
+      "adaptive_net": 3.1247,
+      "adaptive_public_share": 0.0597,
+      "adaptive_meeting_rate": 0.1237
+    },
+    {
+      "c_C": 0.5,
+      "c_I": 0.05,
+      "c_K": 0.02,
+      "best_static": "K2-m2-pri",
+      "best_static_net": 3.0153,
+      "adaptive_net": 3.1247,
+      "adaptive_public_share": 0.0597,
+      "adaptive_meeting_rate": 0.1237
+    },
+    {
+      "c_C": 0.5,
+      "c_I": 0.1,
+      "c_K": 0.0,
+      "best_static": "K2-m2-pri",
+      "best_static_net": 3.0353,
+      "adaptive_net": 3.1228,
+      "adaptive_public_share": 0.0327,
+      "adaptive_meeting_rate": 0.1234
+    },
+    {
+      "c_C": 0.5,
+      "c_I": 0.1,
+      "c_K": 0.02,
+      "best_static": "K2-m2-pri",
+      "best_static_net": 3.0153,
+      "adaptive_net": 3.1228,
+      "adaptive_public_share": 0.0327,
+      "adaptive_meeting_rate": 0.1234
+    },
+    {
+      "c_C": 1.0,
+      "c_I": 0.0,
+      "c_K": 0.0,
+      "best_static": "K2-pub",
+      "best_static_net": 3.0267,
+      "adaptive_net": 3.0679,
+      "adaptive_public_share": 0.7435,
+      "adaptive_meeting_rate": 0.1244
+    },
+    {
+      "c_C": 1.0,
+      "c_I": 0.0,
+      "c_K": 0.02,
+      "best_static": "K2-pub",
+      "best_static_net": 3.0067,
+      "adaptive_net": 3.0679,
+      "adaptive_public_share": 0.7435,
+      "adaptive_meeting_rate": 0.1244
+    },
+    {
+      "c_C": 1.0,
+      "c_I": 0.05,
+      "c_K": 0.0,
+      "best_static": "K2-m3-pri",
+      "best_static_net": 2.979,
+      "adaptive_net": 3.063,
+      "adaptive_public_share": 0.0529,
+      "adaptive_meeting_rate": 0.1233
+    },
+    {
+      "c_C": 1.0,
+      "c_I": 0.05,
+      "c_K": 0.02,
+      "best_static": "K2-m3-pri",
+      "best_static_net": 2.959,
+      "adaptive_net": 3.063,
+      "adaptive_public_share": 0.0529,
+      "adaptive_meeting_rate": 0.1233
+    },
+    {
+      "c_C": 1.0,
+      "c_I": 0.1,
+      "c_K": 0.0,
+      "best_static": "K2-m3-pri",
+      "best_static_net": 2.979,
+      "adaptive_net": 3.0612,
+      "adaptive_public_share": 0.0297,
+      "adaptive_meeting_rate": 0.123
+    },
+    {
+      "c_C": 1.0,
+      "c_I": 0.1,
+      "c_K": 0.02,
+      "best_static": "K2-m3-pri",
+      "best_static_net": 2.959,
+      "adaptive_net": 3.0612,
+      "adaptive_public_share": 0.0297,
+      "adaptive_meeting_rate": 0.123
+    }
+  ],
+  "reward_shaping_scenario": [
+    {
+      "label": "K1-pri",
+      "welfare_per_round": 2.985,
+      "team_coord_rate": 0.2026,
+      "missed_coord_rate": 0.5168,
+      "false_coord_rate": 0.6039
+    },
+    {
+      "label": "K1-pri-th0.5",
+      "welfare_per_round": 2.9795,
+      "team_coord_rate": 0.2025,
+      "missed_coord_rate": 0.5296,
+      "false_coord_rate": 0.6044
+    },
+    {
+      "label": "K1-pri-th1",
+      "welfare_per_round": 2.9738,
+      "team_coord_rate": 0.2026,
+      "missed_coord_rate": 0.5413,
+      "false_coord_rate": 0.6058
+    },
+    {
+      "label": "K4-pri",
+      "welfare_per_round": 2.85,
+      "team_coord_rate": 0.0582,
+      "missed_coord_rate": 0.9004,
+      "false_coord_rate": 0.0108
+    },
+    {
+      "label": "K4-pri-th0.5",
+      "welfare_per_round": 2.8493,
+      "team_coord_rate": 0.059,
+      "missed_coord_rate": 0.8989,
+      "false_coord_rate": 0.0155
+    },
+    {
+      "label": "K4-pri-th1",
+      "welfare_per_round": 2.8476,
+      "team_coord_rate": 0.0598,
+      "missed_coord_rate": 0.8975,
+      "false_coord_rate": 0.0212
+    },
+    {
+      "label": "K1-pub",
+      "welfare_per_round": 3.1121,
+      "team_coord_rate": 0.1713,
+      "missed_coord_rate": 0.4245,
+      "false_coord_rate": 0.4608
+    },
+    {
+      "label": "K1-pub-th0.5",
+      "welfare_per_round": 3.1129,
+      "team_coord_rate": 0.1707,
+      "missed_coord_rate": 0.4257,
+      "false_coord_rate": 0.4569
+    },
+    {
+      "label": "K1-pub-th1",
+      "welfare_per_round": 3.1132,
+      "team_coord_rate": 0.1705,
+      "missed_coord_rate": 0.4262,
+      "false_coord_rate": 0.4556
+    },
+    {
+      "label": "K4-pub",
+      "welfare_per_round": 2.9513,
+      "team_coord_rate": 0.0682,
+      "missed_coord_rate": 0.8698,
+      "false_coord_rate": 0.0006
+    },
+    {
+      "label": "K4-pub-th0.5",
+      "welfare_per_round": 2.9554,
+      "team_coord_rate": 0.0688,
+      "missed_coord_rate": 0.8679,
+      "false_coord_rate": 0.0006
+    },
+    {
+      "label": "K4-pub-th1",
+      "welfare_per_round": 2.9568,
+      "team_coord_rate": 0.069,
+      "missed_coord_rate": 0.8673,
+      "false_coord_rate": 0.0006
+    }
+  ]
+}

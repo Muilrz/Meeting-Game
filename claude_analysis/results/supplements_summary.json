@@ -1,0 +1,399 @@
+{
+  "S1_fixed_vote_recount": [
+    {
+      "cell": "PC-private",
+      "eligible_rounds": 1724,
+      "actual_meeting_rate": 0.2303,
+      "recount_K1": 0.2303,
+      "recount_K4": 0.0012,
+      "need_rate": 0.1845,
+      "missed_if_K1": 0.4591,
+      "missed_if_K4": 0.9969,
+      "false_if_K1": 0.5668,
+      "false_if_K4": 0.5
+    },
+    {
+      "cell": "PC-public",
+      "eligible_rounds": 1781,
+      "actual_meeting_rate": 0.1887,
+      "recount_K1": 0.1887,
+      "recount_K4": 0.0028,
+      "need_rate": 0.2162,
+      "missed_if_K1": 0.4753,
+      "missed_if_K4": 0.987,
+      "false_if_K1": 0.3988,
+      "false_if_K4": 0.0
+    },
+    {
+      "cell": "PP-private",
+      "eligible_rounds": 1983,
+      "actual_meeting_rate": 0.0661,
+      "recount_K1": 0.7322,
+      "recount_K4": 0.0661,
+      "need_rate": 0.5915,
+      "missed_if_K1": 0.052,
+      "missed_if_K4": 0.8917,
+      "false_if_K1": 0.2342,
+      "false_if_K4": 0.0305
+    },
+    {
+      "cell": "PP-public",
+      "eligible_rounds": 1971,
+      "actual_meeting_rate": 0.0731,
+      "recount_K1": 0.5469,
+      "recount_K4": 0.0731,
+      "need_rate": 0.588,
+      "missed_if_K1": 0.1795,
+      "missed_if_K4": 0.8775,
+      "false_if_K1": 0.1178,
+      "false_if_K4": 0.0139
+    }
+  ],
+  "S1_decomposition": [
+    {
+      "info": "private",
+      "PC_minus_PP_meeting_rate": 0.1642168993287491,
+      "ci_total": [
+        0.1535742017762939,
+        0.1773786852132631
+      ],
+      "counting_rule_part": 0.44764035484916453,
+      "ci_counting": [
+        0.4343106331685632,
+        0.46026043296055746
+      ],
+      "vote_behaviour_part": -0.2834234555204154,
+      "ci_behaviour": [
+        -0.2932954436543502,
+        -0.2706369633499407
+      ]
+    },
+    {
+      "info": "public",
+      "PC_minus_PP_meeting_rate": 0.11559869654060234,
+      "ci_total": [
+        0.10624668225640622,
+        0.12413493071762488
+      ],
+      "counting_rule_part": 0.3298608885550191,
+      "ci_counting": [
+        0.3178400214458849,
+        0.3398412717304452
+      ],
+      "vote_behaviour_part": -0.21426219201441676,
+      "ci_behaviour": [
+        -0.2246928748177351,
+        -0.2032768935363588
+      ]
+    }
+  ],
+  "S2_within_round_correlation": [
+    {
+      "cell": "PC-private",
+      "w_common_shock": 0.13,
+      "loglik_independent": -748.8966,
+      "loglik_correlated": -744.7198,
+      "obs_meeting_rate_eligible": 0.2303,
+      "pred_meeting_independent": 0.244,
+      "pred_meeting_correlated": 0.2369,
+      "obs_0C": 1327,
+      "obs_1C": 321,
+      "obs_2C": 62,
+      "obs_3C": 12,
+      "obs_4C": 2,
+      "indep_0C": 1303.4027,
+      "indep_1C": 354.2194,
+      "indep_2C": 60.489,
+      "indep_3C": 5.7158,
+      "indep_4C": 0.1731,
+      "corr_0C": 1315.6611,
+      "corr_1C": 336.1714,
+      "corr_2C": 62.4015,
+      "corr_3C": 7.0012,
+      "corr_4C": 2.7649
+    },
+    {
+      "cell": "PC-public",
+      "w_common_shock": 0.0,
+      "loglik_independent": -758.7784,
+      "loglik_correlated": -758.7784,
+      "obs_meeting_rate_eligible": 0.1887,
+      "pred_meeting_independent": 0.204,
+      "pred_meeting_correlated": 0.204,
+      "obs_0C": 1445,
+      "obs_1C": 222,
+      "obs_2C": 73,
+      "obs_3C": 36,
+      "obs_4C": 5,
+      "indep_0C": 1417.7149,
+      "indep_1C": 264.0425,
+      "indep_2C": 69.4998,
+      "indep_3C": 22.5802,
+      "indep_4C": 7.1626,
+      "corr_0C": 1417.7149,
+      "corr_1C": 264.0425,
+      "corr_2C": 69.4998,
+      "corr_3C": 22.5802,
+      "corr_4C": 7.1626
+    },
+    {
+      "cell": "PP-private",
+      "w_common_shock": 0.03,
+      "loglik_independent": -1959.0541,
+      "loglik_correlated": -1957.1642,
+      "obs_meeting_rate_eligible": 0.0661,
+      "pred_meeting_independent": 0.0651,
+      "pred_meeting_correlated": 0.0684,
+      "obs_0C": 531,
+      "obs_1C": 465,
+      "obs_2C": 468,
+      "obs_3C": 388,
+      "obs_4C": 131,
+      "indep_0C": 504.4611,
+      "indep_1C": 483.7502,
+      "indep_2C": 479.4789,
+      "indep_3C": 386.2394,
+      "indep_4C": 129.0703,
+      "corr_0C": 510.9243,
+      "corr_1C": 479.7125,
+      "corr_2C": 474.6441,
+      "corr_3C": 382.1695,
+      "corr_4C": 135.5496
+    },
+    {
+      "cell": "PP-public",
+      "w_common_shock": 0.05,
+      "loglik_independent": -1870.0539,
+      "loglik_correlated": -1862.0906,
+      "obs_meeting_rate_eligible": 0.0731,
+      "pred_meeting_independent": 0.0745,
+      "pred_meeting_correlated": 0.0839,
+      "obs_0C": 893,
+      "obs_1C": 317,
+      "obs_2C": 319,
+      "obs_3C": 298,
+      "obs_4C": 144,
+      "indep_0C": 829.1773,
+      "indep_1C": 408.9286,
+      "indep_2C": 321.3898,
+      "indep_3C": 264.6071,
+      "indep_4C": 146.8972,
+      "corr_0C": 850.9056,
+      "corr_1C": 392.5577,
+      "corr_2C": 307.4634,
+      "corr_3C": 254.6593,
+      "corr_4C": 165.414
+    }
+  ],
+  "S2_replay": [
+    {
+      "cell": "PC-private",
+      "votes": "independent",
+      "w": 0.0,
+      "welfare_per_round": 3.0739,
+      "team_coord_rate": 0.1887,
+      "missed_coord_rate": 0.4293,
+      "false_coord_rate": 0.5642,
+      "mean_backlog": 0.6551
+    },
+    {
+      "cell": "PC-private",
+      "votes": "correlated",
+      "w": 0.13,
+      "welfare_per_round": 3.0763,
+      "team_coord_rate": 0.1869,
+      "missed_coord_rate": 0.4468,
+      "false_coord_rate": 0.5616,
+      "mean_backlog": 0.6652
+    },
+    {
+      "cell": "PC-public",
+      "votes": "independent",
+      "w": 0.0,
+      "welfare_per_round": 3.129,
+      "team_coord_rate": 0.1624,
+      "missed_coord_rate": 0.4649,
+      "false_coord_rate": 0.4148,
+      "mean_backlog": 0.7669
+    },
+    {
+      "cell": "PC-public",
+      "votes": "correlated",
+      "w": 0.0,
+      "welfare_per_round": 3.129,
+      "team_coord_rate": 0.1624,
+      "missed_coord_rate": 0.4649,
+      "false_coord_rate": 0.4148,
+      "mean_backlog": 0.7669
+    },
+    {
+      "cell": "PP-private",
+      "votes": "independent",
+      "w": 0.0,
+      "welfare_per_round": 2.8715,
+      "team_coord_rate": 0.0595,
+      "missed_coord_rate": 0.8969,
+      "false_coord_rate": 0.0097,
+      "mean_backlog": 2.5056
+    },
+    {
+      "cell": "PP-private",
+      "votes": "correlated",
+      "w": 0.03,
+      "welfare_per_round": 2.8776,
+      "team_coord_rate": 0.0609,
+      "missed_coord_rate": 0.8945,
+      "false_coord_rate": 0.0206,
+      "mean_backlog": 2.4705
+    },
+    {
+      "cell": "PP-public",
+      "votes": "independent",
+      "w": 0.0,
+      "welfare_per_round": 2.9295,
+      "team_coord_rate": 0.0641,
+      "missed_coord_rate": 0.8826,
+      "false_coord_rate": 0.0009,
+      "mean_backlog": 2.1982
+    },
+    {
+      "cell": "PP-public",
+      "votes": "correlated",
+      "w": 0.05,
+      "welfare_per_round": 2.9459,
+      "team_coord_rate": 0.0674,
+      "missed_coord_rate": 0.8745,
+      "false_coord_rate": 0.0143,
+      "mean_backlog": 2.123
+    }
+  ],
+  "S3_simulator_correlated_votes": [
+    {
+      "votes": "independent",
+      "policy": "static K1-pri",
+      "welfare_per_round": 2.985,
+      "team_coord_rate": 0.2026,
+      "missed_coord_rate": 0.5168,
+      "false_coord_rate": 0.6039,
+      "mean_backlog": 0.7283
+    },
+    {
+      "votes": "independent",
+      "policy": "static K2-pri",
+      "welfare_per_round": 3.0916,
+      "team_coord_rate": 0.1126,
+      "missed_coord_rate": 0.7317,
+      "false_coord_rate": 0.1946,
+      "mean_backlog": 1.3294
+    },
+    {
+      "votes": "independent",
+      "policy": "static K4-pri",
+      "welfare_per_round": 2.85,
+      "team_coord_rate": 0.0582,
+      "missed_coord_rate": 0.9004,
+      "false_coord_rate": 0.0108,
+      "mean_backlog": 2.5657
+    },
+    {
+      "votes": "independent",
+      "policy": "static K1-pub",
+      "welfare_per_round": 3.1121,
+      "team_coord_rate": 0.1713,
+      "missed_coord_rate": 0.4245,
+      "false_coord_rate": 0.4608,
+      "mean_backlog": 0.7359
+    },
+    {
+      "votes": "independent",
+      "policy": "static K2-pub",
+      "welfare_per_round": 3.1363,
+      "team_coord_rate": 0.1096,
+      "missed_coord_rate": 0.6839,
+      "false_coord_rate": 0.0807,
+      "mean_backlog": 1.2546
+    },
+    {
+      "votes": "independent",
+      "policy": "static K4-pub",
+      "welfare_per_round": 2.9513,
+      "team_coord_rate": 0.0682,
+      "missed_coord_rate": 0.8698,
+      "false_coord_rate": 0.0006,
+      "mean_backlog": 2.1547
+    },
+    {
+      "votes": "independent",
+      "policy": "adaptive (exact DP)",
+      "welfare_per_round": 3.1933,
+      "team_coord_rate": 0.1265,
+      "missed_coord_rate": 0.3973,
+      "false_coord_rate": 0.0003,
+      "mean_backlog": 0.9765
+    },
+    {
+      "votes": "correlated (w=0.05)",
+      "policy": "static K1-pri",
+      "welfare_per_round": 2.9891,
+      "team_coord_rate": 0.2003,
+      "missed_coord_rate": 0.5263,
+      "false_coord_rate": 0.5985,
+      "mean_backlog": 0.7402
+    },
+    {
+      "votes": "correlated (w=0.05)",
+      "policy": "static K2-pri",
+      "welfare_per_round": 3.0919,
+      "team_coord_rate": 0.1133,
+      "missed_coord_rate": 0.728,
+      "false_coord_rate": 0.1949,
+      "mean_backlog": 1.3229
+    },
+    {
+      "votes": "correlated (w=0.05)",
+      "policy": "static K4-pri",
+      "welfare_per_round": 2.8643,
+      "team_coord_rate": 0.0608,
+      "missed_coord_rate": 0.8958,
+      "false_coord_rate": 0.0286,
+      "mean_backlog": 2.4942
+    },
+    {
+      "votes": "correlated (w=0.05)",
+      "policy": "static K1-pub",
+      "welfare_per_round": 3.1135,
+      "team_coord_rate": 0.1693,
+      "missed_coord_rate": 0.4398,
+      "false_coord_rate": 0.4524,
+      "mean_backlog": 0.7512
+    },
+    {
+      "votes": "correlated (w=0.05)",
+      "policy": "static K2-pub",
+      "welfare_per_round": 3.1355,
+      "team_coord_rate": 0.1099,
+      "missed_coord_rate": 0.6834,
+      "false_coord_rate": 0.0839,
+      "mean_backlog": 1.254
+    },
+    {
+      "votes": "correlated (w=0.05)",
+      "policy": "static K4-pub",
+      "welfare_per_round": 2.972,
+      "team_coord_rate": 0.0718,
+      "missed_coord_rate": 0.8594,
+      "false_coord_rate": 0.0103,
+      "mean_backlog": 2.0596
+    },
+    {
+      "votes": "correlated (w=0.05)",
+      "policy": "adaptive (exact DP)",
+      "welfare_per_round": 3.1907,
+      "team_coord_rate": 0.1261,
+      "missed_coord_rate": 0.4135,
+      "false_coord_rate": 0.0072,
+      "mean_backlog": 0.9846
+    }
+  ],
+  "S3_note": "Votes are re-aggregated with the common shock but members' vote probabilities are kept at the independent-vote fixed point (not re-solved)."
+}

@@ -1,0 +1,3 @@
+# intermediate cache, rebuilt by task2_structural.py
+*.pkl
+__pycache__/
