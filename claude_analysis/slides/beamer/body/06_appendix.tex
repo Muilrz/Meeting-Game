@@ -1,0 +1,79 @@
+% ================================================================ 附录
+\appendix
+\section*{附录}
+
+\begin{frame}{附录 A：关键分析决策}
+  \centering\scriptsize\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{4pt}
+  \begin{adjustbox}{max width=\linewidth}\begin{tabular}{clp{8.2cm}}
+    \toprule
+    编号 & 决策 & 理由 \\
+    \midrule
+    C-01 & 比率先合并计数再相除 & 短局比率噪声大，与 metrics.md 口径一致 \\
+    C-02 & 推断以种子为单位，四条件一起重抽 & 共同随机数下四条件按种子配对 \\
+    C-03 & EQ 投票直接用「own $>$ 0」 & benchmarks.md 已证明是唯一对称均衡 \\
+    C-04 & 主设定用 BEHinfo 而非 FB 口径 & 与不动点模拟器一致；样本外拟合几乎相同 \\
+    C-05 & 私有条件对收益差求期望 & 成员看不到他人的问题 \\
+    C-06 & 合并四条件估计 + 条件截距 & PC-private 单独不可识别 \\
+    C-07 & 加 $\tau=1$ 虚拟变量 + 剔除样本稳健性 & $\tau=1$ 的行为主要反映误读 \\
+    C-08 & CCP 加轻度岭惩罚 & 防止完全分离 \\
+    C-09 & $K=2,3$ 截距插值并做情景 & 只有 $K=1,4$ 两点，无法识别 \\
+    C-10 & 区分编排者看得到 / 看不到 issue & 两种情况本质不同 \\
+    C-11 & 编排者不能逐轮强制开会 & 否则等于替成员做决定 \\
+    C-12 & 静态机制用精确 DP，仿真只作核对 & 精确值没有模拟噪声 \\
+    C-13 & 成本和奖励塑造只作为情景 & 没有数据支持 \\
+    C-14 & 不调用 LLM API 做编码 & 规则透明、有人工抽查；双人标注留待以后 \\
+    C-15 & 固定投票重算只解释即时效应 & 换规则后状态路径本来会不同 \\
+    C-16 & 投票相关在 Task 3 只重新计票 & 相关很弱，作为一阶近似 \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}
+\end{frame}
+
+\begin{frame}{附录 B：Q-learning 学习曲线与修复指标}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{task3/figures/fig3_q_learning_curve.png}
+
+    {\scriptsize\muted{表格 Q-learning 贪婪策略效率随模拟轮数变化；虚线为精确 DP}}
+    \column{0.47\textwidth}
+    \centering\scriptsize
+    \textbf{\small 测试集修复指标}\\[3pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrr}
+      \toprule
+      策略 & 修复精确率 & 修复覆盖率 \\
+      \midrule
+      社会最优 & 100\% & 94.8\% \\
+      自适应（精确 DP） & 100\% & 94.1\% \\
+      自适应（线性 ADP） & 100\% & 94.0\% \\
+      自适应（Q-learning） & 100\% & 92.9\% \\
+      时间切换 K2$\to$K1 & 99\% & 93.7\% \\
+      最优静态 K=2，公开 & 100\% & 92.3\% \\
+      PC，公开 & 96\% & 95.2\% \\
+      最优 FI（$T=7$） & 91\% & 92.8\% \\
+      PC，私有 & 80\% & 95.1\% \\
+      PP，公开 & 100\% & 87.0\% \\
+      PP，私有 & 100\% & 85.6\% \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{附录 C：可复现材料}
+  \centering\small
+  \begin{adjustbox}{max width=\linewidth}\begin{tabular}{llll}
+    \toprule
+    步骤 & 命令（仓库根目录） & 随机种子 & 时间（16 核） \\
+    \midrule
+    Task 1 & \texttt{uv run python claude\_analysis/task1\_behavior.py} & 20261207 & 约 1 分钟 \\
+    Task 2 & \texttt{uv run python claude\_analysis/task2\_structural.py} & 7 & 约 5–8 分钟 \\
+    Task 3 & \texttt{uv run python claude\_analysis/task3\_scheduling.py} & 11；77777/8 & 约 20 分钟 \\
+    补充分析 & \texttt{uv run python claude\_analysis/supplements.py} & 31 & 约 2 分钟 \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}
+  \vspace{0.4cm}
+  \begin{itemize}\small
+    \item 结果表与图：\texttt{claude\_analysis/results/task\{1,2,3\}/}
+    \item 方法参数：\texttt{METHODS.md}；只有结果的精简版：\texttt{REPORT.md}
+    \item 逐决策中间数据 \texttt{decisions\_with\_gains.pkl}（约 15 MB，未入 git，运行 Task 2 可重建）
+  \end{itemize}
+\end{frame}

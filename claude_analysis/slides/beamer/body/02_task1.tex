@@ -1,0 +1,172 @@
+% ================================================================ 2 Task 1
+\section[Task 1：实测行为]{Task 1：实测行为与团队结果}
+
+\begin{frame}{Task 1 方法}{比率先合并计数再相除；以 30 个配对种子做自助法（10,000 次）}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{itemize}\small\setlength{\itemsep}{4pt}
+      \item \gl{指标}：团队 / 个体协调率、投票转化率、误协调与漏协调（以 FB 为标准）、修复精确率与覆盖率、积压、每轮福利、配对效率
+      \item \gl{基准对局}：FB、EQ-PC、EQ-PP 在同一批 30 条路径上对局
+      \item \gl{2×2 对比}：规则、信息主效应、交互效应与简单效应
+      \item \gl{固定投票重算}：保持每一张票不变，只换计票门槛，分解 PC 与 PP 的开会率差
+    \end{itemize}
+    \column{0.47\textwidth}
+    \begin{itemize}\small\setlength{\itemsep}{4pt}
+      \item \gl{个体 logit}：分条件估计，按局聚类，报告平均边际效应
+      \item \gl{状态 → 行动}：按自己 / 他人问题数、$\tau$、轮次、团队收益 $\Delta W$ 分组
+      \item \gl{策略剖面}：480 个成员 × 局，按三种投 C 率分五类
+      \item \gl{文本通道}：12 个主题的关键词词典（text-only 盲编码）、误读标记、文本预测行动的 AUC
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{团队结果：四个条件都好于各自的理性均衡}{效率为社会最优的 89.5\%–97.7\%}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.64\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrr|rrr}
+      \toprule
+      指标 & \makecell[r]{PC-\\private} & \makecell[r]{PC-\\public} & \makecell[r]{PP-\\private} & \makecell[r]{PP-\\public} & EQ-PC & EQ-PP & FB \\
+      \midrule
+      每轮福利     & 3.078 & \hl{3.143} & 2.878 & 2.896 & 2.983 & 2.616 & 3.217 \\
+      相对 FB 效率  & 95.7\% & \hl{97.7\%} & 89.5\% & 90.0\% & 92.7\% & 81.3\% & 100\% \\
+      团队协调率   & 18.5\% & 15.7\% & 6.1\% & 6.7\% & 25.4\% & 4.1\% & 13.7\% \\
+      个体协调率   & 7.1\% & 7.0\% & 38.9\% & 30.8\% & 10.0\% & 53.1\% & 16.1\% \\
+      投票转化率   & 100\% & 100\% & 17.0\% & 23.8\% & 100\% & 8.2\% & 100\% \\
+      误协调率     & 56.7\% & 39.9\% & 3.1\% & 1.4\% & 85.5\% & 0 & 0 \\
+      漏协调率     & 45.9\% & 47.5\% & 89.2\% & 87.7\% & 0 & 94.0\% & 0 \\
+      平均积压     & 0.67 & 0.79 & 2.55 & 2.28 & 0.29 & 3.90 & 0.84 \\
+      \midrule
+      \multicolumn{8}{l}{\textbf{相对各自 EQ 的每轮福利增益}（95\% 区间）} \\
+      & \makecell[r]{+0.095\\{[0.06, 0.13]}} & \makecell[r]{+0.160\\{[0.12, 0.20]}} & \makecell[r]{+0.262\\{[0.16, 0.36]}} & \makecell[r]{+0.279\\{[0.18, 0.37]}} & & & \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.34\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{task1/figures/fig3_efficiency.png}
+
+    {\scriptsize\muted{同一批路径上的福利，以 FB 为 1}}
+  \end{columns}
+  \takeaway{PC 下所有 C 票都变成会议；PP 下只有 17\%–24\% 的 C 票落在会议里，89\% 需要开的会没开成。}
+\end{frame}
+
+\begin{frame}{规则、信息与交互效应}{种子自助法 95\% 区间；未注明者均显著}
+  \centering\small
+  \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccccc}
+    \toprule
+    指标 & \makecell{规则主效应\\PC $-$ PP} & \makecell{信息主效应\\公开 $-$ 私有} & 交互 & \makecell{PC 内\\公开 $-$ 私有} & \makecell{PP 内\\公开 $-$ 私有} \\
+    \midrule
+    每轮福利 & \hl{+0.223} {\scriptsize[0.19, 0.26]} & +0.041 {\scriptsize[0.00, 0.09]} & \muted{+0.047 n.s.} & +0.065 {\scriptsize[0.03, 0.11]} & \muted{+0.018 n.s.} \\
+    团队协调率 & +10.7 pp & $-$1.1 pp & $-$3.5 pp & $-$2.9 pp & +0.6 pp \\
+    个体协调率 & $-$27.8 pp & $-$4.2 pp & +8.1 pp & \muted{$-$0.1 pp n.s.} & $-$8.2 pp \\
+    投票转化率 & +79.6 pp & +3.4 pp & — & 0 & +6.8 pp \\
+    误协调率 & +46.1 pp & $-$9.2 pp & $-$15.1 pp & \hl{$-$16.8 pp} & \muted{$-$1.7 pp n.s.} \\
+    漏协调率 & $-$41.7 pp & \muted{+0.1 pp n.s.} & — & \muted{+1.6 pp n.s.} & $-$1.4 pp \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}
+  \vspace{0.3cm}
+  \begin{itemize}\small
+    \item 规则是福利差异的主因：PC 每轮比 PP 多 0.223
+    \item 公开信息主要让会议开得更\hl{准}（PC 内误协调率降 16.8 pp），开会次数没有增加
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{固定投票重算：计票门槛解释了大部分差距}{保持日志中每一张票不变，只换该轮的计票门槛（只解释即时效应）}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \centering\small
+    \textbf{可开会轮次上的开会率}\\[3pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrr}
+      \toprule
+      实际条件 & 实际 & \makecell[r]{按 $K=1$\\计} & \makecell[r]{按 $K=4$\\计} & \makecell[r]{需要\\开会} \\
+      \midrule
+      PC-private & 23.0\% & 23.0\% & 0.1\% & 18.4\% \\
+      PC-public  & 18.9\% & 18.9\% & 0.3\% & 21.6\% \\
+      PP-private & 6.6\% & \hl{73.2\%} & 6.6\% & 59.2\% \\
+      PP-public  & 7.3\% & \hl{54.7\%} & 7.3\% & 58.8\% \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.45\textwidth}
+    \centering\small
+    \textbf{PC $-$ PP 开会率差的分解}（4,000 次自助法）\\[3pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrr}
+      \toprule
+      & private & public \\
+      \midrule
+      总差距 & +16.4 pp & +11.6 pp \\
+      计票门槛部分 & \hl{+44.8 pp} & \hl{+33.0 pp} \\
+      投票行为部分 & $-$28.3 pp & $-$21.4 pp \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+
+    {\scriptsize\muted{区间均不含 0，见 \texttt{fixed\_vote\_decomposition.csv}}}
+  \end{columns}
+  \vspace{0.3cm}
+  \takeaway{只看门槛，PC 应比 PP 多开 33–45 pp 的会；PP 成员更积极地投 C，抵消了约三分之二。PP 的问题不在成员不想开会，而在全票门槛拦住了大多数提议。}
+\end{frame}
+
+\begin{frame}{状态 $\rightarrow$ 行动：PC 下能忍 1 个问题}{按自己的问题数分组的投 C 率}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\textwidth}
+    \centering\small
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{crrrr}
+      \toprule
+      \makecell{自己的\\问题数} & \makecell[r]{PC-\\priv.} & \makecell[r]{PC-\\pub.} & \makecell[r]{PP-\\priv.} & \makecell[r]{PP-\\pub.} \\
+      \midrule
+      0  & 1\% & 2\% & 11\% & 16\% \\
+      1  & \hl{29\%} & \hl{20\%} & 63\% & 40\% \\
+      2  & 97\% & 74\% & 90\% & 67\% \\
+      3+ & 100\% & 100\% & 95\% & 80\% \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.55\textwidth}
+    \begin{itemize}\small\setlength{\itemsep}{3pt}
+      \item \gl{PC 下先忍再叫停}：1 个问题时只有 20\%–29\% 叫停，接近 FB 门槛；EQ 是一有问题就叫停
+      \item \gl{PC-private 用 $\tau$ 推断别人}：$\tau$ 的边际效应 +0.23（public 为 +0.08），因此修复精确率只有 95\%
+      \item \gl{公开信息改变谁来提议}：PP-public 中自己 1 个问题、别人都没有时仅 6\% 投 C；2 人以上有问题时升到 59\%
+      \item \gl{PP 下失败后更坚持}：连续投 C 未成功每多一次，对数几率 +0.34（SE 0.03）
+      \item \gl{局内漂移}：PP 前 10 轮投 C 率较低（21\%–25\%），之后稳定
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{投票率、团队收益与协调率}
+  \centering
+  \includegraphics[width=\textwidth]{task1/figures/fig1_votes_and_coordination.png}
+
+  {\scriptsize\muted{左：按自己问题数的投 C 率；中：投 C 率与团队开会收益 $\Delta W$（FB 延续）的关系，虚线左侧为「不需要开会」；右：个体协调率与团队协调率}}
+  \vspace{0.3cm}
+  \takeaway{「个体协调率 $\neq$ 团队协调率」在 LLM 团队中稳健复现，主要由计票门槛造成。}
+\end{frame}
+
+\begin{frame}{策略剖面与理由文本}{480 个成员 × 局；12 主题关键词词典}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.56\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{4pt}
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrr}
+      \toprule
+      类型 & \makecell[r]{PC-\\priv.} & \makecell[r]{PC-\\pub.} & \makecell[r]{PP-\\priv.} & \makecell[r]{PP-\\pub.} \\
+      \midrule
+      自身修复型（有问题就投 C） & 13\% & 3\% & \hl{82\%} & 30\% \\
+      容忍型（1 个不投，2 个才投） & 28\% & 39\% & 1\% & 26\% \\
+      生产优先（1 个多不投） & \hl{48\%} & \hl{46\%} & 3\% & 9\% \\
+      集体 / 无成本投票型 & 0 & 0 & 4\% & \hl{24\%} \\
+      未遇到自己有问题 & 11\% & 12\% & 11\% & 11\% \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.41\textwidth}
+    \textbf{\small 理由核查（文本通道）}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+      \item 66\%–71\% 的理由能判断隐含行动，其中 93\%–97\% 与实际一致
+      \item 只用文本预测行动 AUC 0.96；只用状态 0.92
+      \item 「投 C 不耽误工作」只出现在 PP（占投 C 理由 10\%–18\%）——对全票规则正确的策略性理解
+      \item PP-public 投 C 理由 80\% 提到团队或他人；PC-private 为 51\%
+    \end{itemize}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{block}{Task 1 小结 $\rightarrow$ 对结构估计的含义}
+    \footnotesize
+    LLM 成员落在理性均衡与社会最优之间（比自利者克制，但不是团队最优）$\Rightarrow$ 为估计 $\alpha$ 提供变化来源；
+    PP-public 的投票依赖对他人的判断 $\Rightarrow$ 需检验关键票推理；$\tau=1$ 误读必须在估计中单独控制。
+  \end{block}
+\end{frame}

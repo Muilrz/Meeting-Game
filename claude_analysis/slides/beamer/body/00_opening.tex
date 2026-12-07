@@ -1,0 +1,60 @@
+% ================================================================ 封面
+\begin{frame}
+  \titlepage
+  \vspace{-0.3cm}
+  \begin{center}
+    \includegraphics[height=1.9cm]{pic/LOGO.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}{目录}
+  \tableofcontents[sectionstyle=show,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/shaded/hide]
+\end{frame}
+
+% ================================================================ 要点
+\begin{frame}{汇报要点}{三条主要发现，以及一个需要新实验验证的假设}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.32\textwidth}
+    \keyblock{Task 1 · 实测行为}{+0.223}{每轮团队福利：PC 相对 PP}%
+      {PP 下 89\% 该开的会没开成；四个条件都好于各自的理性均衡}
+    \column{0.32\textwidth}
+    \keyblock{Task 2 · 结构估计}{$\alpha = 0.71$}{$\lambda = 1.41$}%
+      {成员把队友产出按自身产出约 71\% 计入效用；真诚投票优于关键票}
+    \column{0.32\textwidth}
+    \keyblock{Task 3 · 调度优化}{99.4\%}{相对社会最优}%
+      {能看到 issue 的自适应编排；最优静态规则为 2 票即开会 + 公开（97.6\%）}
+  \end{columns}
+  \vspace{0.35cm}
+  \begin{alertblock}{待验证的关键假设}
+    「4 人中 2 票即开会」时成员的投票倾向（$K=2,3$ 的截距）只能插值，是唯一会改变最优静态规则的因素，需要一批新的 LLM 实验检验。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{研究路线}{从观测行为到机制设计，三个任务环环相扣}
+  \centering
+  \begin{tikzpicture}[
+      box/.style={fill=sustechlight,rounded corners=3pt,minimum width=4.3cm,minimum height=4.6cm,inner sep=0pt},
+      arr/.style={-{Stealth[length=3mm]},line width=1.6pt,sustechorange}]
+    \foreach \ti/\th/\tq/\ta/\tb [count=\tn] in {
+      0/{实测行为}/{规则与信息如何影响投票和团队结果？}/{输入：29{,}836 次 LLM 投票决策}/{输出：规则与信息效应、行为规律、数据问题},
+      1/{结构估计}/{成员在多大程度上为团队着想？}/{模型：$U=(1-\alpha)\pi+\alpha W$，logit 选择}/{输出：$\alpha$、$\lambda$ 与可外推的成员模型},
+      2/{调度优化}/{组织应如何设定开会规则？}/{编排者选择 $u=(K{,}m{,}M{,}I{,}\theta)$}/{输出：最优静态规则与自适应策略}} {
+      \node[box] (b\tn) at (\ti*5.05cm,0) {};
+      \fill[sustechorange] ($(b\tn.north west)$) rectangle ($(b\tn.north east)+(0,-0.95cm)$);
+      \node[circle,fill=white,text=sustechorange,font=\bfseries,minimum size=0.62cm,inner sep=0pt]
+        at ($(b\tn.north west)+(0.55cm,-0.475cm)$) {\tn};
+      \node[anchor=west,text=white,font=\large\bfseries] at ($(b\tn.north west)+(1.05cm,-0.475cm)$) {\th};
+      \node[anchor=north west,text width=3.8cm,font=\small\bfseries,text=sustechdark,align=left]
+        at ($(b\tn.north west)+(0.25cm,-1.2cm)$) {\tq};
+      \node[anchor=north west,text width=3.8cm,font=\footnotesize,align=left]
+        at ($(b\tn.north west)+(0.25cm,-2.35cm)$) {\ta};
+      \node[anchor=north west,text width=3.8cm,font=\footnotesize,align=left]
+        at ($(b\tn.north west)+(0.25cm,-3.35cm)$) {\tb};
+    }
+    \draw[arr] (b1.east) -- (b2.west);
+    \draw[arr] (b2.east) -- (b3.west);
+  \end{tikzpicture}
+  \vspace{0.2cm}
+
+  \muted{\footnotesize 全部分析只用原始日志与项目已有的环境 / DP 代码（\texttt{claude\_analysis/}），没有使用 Codex 的结果和脚本。}
+\end{frame}

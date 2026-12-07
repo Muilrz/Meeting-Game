@@ -1,0 +1,199 @@
+% ================================================================ 3 Task 2
+\section[Task 2：结构估计]{Task 2：投票结构模型与参数估计}
+
+\begin{frame}{结构模型与估计方法}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{效用与选择}
+      \vspace{-0.2cm}
+      \begin{gather*}
+        U_i(a)=(1-\alpha)\,\pi_i(a)+\alpha\,W(a)\\
+        \Pr(C)=\sigma\big(\beta_0+\beta_\pi\Delta\pi_i+\beta_W\Delta W\big)\\
+        \lambda=\beta_\pi+\beta_W,\qquad \alpha=\beta_W/\lambda
+      \end{gather*}
+      \vspace{-0.4cm}
+
+      \footnotesize $\Delta\pi_i=\delta V_i(0,0)-[f(x_i)+\delta\,\mathbb E V_i(s'_{\text{prod}})]$，$\Delta W=\sum_i\Delta\pi_i$\\
+      $\alpha=0$：EQ 式自利；$\alpha=1$：FB 式团队最优
+    \end{block}
+    \column{0.47\textwidth}
+    \centering\scriptsize
+    \textbf{\small 延续价值的四种口径}\\[2pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lp{3.6cm}}
+      \toprule
+      FB & 社会最优（规范基准） \\
+      EQ & 本规则的理性均衡 \\
+      BEH & LLM 团队实际行为（两步 CCP） \\
+      \best \textbf{BEHinfo} & BEH + 私有条件对他人问题求期望（\textbf{主设定}） \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \begin{itemize}\scriptsize\setlength{\itemsep}{1pt}
+      \item 行为策略下的精确 DP：38,416 个状态，上三角 + 秩一叠加，单次 0.03 s
+      \item 规格：4 口径 × 10 样本范围 × 3 规格；按局聚类 SE + 种子自助法 400 次
+      \item 真诚投票 vs 关键票；按种子 5 折留出；同轮相关；潜类别 EM；动态回放
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{主估计：$\alpha\approx0.71$，$\lambda\approx1.41$}{主设定：BEHinfo、合并样本、条件截距、$\tau=1$ 虚拟变量}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\textwidth}
+    \centering\small
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrr}
+      \toprule
+      & 估计 & \makecell[r]{种子自助法\\95\% 区间} \\
+      \midrule
+      $\alpha$ & \hl{0.709} & [0.681, 0.741] \\
+      $\lambda$ & \hl{1.414} & [1.357, 1.503] \\
+      $\beta_\pi$ / $\beta_W$ & 0.412 / 1.003 & \\
+      $\tau=1$ & $-$2.32 & {\scriptsize SE 0.23} \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+
+    \vspace{0.2cm}
+    {\scriptsize 聚类 SE：$\alpha$ 0.015，$\lambda$ 0.038}
+    \column{0.55\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{3pt}
+    \textbf{\small 分条件与分口径（$\alpha$, $\lambda$）}\\[2pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccc}
+      \toprule
+      & FB & EQ & BEH & BEHinfo \\
+      \midrule
+      PC-private & 0.25, 2.7 & $-$0.13, 5.9 & 0.08, 4.6 & \muted{不可识别} \\
+      PC-public  & 0.50, 3.5 & 0.36, 5.6 & 0.43, 3.9 & 0.43, 3.9 \\
+      PP-private & 0.19, 2.8 & 0.30, 0.6 & 0.33, 1.1 & 0.67, 1.6 \\
+      PP-public  & 0.75, 2.1 & 0.83, 0.5 & 0.82, 0.8 & 0.82, 0.8 \\
+      \best 合并 & 0.40, 2.5 & 0.53, 0.6 & 0.50, 1.1 & \textbf{0.71, 1.4} \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{itemize}\small\setlength{\itemsep}{2pt}
+    \item $\alpha$ 随口径在 0.4–0.7 之间，但始终明显大于 0、小于 1：成员把队友产出按自身约 71\% 计入
+    \item \gl{公开信息下 $\alpha$ 更高}（0.78 vs 0.54）；\gl{PC 下 $\lambda$ 远高于 PP}（3.9 vs 1.2）
+    \item PC-private 中 $\Delta\pi$ 与 $\Delta W$ 相关 0.90，单独不可识别 $\Rightarrow$ 合并四条件、用条件截距吸收规则倾向
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{$\alpha$、$\lambda$ 跨口径的稳定性}
+  \centering
+  \includegraphics[width=0.95\textwidth]{task2/figures/fig1_alpha_lambda_by_reference.png}
+
+  {\scriptsize\muted{四种口径下分条件与合并估计（$\pm1.96$ 倍聚类 SE）；PC-private 的 BEHinfo 估计 $\alpha=2.23$ 超出纵轴范围}}
+  \vspace{0.2cm}
+  \takeaway{剔除 $\tau=1$ 与误读样本后结论不变；约束估计（$\alpha\in[0,1]$）合并样本得到 $\alpha=0.65$、$\lambda=1.18$。}
+\end{frame}
+
+\begin{frame}{模型检验：留出预测与投票方式}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \centering\small
+    \textbf{按种子 5 折留出}\\[3pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrr}
+      \toprule
+      模型 & log loss & Brier & AUC \\
+      \midrule
+      只有条件截距 & 0.460 & 0.150 & 0.717 \\
+      结构，EQ 口径 & 0.363 & 0.116 & 0.872 \\
+      结构，BEH 口径 & 0.347 & 0.112 & 0.880 \\
+      \best 结构，\textbf{BEHinfo} & 0.323 & 0.105 & 0.900 \\
+      结构，FB 口径 & 0.320 & 0.102 & 0.899 \\
+      灵活简约式（CCP） & 0.278 & 0.089 & 0.927 \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+
+    \vspace{0.15cm}
+    {\scriptsize 2 参数结构模型解释了简约式可预测部分的约 \hl{76\%}（按 log loss）}
+    \column{0.45\textwidth}
+    \begin{block}{真诚投票 vs 关键票}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item 合并样本 log-lik：真诚 $-$9,612，关键票 $-$10,522
+        \item PC 与 PP-private 中真诚投票明显更好
+        \item \hl{唯一例外 PP-public}：关键票 $-$3,775 优于 $-$3,857，与「看别人有没有问题再投」一致
+        \item 成为关键票的平均概率：PC 约 0.82，PP 约 0.11
+      \end{itemize}
+    \end{block}
+    {\scriptsize\muted{FB 与 BEHinfo 拟合几乎相同；主设定选 BEHinfo 以与 Task 3 不动点模拟器一致}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{同轮相关与动态回放：模型能复现团队结果}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.43\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{3pt}
+    \textbf{\small 同轮四张票的相关}\\[2pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrr}
+      \toprule
+      条件 & \makecell[r]{共同冲击\\权重 $w$} & \makecell[r]{开会率：观测 /\\独立 / 相关} \\
+      \midrule
+      PC-private & 0.13 & 23.0 / 24.4 / 23.7 \\
+      PC-public  & 0.00 & 18.9 / 20.4 / 20.4 \\
+      PP-private & 0.03 & 6.6 / 6.5 / 6.8 \\
+      PP-public  & 0.05 & 7.3 / 7.5 / 8.4 \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+
+    \vspace{0.1cm}
+    {\scriptsize 加入相关后福利变化 $\le$ 0.016，开会率 $\le$ 0.4 pp $\Rightarrow$ 独立投票假设影响很小}
+    \column{0.54\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{3pt}
+    \textbf{\small 动态回放（主设定参数放入 QRE 不动点）}\\[2pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccc}
+      \toprule
+      & \multicolumn{2}{c}{每轮福利} & \multicolumn{2}{c}{开会率} & \multicolumn{2}{c}{个体协调率} \\
+      \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+      & 模型 & 观测 & 模型 & 观测 & 模型 & 观测 \\
+      \midrule
+      PC-priv. & 2.985 & 3.078 & 20.3 & 18.5 & 7.7 & 7.1 \\
+      PC-pub.  & 3.112 & 3.143 & 17.1 & 15.7 & 6.7 & 7.0 \\
+      PP-priv. & 2.850 & 2.878 & 5.8 & 6.1 & 40.7 & 38.9 \\
+      PP-pub.  & 2.951 & 2.896 & 6.8 & 6.7 & 34.6 & 30.8 \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+
+    \vspace{0.1cm}
+    {\scriptsize 排序与大小基本复现；PC-private 偏差最大（模型没有「用 $\tau$ 推断别人」）}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{投 C 率与团队开会收益：观测 vs 第一阶段拟合}
+  \centering
+  \includegraphics[width=\textwidth]{task2/figures/fig2_vote_vs_team_gain.png}
+
+  {\scriptsize\muted{投 C 率随团队开会收益 $\Delta W$（BEHinfo 口径）的变化：点为观测值，线为第一阶段 CCP 的拟合值}}
+  \vspace{0.3cm}
+  \takeaway{一组共同的 $(\alpha,\lambda)$ 加条件截距，就能刻画四个条件下投票对团队收益的响应。}
+\end{frame}
+
+\begin{frame}{异质性：LLM 压缩了社会偏好的分布？}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\textwidth}
+    \centering\small
+    \textbf{潜类别混合（BIC 选 3 类）}\\[3pt]
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{crrr}
+      \toprule
+      类 & 占比 & $\alpha$ & $\lambda$ \\
+      \midrule
+      1 & 36\% & 0.73 & 1.65 \\
+      2 & 40\% & 0.62 & 3.80 \\
+      3 & 25\% & 0.78 & 0.84 \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.55\textwidth}
+    \begin{itemize}\small\setlength{\itemsep}{3pt}
+      \item $\alpha$ 都在 0.61–0.78 之间，\hl{没有自利型}；异质性主要体现在 $\lambda$
+      \item 可作为「LLM 压缩行为异质性」的可操作证据（对应 Gao et al.\ 2024）
+      \item 写进论文前需与真人实验中社会偏好参数的分布核对
+    \end{itemize}
+  \end{columns}
+  \vspace{0.4cm}
+  \begin{block}{Task 2 小结 $\rightarrow$ 在 Task 3 中的使用}
+    \small
+    \begin{enumerate}\setlength{\itemsep}{1pt}
+      \item 一组共同的 $(\alpha,\lambda)$ + 条件截距即可刻画四个条件的投票，并在回放中复现团队结果
+      \item Task 3 用主设定（$\alpha=0.709$，$\lambda=1.414$，$\tau=1$ 系数 $-2.32$）；外推只通过 $\alpha$、$\lambda$ 与延续价值
+      \item 同轮相关、潜类别与参数区间都进入 Task 3 稳健性；\hl{$K=2$ 时的截距不可识别}，是最关键的假设
+    \end{enumerate}
+  \end{block}
+\end{frame}

@@ -1,0 +1,174 @@
+% ================================================================ 4 Task 3
+\section[Task 3：调度优化]{Task 3：调度机制优化与策略比较}
+
+\begin{frame}{模拟器与编排者问题}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{底层成员（量化响应不动点）}
+      \footnotesize
+      $p_i(s)=\sigma\big(b_0(K,I)+b_{\tau1}\mathbf 1\{\tau=1\}+\lambda[(1-\alpha)\Delta\pi_i+\alpha\Delta W]\big)$\\[3pt]
+      收益差在当前机制、当前策略下计算；私有条件对他人问题取期望\\[3pt]
+      \textbf{截距 $b_0$}：$K=1$ 取 PC，$K=4$ 取 PP，\hl{$K=2,3$ 线性插值}（另做「像 PC」「像 PP」情景）
+    \end{block}
+    \column{0.47\textwidth}
+    \begin{block}{上层编排者：选 $u=(K,m,M,I,\theta)$，不替成员投票}
+      \footnotesize
+      $R=(1-q_u)\sum_i f(x_i)-c_I\mathbf 1\{I=\text{pub}\}-c_K\mathbf 1\{K\in\{2,3\}\}-q_u c_C$\\[4pt]
+      $W(s)=\max_u\{R+\delta[(1-q_u)\mathbb E W(s')+q_u W(0,0)]\}$\\[4pt]
+      奖励塑造：反馈 $(1-\theta)R_i+\theta\bar R$
+    \end{block}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{itemize}\small\setlength{\itemsep}{3pt}
+    \item \gl{静态机制}：$K\in\{1..4\}\times I\times m\in\{1..6\}\times M$，加 HS 与 FI($T=3..15$)，共 351 个；精确 DP 求平稳指标
+    \item \gl{自适应（看得到 issue）}：8 个投票规则（$K\times I$）为动作；精确策略迭代 / 成员预期一致版 / 表格 Q-learning / 线性 ADP
+    \item \gl{看不到 issue}：$\tau<T$ 用 $K_1$、$\tau\ge T$ 用 $K_2$，264 种组合
+    \item \gl{独立测试集}：1,000 局新路径（种子 77777），各策略共用同一批冲击
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{静态机制：「4 人中 2 票即开会 + 公开信息」最优}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrr}
+      \toprule
+      机制 & 福利 & 相对 FB & 开会率 & 漏协调 & 误协调 \\
+      \midrule
+      \best \textbf{K=2-of-4，公开} & \textbf{3.136} & \textbf{97.6\%} & 11.0\% & 68\% & 8\% \\
+      PC-Cmin（$m=4$），公开 & 3.131 & 97.4\% & 14.3\% & 58\% & 33\% \\
+      HS（一人决定），公开 & 3.123 & 97.2\% & 12.2\% & 67\% & 21\% \\
+      PC，公开 & 3.112 & 96.8\% & 17.1\% & 42\% & 46\% \\
+      K=2-of-4，私有 & 3.092 & 96.2\% & 11.3\% & 73\% & 19\% \\
+      PP-Cmax（7 轮强制），公开 & 3.070 & 95.5\% & 13.5\% & 70\% & 35\% \\
+      固定间隔 FI（$T=7$） & 3.067 & 95.4\% & 13.4\% & 71\% & 35\% \\
+      PC，私有 & 2.985 & 92.9\% & 20.3\% & 52\% & 60\% \\
+      PP，公开 & 2.951 & 91.8\% & 6.8\% & 87\% & 0\% \\
+      PP，私有 & 2.850 & 88.7\% & 5.8\% & 90\% & 1\% \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.42\textwidth}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{4pt}
+      \item $K=2$ 既挡住 PC 下一人一两个问题就叫停的误协调，又不像 PP 那样难以凑齐票数
+      \item 每个 $K$ 下\gl{公开信息都更好}
+      \item 公开信息下加时间约束几乎没有收益；对 PP 加最大等待期可把福利从 2.95 提到 3.07
+      \item \muted{模拟器自检}：最优固定间隔为每 7 轮一次（95.4\%），与项目理性基线一致
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{静态机制全网格}
+  \centering
+  \includegraphics[height=0.78\textheight]{task3/figures/fig1_static_mechanism_grid.png}
+
+  {\scriptsize\muted{每格一个 $(m, M)$ 组合；上排私有、下排公开；空白为 $M\le m$ 的无效组合}}
+\end{frame}
+
+\begin{frame}{自适应编排：看得到 issue 时达到社会最优的 99.4\%}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrr}
+      \toprule
+      求解器 & 每轮福利 & 相对 FB \\
+      \midrule
+      \best \textbf{精确策略迭代} & \textbf{3.193} & \textbf{99.4\%} \\
+      只用公开 / 只用私有 & 3.193 / 3.183 & 99.4 / 99.0\% \\
+      成员预期一致版本 & 3.196 & 99.4\% \\
+      线性 ADP & 3.193 & 99.4\% \\
+      表格 Q-learning（300 万轮） & 3.160 & 98.3\% \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+
+    \vspace{0.2cm}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+      \item 比最优静态规则每轮多 \hl{0.057}
+      \item 能看到 issue 时，信息披露只是锦上添花
+      \item Q-learning 的压缩状态丢掉了「谁有问题」
+    \end{itemize}
+    \column{0.47\textwidth}
+    \begin{exampleblock}{策略结构：社会最优门槛的投票实现}
+      \small
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item 全队没问题，或只有一人有 1–2 个问题 $\Rightarrow$ 选 \hl{$K=4$}，压住会议
+        \item 两人及以上有问题，或总问题数 $\ge3$ $\Rightarrow$ 选 \hl{$K=1$}，放行
+      \end{itemize}
+      \footnotesize 与开题预期「issue 高 $\rightarrow$ 降低 $K$」一致
+    \end{exampleblock}
+    \begin{alertblock}{看不到 issue：只按时间切换}
+      \footnotesize 最好为公开下先 $K=2$、6 轮后 $K=1$：97.9\%，仅比最优静态多 0.011\\
+      $\Rightarrow$ \textbf{价值来自观察 issue 状态，而不是按时间调度}
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{自适应策略结构}
+  \centering
+  \includegraphics[width=0.95\textwidth]{task3/figures/fig2_adaptive_policy_structure.png}
+
+  {\scriptsize\muted{左：精确 DP 策略在各状态选用的 $K$（按占用频率加权），蓝为 $K=1$ 放行、红为 $K=4$ 压住会议；右：按 $\tau$ 的平均 $K$ 与公开信息使用比例}}
+\end{frame}
+
+\begin{frame}{独立测试集（1,000 局）：收益从哪里来}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{3pt}
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcrrr}
+      \toprule
+      策略 & 每轮福利 [95\%] & 开会率 & 误协调 & 漏协调 \\
+      \midrule
+      社会最优 & 3.215 {\tiny[3.207, 3.222]} & 13.9\% & 0 & 0 \\
+      \best 自适应（精确 DP） & 3.197 {\tiny[3.189, 3.204]} & 12.6\% & 0.0\% & 39\% \\
+      自适应（Q-learning） & 3.164 {\tiny[3.156, 3.172]} & 11.5\% & 9.5\% & 64\% \\
+      时间切换 K2$\to$K1 & 3.152 {\tiny[3.144, 3.159]} & 13.1\% & 23\% & 59\% \\
+      最优静态 K=2，公开 & 3.139 {\tiny[3.131, 3.147]} & 10.9\% & 8\% & 69\% \\
+      PC，公开 & 3.118 {\tiny[3.110, 3.126]} & 17.0\% & 46\% & 42\% \\
+      最优 FI（$T=7$） & 3.070 {\tiny[3.063, 3.077]} & 13.4\% & 35\% & 71\% \\
+      PC，私有 & 2.988 {\tiny[2.981, 2.995]} & 20.2\% & 60\% & 51\% \\
+      PP，公开 & 2.958 {\tiny[2.947, 2.969]} & 6.7\% & 0.1\% & 87\% \\
+      PP，私有 & 2.856 {\tiny[2.843, 2.870]} & 5.8\% & 1.0\% & 90\% \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{task3/figures/fig4_test_set_comparison.png}
+  \end{columns}
+  \vspace{0.15cm}
+  \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+    \item \gl{对比 PC-public}：误协调 46\% $\to$ 约 0，开会率 17.0\% $\to$ 12.6\%——少开过早的会；漏掉的都是损失很小的边缘会议
+    \item \gl{对比最优静态 K=2}：漏协调 69\% $\to$ 39\%，积压 1.26 $\to$ 0.97——真正需要时及时开会
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{稳健性：自适应收益在所有情景下都为正}{自适应收益 = 同一情景下相对最优静态规则的每轮福利增量}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.6\textwidth}
+    \centering\scriptsize\setlength{\tabcolsep}{3pt}
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrrr}
+      \toprule
+      情景 & 最优静态 & 其福利 & 自适应 & 收益 \\
+      \midrule
+      主设定 & K2-公开 & 3.136 & 3.193 & +0.057 \\
+      $\alpha$ 区间下 / 上界 & K2-公开 & 3.135 / 3.138 & 3.193 / 3.194 & +0.058 / +0.056 \\
+      $\lambda$ 区间下 / 上界 & K2-公开 & 3.134 / 3.140 & 3.193 / 3.194 & +0.059 / +0.054 \\
+      K2、K3 截距像 PC & K2-公开 & 3.148 & 3.193 & +0.046 \\
+      \best \textbf{K2、K3 截距像 PP} & \textbf{PC-公开} & 3.112 & 3.193 & +0.081 \\
+      去掉 $\tau=1$ 误读 & K2-公开 & 3.137 & 3.194 & +0.057 \\
+      $\alpha=0$（完全自利） & K2-私有 & 3.103 & 3.194 & +0.092 \\
+      $\alpha=1$（只看团队） & K2-公开 & 3.150 & 3.196 & +0.046 \\
+      潜类别团队（14 种） & K2 或 PC & 3.120–3.170 & 3.186–3.205 & +0.035–0.073 \\
+      同轮相关（$w=0.05$） & K2-公开 & 3.136 & 3.191 & +0.055 \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.37\textwidth}
+    \textbf{\small 运营成本与奖励塑造}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+      \item 信息披露成本 $c_I=0.05$：自适应只在约 5\% 的轮次用公开信息，最优静态变为 K2-私有
+      \item 会议额外成本 $c_C\in[0,1]$：开会率几乎不变（12.3\%–12.7\%）
+      \item 18 种成本组合下自适应都多 0.04–0.10
+      \item 奖励塑造 $\theta$：影响在 $\pm0.01$ 以内（$\alpha$ 已较高）
+    \end{itemize}
+  \end{columns}
+  \vspace{0.2cm}
+  \takeaway{唯一会改变最优\emph{静态}规则的是「2 票即开会」时成员的投票倾向——需要新实验验证。}
+\end{frame}

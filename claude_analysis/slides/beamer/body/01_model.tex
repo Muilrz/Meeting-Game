@@ -1,0 +1,85 @@
+% ================================================================ 1 模型与数据
+\section[模型与数据]{模型、实验设计与数据}
+
+\begin{frame}{Meeting Game：团队何时该停下来开会}{以 Roels \& Corbett (2024) 为基础，按 Phase 1.1–1.2 实现与校准}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.53\textwidth}
+    \begin{itemize}\setlength{\itemsep}{3pt}
+      \item \gl{产出}：4 人并行生产，成员有 $x_i$ 个未解决问题时本轮产出 $f(x_i)=0.5^{x_i}$
+      \item \gl{生产轮}：每人独立以 0.10 的概率新增一个问题
+      \item \gl{开会轮}：全员产出为 0，问题清零，$\tau$ 归 0，下一轮必须生产
+      \item \gl{随机结束}：每轮以 0.98 继续（平均 50 轮），不告诉 agent
+      \item \gl{状态} $(x,\tau)$，$\tau$ 为距上次会议已生产的轮数
+    \end{itemize}
+    \column{0.44\textwidth}
+    \begin{block}{触发规则}
+      \small 开会 $\iff \tau\ge 1$ 且（$\tau\ge m$ 且 C 票 $\ge K$，或 $\tau\ge M$）\\[3pt]
+      \footnotesize PC: $K=1$；PP: $K=4$（全员同意）；K-of-4: $K=2,3$；HS：一人决定；FI：按时间强制
+    \end{block}
+    \begin{exampleblock}{两类基准（研究者后台计算）}
+      \footnotesize
+      \textbf{社会最优 FB}：最大化团队长期总产出；阈值策略，(3,0,0,0) 或 (1,1,0,0) 时开会\\[2pt]
+      \textbf{理性均衡 EQ}：只看自己产出、真诚投票；均衡为「自己有问题就投 C」
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{2×2 析因实验与数据质量}{GPT-6 Luna / en\_v1 / low；四条件共用 30 条随机路径}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \begin{itemize}\setlength{\itemsep}{3pt}\small
+      \item \gl{规则 × 信息}：PC、PP × private（只看自己的问题数）/ public（看所有人的问题数）；都看不到队友的投票
+      \item \gl{配对}：每条件 30 局，第 $e$ 局在四条件下共用局长与 issue 冲击
+      \item \gl{提示词}：中性描述规则与后果，不告诉得分、目标与精确概率；给最近 10 轮记录
+      \item \gl{输出}：\texttt{action}（PRODUCE / COORDINATE）+ 一到三句 \texttt{rationale}
+    \end{itemize}
+    \column{0.5\textwidth}
+    \centering\small
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrr}
+      \toprule
+      条件 & 团队轮次 & 决策数 & 解析 & 中位延迟 \\
+      \midrule
+      PC-private & 2,143 & 6,896 & 100\% & 1.9 s \\
+      PC-public  & 2,143 & 7,124 & 100\% & 1.4 s \\
+      PP-private & 2,143 & 7,932 & 100\% & 2.3 s \\
+      PP-public  & 2,143 & 7,884 & 100\% & 1.5 s \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \vspace{0.25cm}
+
+    \begin{itemize}\footnotesize
+      \item 29,836 次调用全部返回 \texttt{gpt-6-luna}，无重试
+      \item 每局长度与预抽长度逐局一致，配对成立
+      \item 按标准价格估算费用约 4.3 美元
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{数据质量问题：$\tau=1$ 时规则被系统性误读}{会后已工作 1 轮、按规则可以开会，但大量理由写着「本轮不能开会」}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \centering\small
+    \begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrr}
+      \toprule
+      条件 & \makecell[r]{$\tau=1$ 声称\\不能开会} & $\tau\ge2$ & \makecell[r]{其中\\投 C} \\
+      \midrule
+      PC-private & 18.2\% & 2.2\% & 1.4\% \\
+      PC-public  & 44.8\% & 4.2\% & 0.1\% \\
+      PP-private & 27.2\% & 2.2\% & 0.3\% \\
+      PP-public  & \hl{59.5\%} & 4.7\% & 2.2\% \\
+      \bottomrule
+    \end{tabular}\end{adjustbox}
+    \column{0.47\textwidth}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+      \item 正则标记 + 人工抽查 40 条：38 条确为误读，精度约 95\%
+      \item \gl{原因}：规则写「会后那一轮不能开会」，界面显示「Rounds worked since the last meeting: 1」
+      \item \gl{处理}：所有模型加 $\tau=1$ 虚拟变量；剔除 $\tau=1$ 与误读样本做稳健性
+      \item 后续批次应改写这句规则
+    \end{itemize}
+  \end{columns}
+  \vspace{0.1cm}
+  \centering
+  \includegraphics[width=0.74\textwidth]{task1/figures/fig2_tau_misread_period.png}
+
+  {\scriptsize\muted{左：按 $\tau$ 的投 C 率；中：声称「本轮不能开会」的比例；右：投 C 率随局内轮次的变化}}
+\end{frame}

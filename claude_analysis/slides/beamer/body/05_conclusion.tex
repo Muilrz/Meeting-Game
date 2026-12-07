@@ -1,0 +1,86 @@
+% ================================================================ 5 结论
+\section[结论与下一步]{综合结论与下一步}
+
+\begin{frame}{三个任务如何回答同一个管理问题}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[fill=sustechdark,text=white,rounded corners=3pt,text width=13cm,align=center,inner sep=8pt,font=\normalsize\bfseries]
+        (q) {团队为什么常常该开的会开不成、不该开的会开了？组织又能怎么调？};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.1cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.32\textwidth}
+    \begin{block}{Task 1}
+      \small 成员的个人判断大体合理，介于自利与团队最优之间；\hl{问题出在把个人意见聚合成团队决定的门槛}
+    \end{block}
+    \column{0.32\textwidth}
+    \begin{block}{Task 2}
+      \small 这种判断可以用一组稳定、可解释的参数刻画（$\alpha\approx0.71$，$\lambda\approx1.41$），并能在模拟中复现团队结果
+    \end{block}
+    \column{0.32\textwidth}
+    \begin{block}{Task 3}
+      \small 选对聚合门槛与信息披露拿到大部分收益；\hl{再按 issue 状态切换门槛}，基本补上剩下的差距
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{证据边界}{哪些结论来自真实 LLM 数据，哪些来自模型推演}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{exampleblock}{来自真实 LLM 数据}
+      \small
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item Task 1 全部行为与团队结果
+        \item Task 2 的参数估计与留出检验
+      \end{itemize}
+      \footnotesize\muted{但只覆盖一个模型、一种提示词、一个推理档，以及固定的 PC、PP 两种规则；$\tau=1$ 被系统性误读}
+    \end{exampleblock}
+    \column{0.48\textwidth}
+    \begin{alertblock}{来自拟合模型的本地仿真}
+      \small
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item Task 2 动态回放、Task 3 全部策略比较
+        \item $K=2,3$ 截距、逐期平稳响应、成本、奖励塑造均为假设
+        \item 结构模型未纳入「用 $\tau$ 推断他人」、有限记忆 Q 更新与风险敏感度
+      \end{itemize}
+    \end{alertblock}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{itemize}\small
+    \item 理由编码只是单人编写的关键词词典，没有双人一致性检验
+    \item 所有结论都\hl{不外推到真人组织}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{下一步计划与希望讨论的问题}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \textbf{\color{sustechdark} 建议的下一步}
+    \begin{enumerate}\small\setlength{\itemsep}{4pt}
+      \item 改写 $\tau=1$ 的规则措辞
+      \item 跑 \hl{K=2-public 批次}，检验事先登记的预测：\\
+        {\footnotesize 每轮福利 $\approx$ 3.14，开会率 $\approx$ 11\%，个体协调率 $\approx$ 12.7\%，投票转化率 $\approx$ 55\%}
+      \item 理由文本双人编码并计算 $\kappa$
+      \item 用另一版提示词（如 en\_v2）复核主效应方向
+      \item 结构模型加入信念参数与有限记忆
+    \end{enumerate}
+    \column{0.45\textwidth}
+    \begin{block}{希望请老师给意见}
+      \small
+      \begin{itemize}\setlength{\itemsep}{4pt}
+        \item 下一批次优先级：先改 $\tau=1$ 措辞重跑，还是直接跑 K=2-public？
+        \item 「LLM 压缩异质性」作为论文贡献点是否值得展开，与哪些真人实验对照？
+        \item 是否扩展到其他模型 / 推理档，作为外部效度检验？
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \begin{center}
+    {\Huge\calligra Thanks!}\\[0.6cm]
+    {\Large 敬请老师批评指正}\\[0.4cm]
+    {\small\muted{完整报告：\texttt{claude\_analysis/FULL\_REPORT.md}}}
+  \end{center}
+\end{frame}
