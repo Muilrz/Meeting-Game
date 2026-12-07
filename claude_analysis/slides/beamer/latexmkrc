@@ -1,0 +1,1 @@
+$pdf_mode = 5;  # XeLaTeX (Overleaf honours this file)
