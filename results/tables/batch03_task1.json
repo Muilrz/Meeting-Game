@@ -1,0 +1,667 @@
+{
+  "run_id": "phase1_6_batch03_luna_en_v1",
+  "episodes": 120,
+  "paired_seeds": 30,
+  "team_rounds": 8572,
+  "agent_decisions": 29836,
+  "factorial_results": {
+    "individual_coordination_rate": {
+      "cells": {
+        "PC-private": {
+          "estimate": 0.07091067285382831,
+          "bootstrap_95_ci": [
+            0.06616746672011425,
+            0.0756000535236396
+          ]
+        },
+        "PC-public": {
+          "estimate": 0.06962380685008422,
+          "bootstrap_95_ci": [
+            0.06417444613651535,
+            0.07461875643728282
+          ]
+        },
+        "PP-private": {
+          "estimate": 0.3894351991931417,
+          "bootstrap_95_ci": [
+            0.3688807053384227,
+            0.40569389360789954
+          ]
+        },
+        "PP-public": {
+          "estimate": 0.3075849822425165,
+          "bootstrap_95_ci": [
+            0.2920235464233546,
+            0.3212612065783295
+          ]
+        }
+      },
+      "contrasts": {
+        "PP_minus_PC_avg_over_info": {
+          "estimate": 0.27824285086587286,
+          "bootstrap_95_ci": [
+            0.2655471684739644,
+            0.28828368342083494
+          ]
+        },
+        "public_minus_private_avg_over_rule": {
+          "estimate": -0.04156854147718464,
+          "bootstrap_95_ci": [
+            -0.05265488162697064,
+            -0.02963774446834789
+          ]
+        },
+        "public_minus_private_PC": {
+          "estimate": -0.001286866003744086,
+          "bootstrap_95_ci": [
+            -0.006410903860799861,
+            0.0035355291519264414
+          ]
+        },
+        "public_minus_private_PP": {
+          "estimate": -0.08185021695062517,
+          "bootstrap_95_ci": [
+            -0.10205060838149937,
+            -0.05915804117177908
+          ]
+        },
+        "interaction_PP_minus_PC_effect_of_public": {
+          "estimate": -0.08056335094688105,
+          "bootstrap_95_ci": [
+            -0.1003714253483507,
+            -0.05784082546874557
+          ]
+        }
+      }
+    },
+    "team_meeting_rate": {
+      "cells": {
+        "PC-private": {
+          "estimate": 0.18525431637890807,
+          "bootstrap_95_ci": [
+            0.17725889638913372,
+            0.19315815952503249
+          ]
+        },
+        "PC-public": {
+          "estimate": 0.1567895473635091,
+          "bootstrap_95_ci": [
+            0.14812575574365175,
+            0.16418528614202588
+          ]
+        },
+        "PP-private": {
+          "estimate": 0.06112925804946337,
+          "bootstrap_95_ci": [
+            0.05427506771650366,
+            0.06668814549385182
+          ]
+        },
+        "PP-public": {
+          "estimate": 0.06719552029864675,
+          "bootstrap_95_ci": [
+            0.06278799637970092,
+            0.07080274977148236
+          ]
+        }
+      },
+      "contrasts": {
+        "PP_minus_PC_avg_over_info": {
+          "estimate": -0.10685954269715352,
+          "bootstrap_95_ci": [
+            -0.11191441404264028,
+            -0.10204514573453403
+          ]
+        },
+        "public_minus_private_avg_over_rule": {
+          "estimate": -0.011199253383107788,
+          "bootstrap_95_ci": [
+            -0.01622424007450531,
+            -0.006776652602309429
+          ]
+        },
+        "public_minus_private_PC": {
+          "estimate": -0.02846476901539896,
+          "bootstrap_95_ci": [
+            -0.0386977886977887,
+            -0.020590859702318956
+          ]
+        },
+        "public_minus_private_PP": {
+          "estimate": 0.006066262249183385,
+          "bootstrap_95_ci": [
+            0.0015142343972109106,
+            0.011744966442953017
+          ]
+        },
+        "interaction_PP_minus_PC_effect_of_public": {
+          "estimate": 0.034531031264582346,
+          "bootstrap_95_ci": [
+            0.02452090444139634,
+            0.04716991628250662
+          ]
+        }
+      }
+    },
+    "vote_conversion_rate": {
+      "cells": {
+        "PC-private": {
+          "estimate": 1.0,
+          "bootstrap_95_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "PC-public": {
+          "estimate": 1.0,
+          "bootstrap_95_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "PP-private": {
+          "estimate": 0.16963418582065393,
+          "bootstrap_95_ci": [
+            0.15025038536822904,
+            0.1866185716431507
+          ]
+        },
+        "PP-public": {
+          "estimate": 0.23752577319587628,
+          "bootstrap_95_ci": [
+            0.22300261677508568,
+            0.25043736042924725
+          ]
+        }
+      },
+      "contrasts": {
+        "PP_minus_PC_avg_over_info": {
+          "estimate": -0.796420020491735,
+          "bootstrap_95_ci": [
+            -0.8078242414134105,
+            -0.785560979476675
+          ]
+        },
+        "public_minus_private_avg_over_rule": {
+          "estimate": 0.03394579368761118,
+          "bootstrap_95_ci": [
+            0.02276231906565119,
+            0.04629652153371663
+          ]
+        },
+        "public_minus_private_PC": {
+          "estimate": 0.0,
+          "bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "public_minus_private_PP": {
+          "estimate": 0.06789158737522236,
+          "bootstrap_95_ci": [
+            0.04552463813130232,
+            0.09259304306743328
+          ]
+        },
+        "interaction_PP_minus_PC_effect_of_public": {
+          "estimate": 0.06789158737522236,
+          "bootstrap_95_ci": [
+            0.04552463813130237,
+            0.09259304306743336
+          ]
+        }
+      }
+    },
+    "output_per_round": {
+      "cells": {
+        "PC-private": {
+          "estimate": 3.077928138124125,
+          "bootstrap_95_ci": [
+            3.0399278873607987,
+            3.1188602144585817
+          ]
+        },
+        "PC-public": {
+          "estimate": 3.142673821745217,
+          "bootstrap_95_ci": [
+            3.099343890250588,
+            3.1867057888935304
+          ]
+        },
+        "PP-private": {
+          "estimate": 2.8780404223051796,
+          "bootstrap_95_ci": [
+            2.8292984932737104,
+            2.93028370160167
+          ]
+        },
+        "PP-public": {
+          "estimate": 2.8957652823145126,
+          "bootstrap_95_ci": [
+            2.841267116558094,
+            2.9634882640325744
+          ]
+        }
+      },
+      "contrasts": {
+        "PP_minus_PC_avg_over_info": {
+          "estimate": -0.2233981276248247,
+          "bootstrap_95_ci": [
+            -0.2571343880481797,
+            -0.19055065718543215
+          ]
+        },
+        "public_minus_private_avg_over_rule": {
+          "estimate": 0.04123527181521247,
+          "bootstrap_95_ci": [
+            0.004238446519255268,
+            0.08687433660296458
+          ]
+        },
+        "public_minus_private_PC": {
+          "estimate": 0.06474568362109201,
+          "bootstrap_95_ci": [
+            0.029982245418672292,
+            0.1060889826891813
+          ]
+        },
+        "public_minus_private_PP": {
+          "estimate": 0.017724860009332932,
+          "bootstrap_95_ci": [
+            -0.040654162290693616,
+            0.08656512620270393
+          ]
+        },
+        "interaction_PP_minus_PC_effect_of_public": {
+          "estimate": -0.04702082361175908,
+          "bootstrap_95_ci": [
+            -0.11091824686525546,
+            0.018823394738105542
+          ]
+        }
+      }
+    }
+  },
+  "fixed_vote_rule_reclassification": {
+    "PC-private": {
+      "eligible_round_vote_counts_0_to_4": [
+        1327,
+        321,
+        62,
+        12,
+        2
+      ],
+      "meetings_if_PC_holding_votes_fixed": 397,
+      "meetings_if_PP_holding_votes_fixed": 2,
+      "meeting_rate_if_PC_holding_votes_fixed": {
+        "estimate": 0.18525431637890807,
+        "bootstrap_95_ci": [
+          0.17725889638913372,
+          0.19315815952503249
+        ]
+      },
+      "meeting_rate_if_PP_holding_votes_fixed": {
+        "estimate": 0.0009332711152589828,
+        "bootstrap_95_ci": [
+          0.0,
+          0.0019364833462432224
+        ]
+      }
+    },
+    "PC-public": {
+      "eligible_round_vote_counts_0_to_4": [
+        1445,
+        222,
+        73,
+        36,
+        5
+      ],
+      "meetings_if_PC_holding_votes_fixed": 336,
+      "meetings_if_PP_holding_votes_fixed": 5,
+      "meeting_rate_if_PC_holding_votes_fixed": {
+        "estimate": 0.1567895473635091,
+        "bootstrap_95_ci": [
+          0.14812575574365175,
+          0.16418528614202588
+        ]
+      },
+      "meeting_rate_if_PP_holding_votes_fixed": {
+        "estimate": 0.0023331777881474567,
+        "bootstrap_95_ci": [
+          0.0006234413965087282,
+          0.004278085266142098
+        ]
+      }
+    },
+    "PP-private": {
+      "eligible_round_vote_counts_0_to_4": [
+        531,
+        465,
+        468,
+        388,
+        131
+      ],
+      "meetings_if_PC_holding_votes_fixed": 1452,
+      "meetings_if_PP_holding_votes_fixed": 131,
+      "meeting_rate_if_PC_holding_votes_fixed": {
+        "estimate": 0.6775548296780215,
+        "bootstrap_95_ci": [
+          0.6550867852374437,
+          0.6968641114982579
+        ]
+      },
+      "meeting_rate_if_PP_holding_votes_fixed": {
+        "estimate": 0.06112925804946337,
+        "bootstrap_95_ci": [
+          0.05427506771650366,
+          0.06668814549385182
+        ]
+      }
+    },
+    "PP-public": {
+      "eligible_round_vote_counts_0_to_4": [
+        893,
+        317,
+        319,
+        298,
+        144
+      ],
+      "meetings_if_PC_holding_votes_fixed": 1078,
+      "meetings_if_PP_holding_votes_fixed": 144,
+      "meeting_rate_if_PC_holding_votes_fixed": {
+        "estimate": 0.5030331311245917,
+        "bootstrap_95_ci": [
+          0.48291310349939315,
+          0.520062176555912
+        ]
+      },
+      "meeting_rate_if_PP_holding_votes_fixed": {
+        "estimate": 0.06719552029864675,
+        "bootstrap_95_ci": [
+          0.06278799637970092,
+          0.07080274977148236
+        ]
+      }
+    }
+  },
+  "PC_minus_PP_meeting_rate_decomposition": {
+    "private": {
+      "observed_PC_minus_PP": {
+        "estimate": 0.1241250583294447,
+        "bootstrap_95_ci": [
+          0.11682886843952842,
+          0.13330435428741264
+        ]
+      },
+      "same_votes_threshold_component": {
+        "estimate": 0.40037330844610364,
+        "bootstrap_95_ci": [
+          0.38869403553663184,
+          0.4119979386892178
+        ]
+      },
+      "same_threshold_vote_and_state_history_component": {
+        "estimate": -0.2762482501166589,
+        "bootstrap_95_ci": [
+          -0.28535246457936686,
+          -0.2646066720436089
+        ]
+      }
+    },
+    "public": {
+      "observed_PC_minus_PP": {
+        "estimate": 0.08959402706486236,
+        "bootstrap_95_ci": [
+          0.08252732343054589,
+          0.09549463518366555
+        ]
+      },
+      "same_votes_threshold_component": {
+        "estimate": 0.2951469902006533,
+        "bootstrap_95_ci": [
+          0.28426124197002145,
+          0.30371908516703233
+        ]
+      },
+      "same_threshold_vote_and_state_history_component": {
+        "estimate": -0.2055529631357909,
+        "bootstrap_95_ci": [
+          -0.21463654894584533,
+          -0.1959391137320065
+        ]
+      }
+    }
+  },
+  "conditional_observed_vote_patterns": {
+    "own_clear_others_clear": {
+      "cells": {
+        "PC-private": {
+          "n": 2944,
+          "votes_C": 25,
+          "estimate": 0.008491847826086956,
+          "bootstrap_95_ci": [
+            0.005050505050505051,
+            0.012472438852654824
+          ]
+        },
+        "PC-public": {
+          "n": 2656,
+          "votes_C": 0,
+          "estimate": 0.0,
+          "bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "PP-private": {
+          "n": 1280,
+          "votes_C": 44,
+          "estimate": 0.034375,
+          "bootstrap_95_ci": [
+            0.019965195262991127,
+            0.04755043227665706
+          ]
+        },
+        "PP-public": {
+          "n": 1088,
+          "votes_C": 0,
+          "estimate": 0.0,
+          "bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "public_minus_private": {
+        "PC": {
+          "estimate": -0.008491847826086956,
+          "bootstrap_95_ci": [
+            -0.012472438852654838,
+            -0.005050505050505051
+          ]
+        },
+        "PP": {
+          "estimate": -0.034375,
+          "bootstrap_95_ci": [
+            -0.04755043227665706,
+            -0.019965195262991134
+          ]
+        }
+      }
+    },
+    "own_clear_others_issue": {
+      "cells": {
+        "PC-private": {
+          "n": 2594,
+          "votes_C": 28,
+          "estimate": 0.01079414032382421,
+          "bootstrap_95_ci": [
+            0.005339965062717934,
+            0.017271157167530225
+          ]
+        },
+        "PC-public": {
+          "n": 2908,
+          "votes_C": 115,
+          "estimate": 0.03954607977991747,
+          "bootstrap_95_ci": [
+            0.03405234501657078,
+            0.04588079510741843
+          ]
+        },
+        "PP-private": {
+          "n": 3171,
+          "votes_C": 462,
+          "estimate": 0.1456953642384106,
+          "bootstrap_95_ci": [
+            0.1192388211973005,
+            0.16923547416613746
+          ]
+        },
+        "PP-public": {
+          "n": 3257,
+          "votes_C": 704,
+          "estimate": 0.21614983113294442,
+          "bootstrap_95_ci": [
+            0.19868443537353817,
+            0.2337517907219298
+          ]
+        }
+      },
+      "public_minus_private": {
+        "PC": {
+          "estimate": 0.028751939456093258,
+          "bootstrap_95_ci": [
+            0.020521939217487673,
+            0.03748267238126048
+          ]
+        },
+        "PP": {
+          "estimate": 0.07045446689453383,
+          "bootstrap_95_ci": [
+            0.0460803650172583,
+            0.09875286872840333
+          ]
+        }
+      }
+    },
+    "own_issue_others_clear": {
+      "cells": {
+        "PC-private": {
+          "n": 670,
+          "votes_C": 202,
+          "estimate": 0.30149253731343284,
+          "bootstrap_95_ci": [
+            0.2750759878419453,
+            0.32815207002364305
+          ]
+        },
+        "PC-public": {
+          "n": 732,
+          "votes_C": 123,
+          "estimate": 0.1680327868852459,
+          "bootstrap_95_ci": [
+            0.1401707097933513,
+            0.19142283919499475
+          ]
+        },
+        "PP-private": {
+          "n": 521,
+          "votes_C": 318,
+          "estimate": 0.6103646833013435,
+          "bootstrap_95_ci": [
+            0.5600774298241843,
+            0.6548508181358231
+          ]
+        },
+        "PP-public": {
+          "n": 566,
+          "votes_C": 74,
+          "estimate": 0.13074204946996468,
+          "bootstrap_95_ci": [
+            0.08316811098989317,
+            0.17529267622543232
+          ]
+        }
+      },
+      "public_minus_private": {
+        "PC": {
+          "estimate": -0.13345975042818695,
+          "bootstrap_95_ci": [
+            -0.17055845030268096,
+            -0.10440430818690273
+          ]
+        },
+        "PP": {
+          "estimate": -0.4796226338313788,
+          "bootstrap_95_ci": [
+            -0.5271410756932352,
+            -0.43867658240414803
+          ]
+        }
+      }
+    },
+    "own_issue_others_issue": {
+      "cells": {
+        "PC-private": {
+          "n": 688,
+          "votes_C": 234,
+          "estimate": 0.34011627906976744,
+          "bootstrap_95_ci": [
+            0.31956912028725315,
+            0.36330966368773493
+          ]
+        },
+        "PC-public": {
+          "n": 828,
+          "votes_C": 258,
+          "estimate": 0.3115942028985507,
+          "bootstrap_95_ci": [
+            0.2888616049255925,
+            0.33633321229880125
+          ]
+        },
+        "PP-private": {
+          "n": 2960,
+          "votes_C": 2265,
+          "estimate": 0.7652027027027027,
+          "bootstrap_95_ci": [
+            0.746694138915897,
+            0.7794203794436563
+          ]
+        },
+        "PP-public": {
+          "n": 2973,
+          "votes_C": 1647,
+          "estimate": 0.5539858728557013,
+          "bootstrap_95_ci": [
+            0.5348298863182607,
+            0.5789703946166715
+          ]
+        }
+      },
+      "public_minus_private": {
+        "PC": {
+          "estimate": -0.028522076171216715,
+          "bootstrap_95_ci": [
+            -0.0569980915526178,
+            0.0005572058904225807
+          ]
+        },
+        "PP": {
+          "estimate": -0.2112168298470014,
+          "bootstrap_95_ci": [
+            -0.23538184594339678,
+            -0.18043563405016558
+          ]
+        }
+      }
+    }
+  },
+  "method": [
+    "Pooled ratios within each cell. Equal averaging over the two levels of the other factor for main effects.",
+    "20,000 joint bootstrap resamples of the 30 paired seeds. Percentile intervals are exploratory and unadjusted.",
+    "Fixed-vote reclassification preserves realized state paths and ballots. The threshold component is the average reclassification gap across histories from both rules. The remainder combines differences in realized voting and states.",
+    "Issue-context differences are descriptive because issue states are affected by prior treatment and actions."
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "run_id": "phase1_6_batch03_luna_en_v1",
+  "eligible_individual_decisions": 29836,
+  "eligible_team_rounds": 7459,
+  "paired_seeds": 30,
+  "held_out_seed_folds": [
+    [
+      16,
+      19,
+      26,
+      10,
+      3
+    ],
+    [
+      11,
+      1,
+      23,
+      27,
+      25
+    ],
+    [
+      7,
+      5,
+      0,
+      6,
+      4
+    ],
+    [
+      13,
+      21,
+      18,
+      8,
+      22
+    ],
+    [
+      9,
+      20,
+      2,
+      24,
+      28
+    ],
+    [
+      12,
+      14,
+      15,
+      17,
+      29
+    ]
+  ],
+  "continuation_value_from_empty_team_state": {
+    "FB": 160.68342156552467,
+    "PC": 149.58616985915594,
+    "PP": 132.4366183535658
+  },
+  "models": {
+    "visible_state_baseline": {
+      "held_out": {
+        "vote_log_loss": 0.284836628042067,
+        "vote_brier": 0.09005379936513286,
+        "meeting_brier_independent_votes": 0.0774084830153008,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.0709636105278123,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.2399188769828326,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.8207867928936246
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.06965918704984983,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.21157052003514135,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.8931222205327747
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.38962259799462495,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.06750217269463574,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.801791547485504
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.30775075816555697,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.07148535664817034,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.8110522513827316
+          }
+        }
+      }
+    },
+    "full_state_FB_structure": {
+      "held_out": {
+        "vote_log_loss": 0.3235682667797361,
+        "vote_brier": 0.10303772746872014,
+        "meeting_brier_independent_votes": 0.08740915970172448,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.07104289602962002,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.23091210371754234,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.86282149661776
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.06970312283664358,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.23056548237005364,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.820752854958021
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.3898017538125634,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.09837278907498472,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.739359274178004
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.3080168351203374,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.042897509073525124,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.869137824821935
+          }
+        }
+      },
+      "unconstrained": {
+        "beta_pi": 1.506574290360729,
+        "beta_W": 1.0802726112185932,
+        "lambda": 2.5868469015793223,
+        "alpha": 0.41760206626803653,
+        "unrestricted_alpha_ratio_diagnostic": 0.41760206626803653
+      },
+      "cluster_standard_errors": {
+        "beta_pi": 0.06936410546994519,
+        "beta_W": 0.0586108327900973,
+        "lambda": 0.12257145609542192,
+        "alpha_delta_method": 0.007293548064340436
+      },
+      "constrained": {
+        "beta_pi": 1.506574290360729,
+        "beta_W": 1.0802726112185932,
+        "lambda": 2.5868469015793223,
+        "alpha": 0.41760206626803653
+      },
+      "constrained_held_out": {
+        "vote_log_loss": 0.3235682667797361,
+        "vote_brier": 0.10303772746872014,
+        "meeting_brier_independent_votes": 0.08740915970172448,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.07104289602962002,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.23091210371754234,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.86282149661776
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.06970312283664358,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.23056548237005364,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.820752854958021
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.3898017538125634,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.09837278907498472,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.739359274178004
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.3080168351203374,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.042897509073525124,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.869137824821935
+          }
+        }
+      },
+      "value_gap_correlation_within_cells": 0.5856303388062237
+    },
+    "visible_information_FB_structure": {
+      "held_out": {
+        "vote_log_loss": 0.2944577958020784,
+        "vote_brier": 0.09385961852209604,
+        "meeting_brier_independent_votes": 0.08522251722681914,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.07098107833607148,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.25209374601576917,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.780116700426176
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.0697885547751499,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.20478950520053715,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.924188998807391
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.38957846028582865,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.06909945206354293,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.7890807382681397
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.30802197514305085,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.06902949517324562,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.8198937597930422
+          }
+        }
+      },
+      "unconstrained": {
+        "beta_pi": 1.0292317461532392,
+        "beta_W": 1.6878424932324625,
+        "lambda": 2.7170742393857017,
+        "alpha": 0.6211985188943765,
+        "unrestricted_alpha_ratio_diagnostic": 0.6211985188943765
+      },
+      "cluster_standard_errors": {
+        "beta_pi": 0.04672460110300647,
+        "beta_W": 0.04869430264213463,
+        "lambda": 0.07028197341164658,
+        "alpha_delta_method": 0.012162421343554483
+      },
+      "constrained": {
+        "beta_pi": 1.0292317461532392,
+        "beta_W": 1.6878424932324625,
+        "lambda": 2.7170742393857017,
+        "alpha": 0.6211985188943765
+      },
+      "constrained_held_out": {
+        "vote_log_loss": 0.2944577958020784,
+        "vote_brier": 0.09385961852209604,
+        "meeting_brier_independent_votes": 0.08522251722681914,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.07098107833607148,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.25209374601576917,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.780116700426176
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.0697885547751499,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.20478950520053715,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.924188998807391
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.38957846028582865,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.06909945206354293,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.7890807382681397
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.30802197514305085,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.06902949517324562,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.8198937597930422
+          }
+        }
+      },
+      "value_gap_correlation_within_cells": 0.6729955440942735
+    },
+    "visible_information_EQ_structure": {
+      "held_out": {
+        "vote_log_loss": 0.3420808936257833,
+        "vote_brier": 0.10669674761051626,
+        "meeting_brier_independent_votes": 0.09683291702385556,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.07080941406817803,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.2538159338872544,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.7094823356137767
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.06956054407881307,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.24138365849558863,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.7453073949267544
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.38965689651570284,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.05838711306722129,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.8041179186595278
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.3082410877713072,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.06934536867836574,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.7989044992442045
+          }
+        }
+      },
+      "unconstrained": {
+        "beta_pi": 0.21983770488225,
+        "beta_W": 0.5895681487198556,
+        "lambda": 0.8094058536021056,
+        "alpha": 0.7283962008627632,
+        "unrestricted_alpha_ratio_diagnostic": 0.7283962008627632
+      },
+      "cluster_standard_errors": {
+        "beta_pi": 0.008853329821618799,
+        "beta_W": 0.02151173720305981,
+        "lambda": 0.022860406103619474,
+        "alpha_delta_method": 0.011008235524925926
+      },
+      "constrained": {
+        "beta_pi": 0.21983770488225,
+        "beta_W": 0.5895681487198556,
+        "lambda": 0.8094058536021056,
+        "alpha": 0.7283962008627632
+      },
+      "constrained_held_out": {
+        "vote_log_loss": 0.3420808936257833,
+        "vote_brier": 0.10669674761051626,
+        "meeting_brier_independent_votes": 0.09683291702385556,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.07080941406817803,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.2538159338872544,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.7094823356137767
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.06956054407881307,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.24138365849558863,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.7453073949267544
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.38965689651570284,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.05838711306722129,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.8041179186595278
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.3082410877713072,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.06934536867836574,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.7989044992442045
+          }
+        }
+      },
+      "value_gap_correlation_within_cells": 0.41412746220825286
+    },
+    "visible_information_FB_with_pivotality": {
+      "held_out": {
+        "vote_log_loss": 0.3618270559932737,
+        "vote_brier": 0.11228062945705386,
+        "meeting_brier_independent_votes": 0.08820355750559719,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.07108204678915289,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.25206015899180134,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.7918235340605975
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.06988000733224652,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.19668308580182534,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.9592007707343386
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.390276053035365,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.037733369198106666,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.8428483356457486
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.3087452053772569,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.05585822502057342,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.8526084312859394
+          }
+        }
+      },
+      "unconstrained": {
+        "beta_pi": 4.171012831224118,
+        "beta_W": 5.03967579205783,
+        "lambda": 9.210688623281948,
+        "alpha": 0.5471551583362607,
+        "unrestricted_alpha_ratio_diagnostic": 0.5471551583362607
+      },
+      "cluster_standard_errors": {
+        "beta_pi": 0.35667147634046736,
+        "beta_W": 0.28598073902155013,
+        "lambda": 0.6102902420758027,
+        "alpha_delta_method": 0.013008715862543997
+      },
+      "constrained": {
+        "beta_pi": 4.171012831224118,
+        "beta_W": 5.03967579205783,
+        "lambda": 9.210688623281948,
+        "alpha": 0.5471551583362607
+      },
+      "constrained_held_out": {
+        "vote_log_loss": 0.3618270559932737,
+        "vote_brier": 0.11228062945705386,
+        "meeting_brier_independent_votes": 0.08820355750559719,
+        "by_cell": {
+          "PC-private": {
+            "observed_vote_C": 0.07091067285382831,
+            "predicted_vote_C": 0.07108204678915289,
+            "observed_meeting": 0.2302784222737819,
+            "predicted_meeting": 0.25206015899180134,
+            "observed_output_per_eligible_round": 2.8538283062645013,
+            "predicted_output_per_eligible_round": 2.7918235340605975
+          },
+          "PC-public": {
+            "observed_vote_C": 0.06962380685008422,
+            "predicted_vote_C": 0.06988000733224652,
+            "observed_meeting": 0.18865805727119594,
+            "predicted_meeting": 0.19668308580182534,
+            "observed_output_per_eligible_round": 2.968416619876474,
+            "predicted_output_per_eligible_round": 2.9592007707343386
+          },
+          "PP-private": {
+            "observed_vote_C": 0.3894351991931417,
+            "predicted_vote_C": 0.390276053035365,
+            "observed_meeting": 0.06606152294503277,
+            "predicted_meeting": 0.037733369198106666,
+            "observed_output_per_eligible_round": 2.787514183055976,
+            "predicted_output_per_eligible_round": 2.8428483356457486
+          },
+          "PP-public": {
+            "observed_vote_C": 0.3075849822425165,
+            "predicted_vote_C": 0.3087452053772569,
+            "observed_meeting": 0.0730593607305936,
+            "predicted_meeting": 0.05585822502057342,
+            "observed_output_per_eligible_round": 2.7994038559107053,
+            "predicted_output_per_eligible_round": 2.8526084312859394
+          }
+        }
+      },
+      "value_gap_correlation_within_cells": 0.6565474251317781
+    }
+  },
+  "method": [
+    "Common slopes and four condition-specific intercepts. Team welfare is summed across four members and both gaps are in discounted output units.",
+    "Matrix-free dynamic evaluation of first-best and calibrated rule-equilibrium continuation with a cap of 6 issues. Equilibrium continuation uses the documented own-issue vote policy.",
+    "For information-compatible models, private gaps are projected on own severity and elapsed rounds using training data. Public gaps use the visible full state.",
+    "Pivotality sensitivity multiplies gaps by a smoothed, observed training-cell frequency of zero other C votes in PC or three in PP. This is a behavioral proxy, not a measured subjective belief.",
+    "Cluster standard errors group the four conditions by common seed and are conditional on constructed features. Boundary constrained estimates are not given ordinary Wald intervals.",
+    "Hold-out predictions use six groups of common seed IDs. Team outcomes assume conditional independence of predicted votes and use the realized eligible state. No dynamic refitting or simulation is included."
+  ]
+}

@@ -1,0 +1,611 @@
+{
+  "run_id": "phase1_6_batch03_luna_en_v1",
+  "raw_logs_relative_to_repo": "data/raw/phase1_6_batch03_luna_en_v1",
+  "conditions": {
+    "PC-private": {
+      "episodes": 30,
+      "counts": {
+        "rounds": 2143,
+        "eligible_rounds": 1724,
+        "coordination_votes": 489,
+        "eligible_member_rounds": 6896,
+        "meetings": 397,
+        "converted_votes": 489,
+        "initiated_rounds": 397,
+        "needed_rounds": 318,
+        "false_meetings": 225,
+        "missed_meetings": 146,
+        "false_meeting_loss_total": 253.78742791266706,
+        "missed_meeting_loss_total": 31.811679157415142,
+        "repair_meetings": 378,
+        "issues_repaired": 648,
+        "issues_arrived": 661,
+        "issues_backlog_total": 1425,
+        "team_output": 6596.0,
+        "truncated_rounds": 0
+      },
+      "rates": {
+        "individual_coord_rate": 0.07091067285382831,
+        "team_coord_rate": 0.18525431637890807,
+        "vote_conversion": 1.0,
+        "initiation_success": 1.0,
+        "false_coord_rate": 0.5667506297229219,
+        "missed_coord_rate": 0.4591194968553459,
+        "false_coord_loss": 1.127944124056298,
+        "missed_coord_loss": 0.21788821340695302,
+        "repair_precision": 0.9521410579345088,
+        "repair_coverage": 0.9803328290468987,
+        "mean_backlog": 0.6649556696220252,
+        "welfare_per_period": 3.077928138124125
+      },
+      "welfare_per_episode": 219.86666666666667,
+      "paired_efficiency_vs_first_best": 0.9569128100972001,
+      "welfare_effect_vs_rule_equilibrium_per_round": 0.09519365375641624,
+      "data_quality": {
+        "agent_decisions": 6896,
+        "action_valid": 6896,
+        "strict_parse_ok": 6896,
+        "parse_retries": 0,
+        "cached_decisions": 0,
+        "sdk_attempts_logged": 6896,
+        "input_tokens": 4567158,
+        "cached_input_tokens": 0,
+        "output_tokens": 889847,
+        "reasoning_tokens_in_output": 526051
+      },
+      "agent_latency_seconds_p50_p95": [
+        1.8755,
+        3.42425
+      ],
+      "vote_by_start_of_round_issues": {
+        "own_clear__others_clear": {
+          "decisions": 2944,
+          "coordinate": 25,
+          "coordination_rate": 0.008491847826086956
+        },
+        "own_clear__others_issue": {
+          "decisions": 2594,
+          "coordinate": 28,
+          "coordination_rate": 0.01079414032382421
+        },
+        "own_issue__others_clear": {
+          "decisions": 670,
+          "coordinate": 202,
+          "coordination_rate": 0.30149253731343284
+        },
+        "own_issue__others_issue": {
+          "decisions": 688,
+          "coordinate": 234,
+          "coordination_rate": 0.34011627906976744
+        }
+      }
+    },
+    "PC-public": {
+      "episodes": 30,
+      "counts": {
+        "rounds": 2143,
+        "eligible_rounds": 1781,
+        "coordination_votes": 496,
+        "eligible_member_rounds": 7124,
+        "meetings": 336,
+        "converted_votes": 496,
+        "initiated_rounds": 336,
+        "needed_rounds": 385,
+        "false_meetings": 134,
+        "missed_meetings": 183,
+        "false_meeting_loss_total": 106.6125774422018,
+        "missed_meeting_loss_total": 35.83929647812994,
+        "repair_meetings": 336,
+        "issues_repaired": 689,
+        "issues_arrived": 714,
+        "issues_backlog_total": 1686,
+        "team_output": 6734.75,
+        "truncated_rounds": 0
+      },
+      "rates": {
+        "individual_coord_rate": 0.06962380685008422,
+        "team_coord_rate": 0.1567895473635091,
+        "vote_conversion": 1.0,
+        "initiation_success": 1.0,
+        "false_coord_rate": 0.39880952380952384,
+        "missed_coord_rate": 0.4753246753246753,
+        "false_coord_loss": 0.7956162495686702,
+        "missed_coord_loss": 0.1958431501537155,
+        "repair_precision": 1.0,
+        "repair_coverage": 0.9649859943977591,
+        "mean_backlog": 0.7867475501633224,
+        "welfare_per_period": 3.142673821745217
+      },
+      "welfare_per_episode": 224.49166666666667,
+      "paired_efficiency_vs_first_best": 0.977041926592195,
+      "welfare_effect_vs_rule_equilibrium_per_round": 0.15993933737750818,
+      "data_quality": {
+        "agent_decisions": 7124,
+        "action_valid": 7124,
+        "strict_parse_ok": 7124,
+        "parse_retries": 0,
+        "cached_decisions": 0,
+        "sdk_attempts_logged": 7124,
+        "input_tokens": 7042608,
+        "cached_input_tokens": 0,
+        "output_tokens": 534769,
+        "reasoning_tokens_in_output": 148592
+      },
+      "agent_latency_seconds_p50_p95": [
+        1.4,
+        2.8948499999999995
+      ],
+      "vote_by_start_of_round_issues": {
+        "own_clear__others_clear": {
+          "decisions": 2656,
+          "coordinate": 0,
+          "coordination_rate": 0.0
+        },
+        "own_clear__others_issue": {
+          "decisions": 2908,
+          "coordinate": 115,
+          "coordination_rate": 0.03954607977991747
+        },
+        "own_issue__others_clear": {
+          "decisions": 732,
+          "coordinate": 123,
+          "coordination_rate": 0.1680327868852459
+        },
+        "own_issue__others_issue": {
+          "decisions": 828,
+          "coordinate": 258,
+          "coordination_rate": 0.3115942028985507
+        }
+      }
+    },
+    "PP-private": {
+      "episodes": 30,
+      "counts": {
+        "rounds": 2143,
+        "eligible_rounds": 1983,
+        "coordination_votes": 3089,
+        "eligible_member_rounds": 7932,
+        "meetings": 131,
+        "converted_votes": 524,
+        "initiated_rounds": 1452,
+        "needed_rounds": 1173,
+        "false_meetings": 4,
+        "missed_meetings": 1046,
+        "false_meeting_loss_total": 3.3970301474372206,
+        "missed_meeting_loss_total": 724.5641106072345,
+        "repair_meetings": 131,
+        "issues_repaired": 716,
+        "issues_arrived": 788,
+        "issues_backlog_total": 5461,
+        "team_output": 6167.640625,
+        "truncated_rounds": 9
+      },
+      "rates": {
+        "individual_coord_rate": 0.3894351991931417,
+        "team_coord_rate": 0.06112925804946337,
+        "vote_conversion": 0.16963418582065393,
+        "initiation_success": 0.09022038567493113,
+        "false_coord_rate": 0.030534351145038167,
+        "missed_coord_rate": 0.8917306052855924,
+        "false_coord_loss": 0.8492575368593052,
+        "missed_coord_loss": 0.6926999145384651,
+        "repair_precision": 1.0,
+        "repair_coverage": 0.9086294416243654,
+        "mean_backlog": 2.5482967802146526,
+        "welfare_per_period": 2.8780404223051796
+      },
+      "welfare_per_episode": 205.58802083333333,
+      "paired_efficiency_vs_first_best": 0.8947686965036994,
+      "welfare_effect_vs_rule_equilibrium_per_round": 0.26167842065737285,
+      "data_quality": {
+        "agent_decisions": 7932,
+        "action_valid": 7932,
+        "strict_parse_ok": 7932,
+        "parse_retries": 0,
+        "cached_decisions": 0,
+        "sdk_attempts_logged": 7932,
+        "input_tokens": 5325196,
+        "cached_input_tokens": 0,
+        "output_tokens": 1340582,
+        "reasoning_tokens_in_output": 895430
+      },
+      "agent_latency_seconds_p50_p95": [
+        2.321,
+        3.6744499999999998
+      ],
+      "vote_by_start_of_round_issues": {
+        "own_clear__others_clear": {
+          "decisions": 1280,
+          "coordinate": 44,
+          "coordination_rate": 0.034375
+        },
+        "own_clear__others_issue": {
+          "decisions": 3171,
+          "coordinate": 462,
+          "coordination_rate": 0.1456953642384106
+        },
+        "own_issue__others_clear": {
+          "decisions": 521,
+          "coordinate": 318,
+          "coordination_rate": 0.6103646833013435
+        },
+        "own_issue__others_issue": {
+          "decisions": 2960,
+          "coordinate": 2265,
+          "coordination_rate": 0.7652027027027027
+        }
+      }
+    },
+    "PP-public": {
+      "episodes": 30,
+      "counts": {
+        "rounds": 2143,
+        "eligible_rounds": 1971,
+        "coordination_votes": 2425,
+        "eligible_member_rounds": 7884,
+        "meetings": 144,
+        "converted_votes": 576,
+        "initiated_rounds": 1078,
+        "needed_rounds": 1159,
+        "false_meetings": 2,
+        "missed_meetings": 1017,
+        "false_meeting_loss_total": 0.5635783636748215,
+        "missed_meeting_loss_total": 629.2941537882958,
+        "repair_meetings": 144,
+        "issues_repaired": 712,
+        "issues_arrived": 777,
+        "issues_backlog_total": 4879,
+        "team_output": 6205.625,
+        "truncated_rounds": 3
+      },
+      "rates": {
+        "individual_coord_rate": 0.3075849822425165,
+        "team_coord_rate": 0.06719552029864675,
+        "vote_conversion": 0.23752577319587628,
+        "initiation_success": 0.13358070500927643,
+        "false_coord_rate": 0.013888888888888888,
+        "missed_coord_rate": 0.8774805867126834,
+        "false_coord_loss": 0.28178918183741075,
+        "missed_coord_loss": 0.618774979142867,
+        "repair_precision": 1.0,
+        "repair_coverage": 0.9163449163449163,
+        "mean_backlog": 2.2767148856742883,
+        "welfare_per_period": 2.8957652823145126
+      },
+      "welfare_per_episode": 206.85416666666666,
+      "paired_efficiency_vs_first_best": 0.9002792688234441,
+      "welfare_effect_vs_rule_equilibrium_per_round": 0.27940328066670556,
+      "data_quality": {
+        "agent_decisions": 7884,
+        "action_valid": 7884,
+        "strict_parse_ok": 7884,
+        "parse_retries": 0,
+        "cached_decisions": 0,
+        "sdk_attempts_logged": 7884,
+        "input_tokens": 7853622,
+        "cached_input_tokens": 0,
+        "output_tokens": 837076,
+        "reasoning_tokens_in_output": 375157
+      },
+      "agent_latency_seconds_p50_p95": [
+        1.515,
+        3.1748499999999993
+      ],
+      "vote_by_start_of_round_issues": {
+        "own_clear__others_clear": {
+          "decisions": 1088,
+          "coordinate": 0,
+          "coordination_rate": 0.0
+        },
+        "own_clear__others_issue": {
+          "decisions": 3257,
+          "coordinate": 704,
+          "coordination_rate": 0.21614983113294442
+        },
+        "own_issue__others_clear": {
+          "decisions": 566,
+          "coordinate": 74,
+          "coordination_rate": 0.13074204946996468
+        },
+        "own_issue__others_issue": {
+          "decisions": 2973,
+          "coordinate": 1647,
+          "coordination_rate": 0.5539858728557013
+        }
+      }
+    }
+  },
+  "total_episodes": 120,
+  "total_team_rounds": 8572,
+  "model_ids_returned": {
+    "gpt-6-luna": 29836
+  },
+  "data_quality_and_usage_totals": {
+    "agent_decisions": 29836,
+    "action_valid": 29836,
+    "strict_parse_ok": 29836,
+    "parse_retries": 0,
+    "cached_decisions": 0,
+    "sdk_attempts_logged": 29836,
+    "input_tokens": 24788584,
+    "cached_input_tokens": 0,
+    "output_tokens": 3602274,
+    "reasoning_tokens_in_output": 1945230
+  },
+  "estimated_usd_from_logged_tokens_before_any_cache_write_fees": 4.279995400000001,
+  "first_logged_episode_start_utc": "2026-12-04T18:00:10.937376+00:00",
+  "last_logged_episode_finish_utc": "2026-12-04T18:34:42.772918+00:00",
+  "matched_seed_benchmarks": {
+    "first_best": {
+      "episodes": 30,
+      "counts": {
+        "rounds": 2143,
+        "eligible_rounds": 1824,
+        "coordination_votes": 1172,
+        "eligible_member_rounds": 7296,
+        "meetings": 293,
+        "converted_votes": 1172,
+        "initiated_rounds": 293,
+        "needed_rounds": 293,
+        "false_meetings": 0,
+        "missed_meetings": 0,
+        "false_meeting_loss_total": 0,
+        "missed_meeting_loss_total": 0,
+        "repair_meetings": 293,
+        "issues_repaired": 690,
+        "issues_arrived": 715,
+        "issues_backlog_total": 1793,
+        "team_output": 6893.0,
+        "truncated_rounds": 0
+      },
+      "rates": {
+        "individual_coord_rate": 0.16063596491228072,
+        "team_coord_rate": 0.13672421838544097,
+        "vote_conversion": 1.0,
+        "initiation_success": 1.0,
+        "false_coord_rate": 0.0,
+        "missed_coord_rate": 0.0,
+        "false_coord_loss": null,
+        "missed_coord_loss": null,
+        "repair_precision": 1.0,
+        "repair_coverage": 0.965034965034965,
+        "mean_backlog": 0.836677554829678,
+        "welfare_per_period": 3.216518898740084
+      },
+      "paired_efficiency_vs_first_best": 1.0
+    },
+    "equilibrium_PC": {
+      "episodes": 30,
+      "counts": {
+        "rounds": 2143,
+        "eligible_rounds": 1572,
+        "coordination_votes": 630,
+        "eligible_member_rounds": 6288,
+        "meetings": 545,
+        "converted_votes": 630,
+        "initiated_rounds": 545,
+        "needed_rounds": 79,
+        "false_meetings": 466,
+        "missed_meetings": 0,
+        "false_meeting_loss_total": 483.90076332316397,
+        "missed_meeting_loss_total": 0,
+        "repair_meetings": 545,
+        "issues_repaired": 630,
+        "issues_arrived": 636,
+        "issues_backlog_total": 630,
+        "team_output": 6392.0,
+        "truncated_rounds": 0
+      },
+      "rates": {
+        "individual_coord_rate": 0.10019083969465649,
+        "team_coord_rate": 0.2543163789080728,
+        "vote_conversion": 1.0,
+        "initiation_success": 1.0,
+        "false_coord_rate": 0.8550458715596331,
+        "missed_coord_rate": 0.0,
+        "false_coord_loss": 1.0384136551999228,
+        "missed_coord_loss": null,
+        "repair_precision": 1.0,
+        "repair_coverage": 0.9905660377358491,
+        "mean_backlog": 0.29398040130657954,
+        "welfare_per_period": 2.982734484367709
+      },
+      "paired_efficiency_vs_first_best": 0.9273175685478021
+    },
+    "equilibrium_PP": {
+      "episodes": 30,
+      "counts": {
+        "rounds": 2143,
+        "eligible_rounds": 2026,
+        "coordination_votes": 4301,
+        "eligible_member_rounds": 8104,
+        "meetings": 88,
+        "converted_votes": 352,
+        "initiated_rounds": 1831,
+        "needed_rounds": 1468,
+        "false_meetings": 0,
+        "missed_meetings": 1380,
+        "false_meeting_loss_total": 0,
+        "missed_meeting_loss_total": 1242.9464365563897,
+        "repair_meetings": 88,
+        "issues_repaired": 687,
+        "issues_arrived": 805,
+        "issues_backlog_total": 8365,
+        "team_output": 5606.86376953125,
+        "truncated_rounds": 52
+      },
+      "rates": {
+        "individual_coord_rate": 0.5307255676209279,
+        "team_coord_rate": 0.04106392907139524,
+        "vote_conversion": 0.08184143222506395,
+        "initiation_success": 0.0480611687602403,
+        "false_coord_rate": 0.0,
+        "missed_coord_rate": 0.9400544959128065,
+        "false_coord_loss": null,
+        "missed_coord_loss": 0.9006858235915868,
+        "repair_precision": 1.0,
+        "repair_coverage": 0.853416149068323,
+        "mean_backlog": 3.9034064395706953,
+        "welfare_per_period": 2.616362001647807
+      },
+      "paired_efficiency_vs_first_best": 0.8134141548717903
+    }
+  },
+  "exploratory_paired_bootstrap_contrasts": {
+    "team_coord_rate": {
+      "public_minus_private_PC": {
+        "estimate": -0.02846476901539896,
+        "paired_bootstrap_ci95": [
+          -0.0386977886977887,
+          -0.020590859702318956
+        ]
+      },
+      "public_minus_private_PP": {
+        "estimate": 0.006066262249183385,
+        "paired_bootstrap_ci95": [
+          0.0015142343972109106,
+          0.011744966442953017
+        ]
+      },
+      "PP_minus_PC_avg_over_info": {
+        "estimate": -0.10685954269715352,
+        "paired_bootstrap_ci95": [
+          -0.11191441404264028,
+          -0.10204514573453403
+        ]
+      },
+      "public_minus_private_avg_over_rule": {
+        "estimate": -0.011199253383107788,
+        "paired_bootstrap_ci95": [
+          -0.01622424007450531,
+          -0.006776652602309429
+        ]
+      },
+      "interaction_PP_minus_PC_effect_of_public": {
+        "estimate": 0.034531031264582346,
+        "paired_bootstrap_ci95": [
+          0.02452090444139634,
+          0.04716991628250662
+        ]
+      }
+    },
+    "individual_coord_rate": {
+      "public_minus_private_PC": {
+        "estimate": -0.001286866003744086,
+        "paired_bootstrap_ci95": [
+          -0.006410903860799861,
+          0.0035355291519264414
+        ]
+      },
+      "public_minus_private_PP": {
+        "estimate": -0.08185021695062517,
+        "paired_bootstrap_ci95": [
+          -0.10205060838149937,
+          -0.05915804117177908
+        ]
+      },
+      "PP_minus_PC_avg_over_info": {
+        "estimate": 0.27824285086587286,
+        "paired_bootstrap_ci95": [
+          0.2655471684739644,
+          0.28828368342083494
+        ]
+      },
+      "public_minus_private_avg_over_rule": {
+        "estimate": -0.04156854147718464,
+        "paired_bootstrap_ci95": [
+          -0.05265488162697064,
+          -0.02963774446834789
+        ]
+      },
+      "interaction_PP_minus_PC_effect_of_public": {
+        "estimate": -0.08056335094688105,
+        "paired_bootstrap_ci95": [
+          -0.1003714253483507,
+          -0.05784082546874557
+        ]
+      }
+    },
+    "welfare_per_period": {
+      "public_minus_private_PC": {
+        "estimate": 0.06474568362109201,
+        "paired_bootstrap_ci95": [
+          0.029982245418672292,
+          0.1060889826891813
+        ]
+      },
+      "public_minus_private_PP": {
+        "estimate": 0.017724860009332932,
+        "paired_bootstrap_ci95": [
+          -0.040654162290693616,
+          0.08656512620270393
+        ]
+      },
+      "PP_minus_PC_avg_over_info": {
+        "estimate": -0.2233981276248247,
+        "paired_bootstrap_ci95": [
+          -0.2571343880481797,
+          -0.19055065718543215
+        ]
+      },
+      "public_minus_private_avg_over_rule": {
+        "estimate": 0.04123527181521247,
+        "paired_bootstrap_ci95": [
+          0.004238446519255268,
+          0.08687433660296458
+        ]
+      },
+      "interaction_PP_minus_PC_effect_of_public": {
+        "estimate": -0.04702082361175908,
+        "paired_bootstrap_ci95": [
+          -0.11091824686525546,
+          0.018823394738105542
+        ]
+      }
+    },
+    "missed_coord_rate": {
+      "public_minus_private_PC": {
+        "estimate": 0.016205178469329395,
+        "paired_bootstrap_ci95": [
+          -0.02946791960464433,
+          0.07067448973856831
+        ]
+      },
+      "public_minus_private_PP": {
+        "estimate": -0.014250018572909084,
+        "paired_bootstrap_ci95": [
+          -0.02909745289107513,
+          -0.00296757716629696
+        ]
+      },
+      "PP_minus_PC_avg_over_info": {
+        "estimate": 0.4173835099091273,
+        "paired_bootstrap_ci95": [
+          0.3963449087451245,
+          0.4437888839466568
+        ]
+      },
+      "public_minus_private_avg_over_rule": {
+        "estimate": 0.0009775799482101277,
+        "paired_bootstrap_ci95": [
+          -0.02509886551597798,
+          0.030305458370755045
+        ]
+      },
+      "interaction_PP_minus_PC_effect_of_public": {
+        "estimate": -0.030455197042238424,
+        "paired_bootstrap_ci95": [
+          -0.08300862372241649,
+          0.012065825046426544
+        ]
+      }
+    }
+  },
+  "method": [
+    "30 common-random-number paths. Every raw round and logged outcome was checked by replaying the stored votes with the configured episode seeds.",
+    "First best solved by matrix-free Bellman iteration on the documented capped issue grid (x_max=6); its output threshold is 3.149395063.",
+    "Matched rational benchmarks replay the action policy documented for the selected calibration: vote C exactly when own issues >= 1 and coordination is allowed. Public and private have the same calibrated equilibrium policy.",
+    "Contrasts use the pooled rate within each condition, with 20,000 joint bootstrap resamples of the 30 common seeds. Intervals are descriptive, unadjusted for multiple comparisons.",
+    "Input tokens include cached input. Output tokens include reasoning. The estimate uses configured standard prices and logged usage; retries and cache writes can produce differences from billing."
+  ]
+}

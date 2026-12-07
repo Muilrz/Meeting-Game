@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -124,7 +124,13 @@ async def _decide(client: LLMClient, spec: CellSpec, req: LLMRequest, episode: i
     return resp, decision, retries
 
 
-async def run_episode(spec: CellSpec, episode: int, client: LLMClient) -> Path:
+async def run_episode(
+    spec: CellSpec,
+    episode: int,
+    client: LLMClient,
+    *,
+    round_progress: Callable[[], None] | None = None,
+) -> Path:
     """Play one episode with LLM agents and write its log. Returns the file path."""
     path = spec.episode_path(episode)
     if path.exists():
@@ -199,6 +205,8 @@ async def run_episode(spec: CellSpec, episode: int, client: LLMClient) -> Path:
                 )
         record = game.step(votes)
         lines.append({"type": "round", "forced": state.tau == 0, **record.as_dict()})
+        if round_progress is not None:
+            round_progress()
     lines.append(
         {
             "type": "episode_end",
@@ -222,6 +230,8 @@ async def run_cells(
     client: LLMClient,
     episode_concurrency: int = 16,
     progress=None,
+    *,
+    round_progress: Callable[[], None] | None = None,
 ) -> list[Path]:
     """Run every (cell, episode). Finished episodes are skipped."""
     sem = asyncio.Semaphore(episode_concurrency)
@@ -229,7 +239,7 @@ async def run_cells(
 
     async def one(spec: CellSpec, e: int) -> Path:
         async with sem:
-            path = await run_episode(spec, e, client)
+            path = await run_episode(spec, e, client, round_progress=round_progress)
             if progress is not None:
                 progress(spec, e)
             return path

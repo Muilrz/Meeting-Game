@@ -1,8 +1,8 @@
 """Run an LLM experiment from a config: comprehension quiz, then episodes.
 
-    uv run python scripts/run_experiment.py --config configs/pilot_luna.yaml --dry-run
-    uv run python scripts/run_experiment.py --config configs/pilot_luna.yaml          # estimate only
-    uv run python scripts/run_experiment.py --config configs/pilot_luna.yaml --yes    # spend money
+    uv run python scripts/run_experiment.py --config configs/main_luna_en_v1.yaml --dry-run
+    uv run python scripts/run_experiment.py --config configs/main_luna_en_v1.yaml          # estimate only
+    uv run python scripts/run_experiment.py --config configs/main_luna_en_v1.yaml --yes    # spend money
 
 --dry-run uses a scripted agent (no network, no cost) and writes under
 data/raw/dryrun/. A real run needs OPENAI_API_KEY in .env, prints the expected
@@ -18,19 +18,22 @@ import random
 import sys
 from dataclasses import replace
 from pathlib import Path
+from time import monotonic
 
 import pandas as pd
 import yaml
 from dotenv import load_dotenv
 
+from meeting_game.episode import draw_episode
 from meeting_game.llm import CachedClient, LLMRequest, OpenAIClient, ScriptedClient
 from meeting_game.prompting import load_quiz
 from meeting_game.runner import load_run, run_cells, run_quiz, specs_from_config
 
 ROOT = Path(__file__).resolve().parents[1]
-# rough per-call token assumptions for the estimate (replaced by pilot measurements)
+# rough per-call token assumptions for the estimate (replaced by observed usage)
 EST_INPUT, EST_OUTPUT = 1400, 600
 SHARE_ASKED = 0.85  # share of periods with tau >= 1, where agents are asked
+PROGRESS_INTERVAL_S = 15
 
 
 def scripted_agent(req: LLMRequest) -> dict:
@@ -47,10 +50,12 @@ def scripted_agent(req: LLMRequest) -> dict:
 
 
 def estimate(cfg: dict, specs) -> tuple[int, int, float]:
-    n = cfg.get("env", {}).get("n", 4)
-    delta = cfg.get("env", {}).get("delta", 0.98)
-    length = cfg.get("env", {}).get("length") or 1 / (1 - delta)
-    game_calls = int(len(specs) * cfg["episodes"] * length * SHARE_ASKED * n)
+    env = specs[0].env
+    total_periods = sum(
+        draw_episode(cfg["base_seed"], episode, env.n, env.delta, length=env.length).length
+        for episode in range(cfg["episodes"])
+    )
+    game_calls = round(len(specs) * total_periods * SHARE_ASKED * env.n)
     quiz_calls = len(specs) * len(load_quiz()) * cfg.get("quiz_repeats", 0)
     price = cfg.get("price", {"input": 0, "output": 0})
     per_call = (EST_INPUT * price["input"] + EST_OUTPUT * price["output"]) / 1e6
@@ -100,16 +105,49 @@ def main() -> None:
             quiz.to_csv(out_root / "quiz.csv", index=False)
             acc = quiz.groupby(["cell", "question"]).is_correct.mean().unstack(0)
             print("\nquiz accuracy by question and cell:\n", acc.round(2).to_string())
-        done = 0
-        total = len(specs) * cfg["episodes"]
+        episodes = range(cfg["episodes"])
+        total = len(specs) * len(episodes)
+        finished = {
+            spec.episode_path(e)
+            for spec in specs
+            for e in episodes
+            if spec.episode_path(e).exists()
+        }
+        rounds_processed = 0
+        started = monotonic()
 
         def progress(spec, e):
-            nonlocal done
-            done += 1
-            print(f"\r episodes {done}/{total}", end="", flush=True)
+            finished.add(spec.episode_path(e))
 
-        await run_cells(specs, range(cfg["episodes"]), client, cfg.get("episode_concurrency", 16), progress)
-        print()
+        def round_progress():
+            nonlocal rounds_processed
+            rounds_processed += 1
+
+        def report():
+            elapsed = int(monotonic() - started)
+            print(
+                f"[{elapsed}s] episodes saved: {len(finished)}/{total}"
+                f" | rounds processed this session: {rounds_processed:,}",
+                flush=True,
+            )
+
+        report()
+        task = asyncio.create_task(
+            run_cells(
+                specs,
+                episodes,
+                client,
+                cfg.get("episode_concurrency", 16),
+                progress,
+                round_progress=round_progress,
+            )
+        )
+        while not task.done():
+            completed, _ = await asyncio.wait({task}, timeout=PROGRESS_INTERVAL_S)
+            if not completed:
+                report()
+        await task
+        report()
 
     asyncio.run(go())
 

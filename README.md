@@ -43,3 +43,7 @@ uv run pytest
 ```
 
 调用 LLM 需要在根目录建 `.env`（参考 `.env.example`），该文件不进 git。
+
+## 运行首个正式批次
+
+Phase 1.6 的 03 批使用 GPT-6 Luna / en_v1 / low，四个条件各 30 局。启动命令和输出路径见 [批次 03 手动运行](docs/phase1/prompt-design.md#6-批次-03-手动运行)。其他实验按 [总计划](docs/PLAN.md) 选做。

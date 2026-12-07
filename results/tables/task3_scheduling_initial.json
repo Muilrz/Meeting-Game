@@ -1,0 +1,1265 @@
+{
+  "tuning": {
+    "seed_namespace": 32103,
+    "episodes": 360,
+    "candidates": [
+      {
+        "name": "PC-private",
+        "family": "fixed_vote",
+        "public": false,
+        "fixed_pc": true,
+        "period": 0,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.0785125126248456,
+          "visible_information_FB_structure": 3.071905510043766
+        },
+        "mean_output": 3.075209011334306
+      },
+      {
+        "name": "PC-public",
+        "family": "fixed_vote",
+        "public": true,
+        "fixed_pc": true,
+        "period": 0,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.123492032319605,
+          "visible_information_FB_structure": 3.1534059028167434
+        },
+        "mean_output": 3.1384489675681744
+      },
+      {
+        "name": "PP-private",
+        "family": "fixed_vote",
+        "public": false,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.877150169032656,
+          "visible_information_FB_structure": 2.8831215457019415
+        },
+        "mean_output": 2.880135857367299
+      },
+      {
+        "name": "PP-public",
+        "family": "fixed_vote",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.922919618308832,
+          "visible_information_FB_structure": 2.941616664094939
+        },
+        "mean_output": 2.9322681412018854
+      },
+      {
+        "name": "FI-2",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 2,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.021546403321737,
+          "visible_information_FB_structure": 2.021546403321737
+        },
+        "mean_output": 2.021546403321737
+      },
+      {
+        "name": "FI-3",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 3,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.6268937268544494,
+          "visible_information_FB_structure": 2.6268937268544494
+        },
+        "mean_output": 2.6268937268544494
+      },
+      {
+        "name": "FI-4",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 4,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.8799517450342274,
+          "visible_information_FB_structure": 2.8799517450342274
+        },
+        "mean_output": 2.8799517450342274
+      },
+      {
+        "name": "FI-5",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 5,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.9923549545505557,
+          "visible_information_FB_structure": 2.9923549545505557
+        },
+        "mean_output": 2.9923549545505557
+      },
+      {
+        "name": "FI-6",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 6,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.0461332903153404,
+          "visible_information_FB_structure": 3.0461332903153404
+        },
+        "mean_output": 3.0461332903153404
+      },
+      {
+        "name": "FI-7",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 7,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.069580434294692,
+          "visible_information_FB_structure": 3.069580434294692
+        },
+        "mean_output": 3.069580434294692
+      },
+      {
+        "name": "FI-8",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 8,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.054947887442487,
+          "visible_information_FB_structure": 3.054947887442487
+        },
+        "mean_output": 3.054947887442487
+      },
+      {
+        "name": "FI-9",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 9,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.030399576366289,
+          "visible_information_FB_structure": 3.030399576366289
+        },
+        "mean_output": 3.030399576366289
+      },
+      {
+        "name": "FI-10",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 10,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.993674864633599,
+          "visible_information_FB_structure": 2.993674864633599
+        },
+        "mean_output": 2.993674864633599
+      },
+      {
+        "name": "FI-11",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 11,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.965194001795534,
+          "visible_information_FB_structure": 2.965194001795534
+        },
+        "mean_output": 2.965194001795534
+      },
+      {
+        "name": "FI-12",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 12,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.9156774281786557,
+          "visible_information_FB_structure": 2.9156774281786557
+        },
+        "mean_output": 2.9156774281786557
+      },
+      {
+        "name": "FI-13",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 13,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.8758201766075637,
+          "visible_information_FB_structure": 2.8758201766075637
+        },
+        "mean_output": 2.8758201766075637
+      },
+      {
+        "name": "FI-14",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 14,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.840849792391426,
+          "visible_information_FB_structure": 2.840849792391426
+        },
+        "mean_output": 2.840849792391426
+      },
+      {
+        "name": "FI-15",
+        "family": "fixed_interval",
+        "public": false,
+        "fixed_pc": false,
+        "period": 15,
+        "wait": 0,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.7886855080799013,
+          "visible_information_FB_structure": 2.7886855080799013
+        },
+        "mean_output": 2.7886855080799013
+      },
+      {
+        "name": "wait-2-private",
+        "family": "wait_switch",
+        "public": false,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 2,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.0822438559084278,
+          "visible_information_FB_structure": 3.087998681405005
+        },
+        "mean_output": 3.0851212686567164
+      },
+      {
+        "name": "wait-3-private",
+        "family": "wait_switch",
+        "public": false,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 3,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.0877987880148132,
+          "visible_information_FB_structure": 3.101458169677926
+        },
+        "mean_output": 3.09462847884637
+      },
+      {
+        "name": "wait-4-private",
+        "family": "wait_switch",
+        "public": false,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 4,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.0948196049826056,
+          "visible_information_FB_structure": 3.1105410447761193
+        },
+        "mean_output": 3.1026803248793624
+      },
+      {
+        "name": "wait-6-private",
+        "family": "wait_switch",
+        "public": false,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 6,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.0873709460217706,
+          "visible_information_FB_structure": 3.0898608461452137
+        },
+        "mean_output": 3.088615896083492
+      },
+      {
+        "name": "wait-8-private",
+        "family": "wait_switch",
+        "public": false,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 8,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.0527981567725284,
+          "visible_information_FB_structure": 3.0461104954550557
+        },
+        "mean_output": 3.049454326113792
+      },
+      {
+        "name": "wait-12-private",
+        "family": "wait_switch",
+        "public": false,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 12,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.9609594181348893,
+          "visible_information_FB_structure": 2.9553781842666367
+        },
+        "mean_output": 2.958168801200763
+      },
+      {
+        "name": "wait-2-public",
+        "family": "wait_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 2,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.129089047244978,
+          "visible_information_FB_structure": 3.1545070699135898
+        },
+        "mean_output": 3.141798058579284
+      },
+      {
+        "name": "wait-3-public",
+        "family": "wait_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 3,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.1273706654696443,
+          "visible_information_FB_structure": 3.1603635955560545
+        },
+        "mean_output": 3.1438671305128496
+      },
+      {
+        "name": "wait-4-public",
+        "family": "wait_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 4,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.1279948939512963,
+          "visible_information_FB_structure": 3.1566462798788013
+        },
+        "mean_output": 3.142320586915049
+      },
+      {
+        "name": "wait-6-public",
+        "family": "wait_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 6,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.11069359499495,
+          "visible_information_FB_structure": 3.131489521378072
+        },
+        "mean_output": 3.121091558186511
+      },
+      {
+        "name": "wait-8-public",
+        "family": "wait_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 8,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 3.0641885731118843,
+          "visible_information_FB_structure": 3.095512218045113
+        },
+        "mean_output": 3.0798503955784984
+      },
+      {
+        "name": "wait-12-public",
+        "family": "wait_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 12,
+        "affected": 0,
+        "per_model": {
+          "visible_state_baseline": 2.982737276961059,
+          "visible_information_FB_structure": 3.020326001571092
+        },
+        "mean_output": 3.0015316392660756
+      },
+      {
+        "name": "affected-1-wait-4-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 4,
+        "affected": 1,
+        "per_model": {
+          "visible_state_baseline": 3.130800415217147,
+          "visible_information_FB_structure": 3.1540090898889015
+        },
+        "mean_output": 3.1424047525530243
+      },
+      {
+        "name": "affected-1-wait-8-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 8,
+        "affected": 1,
+        "per_model": {
+          "visible_state_baseline": 3.1382490741779825,
+          "visible_information_FB_structure": 3.1540090898889015
+        },
+        "mean_output": 3.146129082033442
+      },
+      {
+        "name": "affected-1-wait-12-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 12,
+        "affected": 1,
+        "per_model": {
+          "visible_state_baseline": 3.140647794860285,
+          "visible_information_FB_structure": 3.1540090898889015
+        },
+        "mean_output": 3.1473284423745933
+      },
+      {
+        "name": "affected-2-wait-4-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 4,
+        "affected": 2,
+        "per_model": {
+          "visible_state_baseline": 3.140788070923578,
+          "visible_information_FB_structure": 3.171908315565032
+        },
+        "mean_output": 3.156348193244305
+      },
+      {
+        "name": "affected-2-wait-8-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 8,
+        "affected": 2,
+        "per_model": {
+          "visible_state_baseline": 3.175892155762541,
+          "visible_information_FB_structure": 3.1856273145550444
+        },
+        "mean_output": 3.1807597351587926
+      },
+      {
+        "name": "affected-2-wait-12-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 12,
+        "affected": 2,
+        "per_model": {
+          "visible_state_baseline": 3.189034269442262,
+          "visible_information_FB_structure": 3.1916276231623835
+        },
+        "mean_output": 3.190330946302323
+      },
+      {
+        "name": "affected-3-wait-4-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 4,
+        "affected": 3,
+        "per_model": {
+          "visible_state_baseline": 3.138178936146336,
+          "visible_information_FB_structure": 3.162930647514308
+        },
+        "mean_output": 3.150554791830322
+      },
+      {
+        "name": "affected-3-wait-8-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 8,
+        "affected": 3,
+        "per_model": {
+          "visible_state_baseline": 3.1267113679721694,
+          "visible_information_FB_structure": 3.1408827572663003
+        },
+        "mean_output": 3.1337970626192346
+      },
+      {
+        "name": "affected-3-wait-12-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 12,
+        "affected": 3,
+        "per_model": {
+          "visible_state_baseline": 3.1231606301200765,
+          "visible_information_FB_structure": 3.124542349343508
+        },
+        "mean_output": 3.123851489731792
+      },
+      {
+        "name": "affected-4-wait-4-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 4,
+        "affected": 4,
+        "per_model": {
+          "visible_state_baseline": 3.129769386151947,
+          "visible_information_FB_structure": 3.1577053641566604
+        },
+        "mean_output": 3.143737375154304
+      },
+      {
+        "name": "affected-4-wait-8-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 8,
+        "affected": 4,
+        "per_model": {
+          "visible_state_baseline": 3.0797872713500167,
+          "visible_information_FB_structure": 3.104630162159129
+        },
+        "mean_output": 3.092208716754573
+      },
+      {
+        "name": "affected-4-wait-12-public",
+        "family": "state_switch",
+        "public": true,
+        "fixed_pc": false,
+        "period": 0,
+        "wait": 12,
+        "affected": 4,
+        "per_model": {
+          "visible_state_baseline": 3.0100244781730447,
+          "visible_information_FB_structure": 3.0388494557288745
+        },
+        "mean_output": 3.02443696695096
+      }
+    ],
+    "selected": {
+      "fixed_vote": "PC-public",
+      "fixed_interval": "FI-7",
+      "wait_private": "wait-4-private",
+      "wait_public": "wait-3-public",
+      "state_switch": "affected-2-wait-12-public"
+    }
+  },
+  "evaluation": {
+    "seed_namespace": 32104,
+    "episodes": 1000,
+    "models": {
+      "visible_state_baseline": {
+        "PC-private": {
+          "schedule": {
+            "name": "PC-private",
+            "family": "fixed_vote",
+            "public": false,
+            "fixed_pc": true,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.0796623778275607,
+            "meetings_per_round": 0.1847108503003509,
+            "missed_coordination_rate": 0.4501490989238947,
+            "false_coordination_rate": 0.5448105613394869,
+            "mean_backlog": 0.6788723459090819,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": 1.0,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.04914404948355511,
+              "paired_seed_bootstrap_95_ci": [
+                -0.053972597319170146,
+                -0.044336004511649846
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.016808003409924055,
+              "paired_seed_bootstrap_95_ci": [
+                0.010717839397847862,
+                0.02300352470277758
+              ]
+            }
+          }
+        },
+        "PC-public": {
+          "schedule": {
+            "name": "PC-public",
+            "family": "fixed_vote",
+            "public": true,
+            "fixed_pc": true,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.128806427311116,
+            "meetings_per_round": 0.1626058166967348,
+            "missed_coordination_rate": 0.4326424870466321,
+            "false_coordination_rate": 0.3858814923189466,
+            "mean_backlog": 0.7693146448325767,
+            "public_vote_round_share": 0.8207608889593783,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": 1.0,
+            "vs_selected_fixed_vote_output": {
+              "point": 0.0,
+              "paired_seed_bootstrap_95_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.06595205289347916,
+              "paired_seed_bootstrap_95_ci": [
+                0.05959717630557324,
+                0.07260226984202392
+              ]
+            }
+          }
+        },
+        "PP-private": {
+          "schedule": {
+            "name": "PP-private",
+            "family": "fixed_vote",
+            "public": false,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 2.86772541186733,
+            "meetings_per_round": 0.05973315358537697,
+            "missed_coordination_rate": 0.8988879736408567,
+            "false_coordination_rate": 0.02223697311649519,
+            "mean_backlog": 2.504966198132472,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": 0.0,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.2610810154437857,
+              "paired_seed_bootstrap_95_ci": [
+                -0.2710907695864153,
+                -0.25119909565094517
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": -0.19512896255030654,
+              "paired_seed_bootstrap_95_ci": [
+                -0.20542731042867202,
+                -0.18484290848988244
+              ]
+            }
+          }
+        },
+        "PP-public": {
+          "schedule": {
+            "name": "PP-public",
+            "family": "fixed_vote",
+            "public": true,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 2.9284193104319898,
+            "meetings_per_round": 0.0663745762375845,
+            "missed_coordination_rate": 0.8791837933059307,
+            "false_coordination_rate": 0.016726403823178016,
+            "mean_backlog": 2.245593862135961,
+            "public_vote_round_share": 0.9152276917586883,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": 0.0,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.20038711687912603,
+              "paired_seed_bootstrap_95_ci": [
+                -0.2095991798550942,
+                -0.19125890397910228
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": -0.13443506398564686,
+              "paired_seed_bootstrap_95_ci": [
+                -0.1430433267193696,
+                -0.12541990416202317
+              ]
+            }
+          }
+        },
+        "FI-7": {
+          "schedule": {
+            "name": "FI-7",
+            "family": "fixed_interval",
+            "public": false,
+            "fixed_pc": false,
+            "period": 7,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.0628543744176366,
+            "meetings_per_round": 0.1345730655617454,
+            "missed_coordination_rate": 0.7073571992629639,
+            "false_coordination_rate": 0.3448733058338244,
+            "mean_backlog": 1.1786840070577507,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": null,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.06595205289347916,
+              "paired_seed_bootstrap_95_ci": [
+                -0.07260226984202392,
+                -0.05959717630557324
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.0,
+              "paired_seed_bootstrap_95_ci": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "wait-4-private": {
+          "schedule": {
+            "name": "wait-4-private",
+            "family": "wait_switch",
+            "public": false,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 4,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.095906603754882,
+            "meetings_per_round": 0.16244721555877165,
+            "missed_coordination_rate": 0.5620686303101001,
+            "false_coordination_rate": 0.45020746887966806,
+            "mean_backlog": 0.8430839991276937,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.31916496500862396,
+            "PC_share_of_eligible_voting_rounds": 0.3719032211329502,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.03289982355623389,
+              "paired_seed_bootstrap_95_ci": [
+                -0.03864147074770284,
+                -0.027167059892226345
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.033052229337245276,
+              "paired_seed_bootstrap_95_ci": [
+                0.027349126125582303,
+                0.03872631148202843
+              ]
+            }
+          }
+        },
+        "wait-3-public": {
+          "schedule": {
+            "name": "wait-3-public",
+            "family": "wait_switch",
+            "public": true,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 3,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.136989254772903,
+            "meetings_per_round": 0.154497333518368,
+            "missed_coordination_rate": 0.4847464544434241,
+            "false_coordination_rate": 0.3519825484409085,
+            "mean_backlog": 0.8236157094427152,
+            "public_vote_round_share": 0.8286314704308003,
+            "rule_switches_per_round": 0.3093316944549077,
+            "PC_share_of_eligible_voting_rounds": 0.5977701748929349,
+            "vs_selected_fixed_vote_output": {
+              "point": 0.008182827461787223,
+              "paired_seed_bootstrap_95_ci": [
+                0.005135761156930885,
+                0.011249515442724595
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.07413488035526639,
+              "paired_seed_bootstrap_95_ci": [
+                0.06786792327691847,
+                0.08061448371697616
+              ]
+            }
+          }
+        },
+        "affected-2-wait-12-public": {
+          "schedule": {
+            "name": "affected-2-wait-12-public",
+            "family": "state_switch",
+            "public": true,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 12,
+            "affected": 2
+          },
+          "metrics": {
+            "team_output_per_round": 3.1873231225590293,
+            "meetings_per_round": 0.1315199936559545,
+            "missed_coordination_rate": 0.4067076051015588,
+            "false_coordination_rate": 0.053361471208923726,
+            "mean_backlog": 0.9464721159374319,
+            "public_vote_round_share": 0.8512717828750421,
+            "rule_switches_per_round": 0.24135128169544617,
+            "PC_share_of_eligible_voting_rounds": 0.2466522275786581,
+            "vs_selected_fixed_vote_output": {
+              "point": 0.058516695247913475,
+              "paired_seed_bootstrap_95_ci": [
+                0.05378330343524059,
+                0.063328189970992
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.12446874814139264,
+              "paired_seed_bootstrap_95_ci": [
+                0.11857097185241625,
+                0.1306333545162965
+              ]
+            }
+          }
+        },
+        "first-best": {
+          "schedule": {
+            "name": "first-best",
+            "family": "first_best",
+            "public": false,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.2084167641402828,
+            "meetings_per_round": 0.14071885965781805,
+            "missed_coordination_rate": 0.0,
+            "false_coordination_rate": 0.0,
+            "mean_backlog": 0.8221089986320652,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": null,
+            "vs_selected_fixed_vote_output": {
+              "point": 0.07961033682916696,
+              "paired_seed_bootstrap_95_ci": [
+                0.07407161791437619,
+                0.08509995060826125
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.14556238972264612,
+              "paired_seed_bootstrap_95_ci": [
+                0.13980236852479105,
+                0.15140899761602292
+              ]
+            }
+          }
+        }
+      },
+      "visible_information_FB_structure": {
+        "PC-private": {
+          "schedule": {
+            "name": "PC-private",
+            "family": "fixed_vote",
+            "public": false,
+            "fixed_pc": true,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.0716579766459824,
+            "meetings_per_round": 0.1888543050296386,
+            "missed_coordination_rate": 0.44632540642214164,
+            "false_coordination_rate": 0.567394499265169,
+            "mean_backlog": 0.6677900913939058,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": 1.0,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.07611863365119653,
+              "paired_seed_bootstrap_95_ci": [
+                -0.08165273882101828,
+                -0.07084296770402822
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.008803602228345753,
+              "paired_seed_bootstrap_95_ci": [
+                0.0019445528117167266,
+                0.01572643114858527
+              ]
+            }
+          }
+        },
+        "PC-public": {
+          "schedule": {
+            "name": "PC-public",
+            "family": "fixed_vote",
+            "public": true,
+            "fixed_pc": true,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.147776610297179,
+            "meetings_per_round": 0.15757023056640432,
+            "missed_coordination_rate": 0.3912388457526944,
+            "false_coordination_rate": 0.3390790135883241,
+            "mean_backlog": 0.7820423861541207,
+            "public_vote_round_share": 0.8254990979560278,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": 1.0,
+            "vs_selected_fixed_vote_output": {
+              "point": 0.0,
+              "paired_seed_bootstrap_95_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.08492223587954228,
+              "paired_seed_bootstrap_95_ci": [
+                0.07842141628860448,
+                0.0914828021982946
+              ]
+            }
+          }
+        },
+        "PP-private": {
+          "schedule": {
+            "name": "PP-private",
+            "family": "fixed_vote",
+            "public": false,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 2.8732739735532604,
+            "meetings_per_round": 0.061933744374615886,
+            "missed_coordination_rate": 0.8940365055036924,
+            "false_coordination_rate": 0.026248399487836107,
+            "mean_backlog": 2.4523304454709463,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": 0.0,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.2745026367439185,
+              "paired_seed_bootstrap_95_ci": [
+                -0.28438526755168797,
+                -0.26440420591717545
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": -0.18958040086437622,
+              "paired_seed_bootstrap_95_ci": [
+                -0.19954993682326022,
+                -0.17945537042126558
+              ]
+            }
+          }
+        },
+        "PP-public": {
+          "schedule": {
+            "name": "PP-public",
+            "family": "fixed_vote",
+            "public": true,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 2.949761230943082,
+            "meetings_per_round": 0.06710810650066414,
+            "missed_coordination_rate": 0.8755705644413108,
+            "false_coordination_rate": 0.009453471196454948,
+            "mean_backlog": 2.1711901032889913,
+            "public_vote_round_share": 0.914454511211118,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": 0.0,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.19801537935409685,
+              "paired_seed_bootstrap_95_ci": [
+                -0.2072005520982656,
+                -0.18900630849259512
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": -0.11309314347455457,
+              "paired_seed_bootstrap_95_ci": [
+                -0.12212362688478168,
+                -0.10385216013955093
+              ]
+            }
+          }
+        },
+        "FI-7": {
+          "schedule": {
+            "name": "FI-7",
+            "family": "fixed_interval",
+            "public": false,
+            "fixed_pc": false,
+            "period": 7,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.0628543744176366,
+            "meetings_per_round": 0.1345730655617454,
+            "missed_coordination_rate": 0.7073571992629639,
+            "false_coordination_rate": 0.3448733058338244,
+            "mean_backlog": 1.1786840070577507,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": null,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.08492223587954228,
+              "paired_seed_bootstrap_95_ci": [
+                -0.0914828021982946,
+                -0.0784214162886045
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.0,
+              "paired_seed_bootstrap_95_ci": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "wait-4-private": {
+          "schedule": {
+            "name": "wait-4-private",
+            "family": "wait_switch",
+            "public": false,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 4,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.114388592613152,
+            "meetings_per_round": 0.1476973097281973,
+            "missed_coordination_rate": 0.6003081136597056,
+            "false_coordination_rate": 0.3731543624161074,
+            "mean_backlog": 0.9387403104617276,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.2926389246842846,
+            "PC_share_of_eligible_voting_rounds": 0.4322701599506384,
+            "vs_selected_fixed_vote_output": {
+              "point": -0.033388017684027105,
+              "paired_seed_bootstrap_95_ci": [
+                -0.03892512797652168,
+                -0.027905490792455304
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.05153421819551518,
+              "paired_seed_bootstrap_95_ci": [
+                0.04545894921966008,
+                0.05763552936814657
+              ]
+            }
+          }
+        },
+        "wait-3-public": {
+          "schedule": {
+            "name": "wait-3-public",
+            "family": "wait_switch",
+            "public": true,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 3,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.153979401677207,
+            "meetings_per_round": 0.1458733966416209,
+            "missed_coordination_rate": 0.4780697469961903,
+            "false_coordination_rate": 0.27385159010600707,
+            "mean_backlog": 0.8696100394520331,
+            "public_vote_round_share": 0.8371959318808112,
+            "rule_switches_per_round": 0.2908943121666898,
+            "PC_share_of_eligible_voting_rounds": 0.6222501124819437,
+            "vs_selected_fixed_vote_output": {
+              "point": 0.006202791380028216,
+              "paired_seed_bootstrap_95_ci": [
+                0.002983672412352678,
+                0.009335508462782182
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.0911250272595705,
+              "paired_seed_bootstrap_95_ci": [
+                0.08472191873605098,
+                0.09749963483719992
+              ]
+            }
+          }
+        },
+        "affected-2-wait-12-public": {
+          "schedule": {
+            "name": "affected-2-wait-12-public",
+            "family": "state_switch",
+            "public": true,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 12,
+            "affected": 2
+          },
+          "metrics": {
+            "team_output_per_round": 3.187013354711445,
+            "meetings_per_round": 0.12927975258222477,
+            "missed_coordination_rate": 0.4110418024392515,
+            "false_coordination_rate": 0.029903389050759087,
+            "mean_backlog": 0.9756745504648996,
+            "public_vote_round_share": 0.8533534228108086,
+            "rule_switches_per_round": 0.23883348863028092,
+            "PC_share_of_eligible_voting_rounds": 0.25643527553201373,
+            "vs_selected_fixed_vote_output": {
+              "point": 0.039236744414266056,
+              "paired_seed_bootstrap_95_ci": [
+                0.03526361005478792,
+                0.04329016175866862
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.12415898029380834,
+              "paired_seed_bootstrap_95_ci": [
+                0.11827046453552867,
+                0.1302920292861886
+              ]
+            }
+          }
+        },
+        "first-best": {
+          "schedule": {
+            "name": "first-best",
+            "family": "first_best",
+            "public": false,
+            "fixed_pc": false,
+            "period": 0,
+            "wait": 0,
+            "affected": 0
+          },
+          "metrics": {
+            "team_output_per_round": 3.2084167641402828,
+            "meetings_per_round": 0.14071885965781805,
+            "missed_coordination_rate": 0.0,
+            "false_coordination_rate": 0.0,
+            "mean_backlog": 0.8221089986320652,
+            "public_vote_round_share": 0.0,
+            "rule_switches_per_round": 0.0,
+            "PC_share_of_eligible_voting_rounds": null,
+            "vs_selected_fixed_vote_output": {
+              "point": 0.06064015384310384,
+              "paired_seed_bootstrap_95_ci": [
+                0.05572264866641959,
+                0.06556526374311096
+              ]
+            },
+            "vs_selected_FI_output": {
+              "point": 0.14556238972264612,
+              "paired_seed_bootstrap_95_ci": [
+                0.13980236852479105,
+                0.15140899761602292
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "metric_definition": [
+    "rounds",
+    "output",
+    "meetings",
+    "need",
+    "misses",
+    "false_meetings",
+    "issues",
+    "public_vote_rounds",
+    "switches",
+    "pc_vote_rounds",
+    "vote_rounds"
+  ],
+  "notes": [
+    "New tuning and evaluation shock paths are independent of batch 03. Within each split all policies and both voter models see the same episode lengths, external issue draws and vote uniforms.",
+    "Static PC/PP and switching use voter responses calibrated for the currently displayed endpoint regime. Votes can share a uniform draw with the Task 2 fitted cell weight.",
+    "Wait-based switching from PP to PC uses time since the last meeting. State-based switching adds the number of members with one or more issues and uses public information.",
+    "The objective is total team production per round. Meeting rounds already yield zero output; additional rule-switching, disclosure and feedback costs are set to zero for this comparison.",
+    "First-best is a full-information reference that selects current outcomes directly. It is an expected-value benchmark, not a sample-path upper bound.",
+    "Interval tuning selects one FI period. All families select on tuning paths, using equal weight across the two voter models. Evaluation intervals resample paired paths and are conditional on the fitted behavior and selected policy.",
+    "Within-episode changes in displayed rules were not observed in batch 03. The simulator assumes immediate response to the displayed endpoint rule and fixed estimated parameters. No use of K=2 or K=3 in this first comparison."
+  ]
+}

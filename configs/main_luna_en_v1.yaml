@@ -1,0 +1,20 @@
+# Phase 1.6, batch 03 (DECISIONS D-017). Four matched cells of 30 episodes.
+run_id: phase1_6_batch03_luna_en_v1
+output_dir: data/raw
+base_seed: 10000
+model: gpt-6-luna
+effort: low
+memory: 10
+env: {n: 4, v: 1.0, decay: 0.5, p: 0.1, delta: 0.98}
+conditions:
+  - [PC, private]
+  - [PC, public]
+  - [PP, private]
+  - [PP, public]
+prompt_versions: [en_v1]
+episodes: 30
+quiz_repeats: 0
+max_concurrency: 32
+episode_concurrency: 20
+# Standard API pricing per million tokens.
+price: {input: 0.10, cached_input: 0.01, output: 0.50}
