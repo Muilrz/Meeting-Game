@@ -1,47 +1,78 @@
 % 批次 03 进展汇报（基于 claude_analysis/FULL_REPORT.md）
-% 编译：xelatex main.tex（两遍，或 latexmk -xelatex main.tex）
-\documentclass[aspectratio=169,11pt,xcolor=table]{ctexbeamer}
-\usetheme{SUSTech}
+% 模板：zhicongsun/SUSTech-Beamer-Theme（MIT，见 LICENSE-SUSTech-Beamer-Theme）
+% 编译：XeLaTeX（Overleaf 由 latexmkrc 自动选择；本地 latexmk -xelatex main.tex）
+\documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
+\usepackage[T1,TU]{fontenc} % calligra（Thanks 页）需要 T1 编码；正文仍用 TU
+\usepackage{ctex, hyperref}
 
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx}
-\usepackage{tabularx}
-\usepackage{multirow}
-\usepackage{makecell}
-\usepackage{adjustbox}
+% other packages
+\usepackage{latexsym,amsmath,amssymb,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,stackengine}
+\usepackage{tabularx,multirow,makecell,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \graphicspath{{figures/}{../../results/}}
 
-% 校徽：把官方标志文件放到本目录后取消注释（白色版用于墨绿标题栏和封面）
-% \renewcommand{\sustechlogowhite}{\includegraphics[height=0.75cm]{sustech-logo-white.png}}
+\author[汇报人：（姓名）]{汇报人：（姓名）}
+\title[批次 03 进展汇报]{团队协调与调度机制：批次 03 进展汇报}
+\subtitle{Task 1 实测行为 $\rightarrow$ Task 2 结构估计 $\rightarrow$ Task 3 调度优化}
+\institute[南方科技大学]{南方科技大学 \quad 指导教师：（导师姓名）}
+\date{2026 年 12 月}
+\usepackage{SUSTech}
 
+% ---------------------------------------------------------------- 本稿用到的小工具（配色跟随模板的南科大橙）
+\colorlet{sustechorange}{tsinghua}
+\colorlet{sustechdark}{tsinghua!80!black}
+\colorlet{sustechlight}{tsinghua!7}
+\definecolor{sustechgray}{gray}{0.45}
 \renewcommand{\arraystretch}{1.12}
 \newcommand{\best}{\rowcolor{sustechorange!12}}
-
-\title{团队协调与调度机制：批次 03 进展汇报}
-\subtitle{Task 1 实测行为 \;$\rightarrow$\; Task 2 结构估计 \;$\rightarrow$\; Task 3 调度优化}
-\author[汇报人]{汇报人：（姓名）}
-\institute{南方科技大学 \quad 指导教师：（导师姓名）}
-\date{2026 年 12 月}
+\newcommand{\hl}[1]{\textcolor{sustechorange}{\textbf{#1}}}
+\newcommand{\gl}[1]{\textbf{#1}}
+\newcommand{\muted}[1]{\textcolor{sustechgray}{#1}}
+\newcommand{\takeaway}[1]{%
+  \par\vspace{0.12cm}\noindent
+  \begin{tikzpicture}
+    \node[fill=sustechorange!8,draw=sustechorange,line width=0.6pt,rounded corners=2pt,
+          text width=\dimexpr\linewidth-0.4cm\relax,inner sep=0.2cm,align=left,font=\small]
+      {\textbf{\color{sustechorange}结论\quad}#1};
+  \end{tikzpicture}\par}
+% 大数字要点卡：\keyblock{标题}{大数字}{单位}{说明}
+\newcommand{\keyblock}[4]{%
+  \begin{block}{#1}
+    \centering
+    {\fontsize{22}{24}\selectfont\bfseries\color{sustechorange}#2}\\[2pt]
+    {\small\bfseries #3}\\[4pt]
+    \raggedright\footnotesize #4\par
+  \end{block}}
 
 \begin{document}
 
 % ================================================================ 封面
-{\setbeamertemplate{footline}{}
-\begin{frame}[plain,noframenumbering]
+\kaishu
+\begin{frame}
   \titlepage
-\end{frame}}
+  \vspace{-0.3cm}
+  \begin{center}
+    \includegraphics[height=1.9cm]{pic/LOGO.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}{目录}
+  \tableofcontents[sectionstyle=show,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/shaded/hide]
+\end{frame}
 
 % ================================================================ 要点
 \begin{frame}{汇报要点}{三条主要发现，以及一个需要新实验验证的假设}
   \begin{columns}[T,onlytextwidth]
     \column{0.32\textwidth}
-    \keycard{Task 1 · 实测行为}{+0.223}{每轮团队福利：PC 相对 PP}%
+    \keyblock{Task 1 · 实测行为}{+0.223}{每轮团队福利：PC 相对 PP}%
       {PP 下 89\% 该开的会没开成；四个条件都好于各自的理性均衡}
     \column{0.32\textwidth}
-    \keycard{Task 2 · 结构估计}{$\alpha = 0.71$}{$\lambda = 1.41$}%
+    \keyblock{Task 2 · 结构估计}{$\alpha = 0.71$}{$\lambda = 1.41$}%
       {成员把队友产出按自身产出约 71\% 计入效用；真诚投票优于关键票}
     \column{0.32\textwidth}
-    \keycard{Task 3 · 调度优化}{99.4\%}{相对社会最优}%
+    \keyblock{Task 3 · 调度优化}{99.4\%}{相对社会最优}%
       {能看到 issue 的自适应编排；最优静态规则为 2 票即开会 + 公开（97.6\%）}
   \end{columns}
   \vspace{0.35cm}
@@ -60,11 +91,11 @@
       1/{结构估计}/{成员在多大程度上为团队着想？}/{模型：$U=(1-\alpha)\pi+\alpha W$，logit 选择}/{输出：$\alpha$、$\lambda$ 与可外推的成员模型},
       2/{调度优化}/{组织应如何设定开会规则？}/{编排者选择 $u=(K{,}m{,}M{,}I{,}\theta)$}/{输出：最优静态规则与自适应策略}} {
       \node[box] (b\tn) at (\ti*5.05cm,0) {};
-      \fill[sustechgreen] ($(b\tn.north west)$) rectangle ($(b\tn.north east)+(0,-0.95cm)$);
-      \node[circle,fill=sustechorange,text=white,font=\bfseries,minimum size=0.62cm,inner sep=0pt]
+      \fill[sustechorange] ($(b\tn.north west)$) rectangle ($(b\tn.north east)+(0,-0.95cm)$);
+      \node[circle,fill=white,text=sustechorange,font=\bfseries,minimum size=0.62cm,inner sep=0pt]
         at ($(b\tn.north west)+(0.55cm,-0.475cm)$) {\tn};
       \node[anchor=west,text=white,font=\large\bfseries] at ($(b\tn.north west)+(1.05cm,-0.475cm)$) {\th};
-      \node[anchor=north west,text width=3.8cm,font=\small\bfseries,text=sustechorange,align=left]
+      \node[anchor=north west,text width=3.8cm,font=\small\bfseries,text=sustechdark,align=left]
         at ($(b\tn.north west)+(0.25cm,-1.2cm)$) {\tq};
       \node[anchor=north west,text width=3.8cm,font=\footnotesize,align=left]
         at ($(b\tn.north west)+(0.25cm,-2.35cm)$) {\ta};
@@ -80,8 +111,7 @@
 \end{frame}
 
 % ================================================================ 1 模型与数据
-\sectionnote{Meeting Game、2×2 析因实验、数据质量}
-\section{模型、实验设计与数据}
+\section[模型与数据]{模型、实验设计与数据}
 
 \begin{frame}{Meeting Game：团队何时该停下来开会}{以 Roels \& Corbett (2024) 为基础，按 Phase 1.1–1.2 实现与校准}
   \begin{columns}[T,onlytextwidth]
@@ -167,8 +197,7 @@
 \end{frame}
 
 % ================================================================ 2 Task 1
-\sectionnote{规则与信息如何影响投票和团队结果}
-\section{Task 1：实测行为与团队结果}
+\section[Task 1：实测行为]{Task 1：实测行为与团队结果}
 
 \begin{frame}{Task 1 方法}{比率先合并计数再相除；以 30 个配对种子做自助法（10,000 次）}
   \begin{columns}[T,onlytextwidth]
@@ -341,8 +370,7 @@
 \end{frame}
 
 % ================================================================ 3 Task 2
-\sectionnote{成员在多大程度上为团队着想}
-\section{Task 2：投票结构模型与参数估计}
+\section[Task 2：结构估计]{Task 2：投票结构模型与参数估计}
 
 \begin{frame}{结构模型与估计方法}
   \begin{columns}[T,onlytextwidth]
@@ -542,8 +570,7 @@
 \end{frame}
 
 % ================================================================ 4 Task 3
-\sectionnote{组织应如何设定开会规则}
-\section{Task 3：调度机制优化与策略比较}
+\section[Task 3：调度优化]{Task 3：调度机制优化与策略比较}
 
 \begin{frame}{模拟器与编排者问题}
   \begin{columns}[T,onlytextwidth]
@@ -718,13 +745,12 @@
 \end{frame}
 
 % ================================================================ 5 结论
-\sectionnote{综合结论、证据边界与下一步}
-\section{综合结论与下一步}
+\section[结论与下一步]{综合结论与下一步}
 
 \begin{frame}{三个任务如何回答同一个管理问题}
   \begin{center}
     \begin{tikzpicture}
-      \node[fill=sustechgreen,text=white,rounded corners=3pt,text width=13cm,align=center,inner sep=8pt,font=\normalsize\bfseries]
+      \node[fill=sustechdark,text=white,rounded corners=3pt,text width=13cm,align=center,inner sep=8pt,font=\normalsize\bfseries]
         (q) {团队为什么常常该开的会开不成、不该开的会开了？组织又能怎么调？};
     \end{tikzpicture}
   \end{center}
@@ -776,7 +802,7 @@
 \begin{frame}{下一步计划与希望讨论的问题}
   \begin{columns}[T,onlytextwidth]
     \column{0.52\textwidth}
-    \textbf{\color{sustechgreen} 建议的下一步}
+    \textbf{\color{sustechdark} 建议的下一步}
     \begin{enumerate}\small\setlength{\itemsep}{4pt}
       \item 改写 $\tau=1$ 的规则措辞
       \item 跑 \hl{K=2-public 批次}，检验事先登记的预测：\\
@@ -797,19 +823,13 @@
   \end{columns}
 \end{frame}
 
-{\setbeamertemplate{footline}{}
-\begin{frame}[plain,noframenumbering]
-  \begin{tikzpicture}[remember picture,overlay]
-    \fill[sustechgreen] (current page.south west) rectangle (current page.north east);
-    \fill[sustechcyan,opacity=0.18] ($(current page.north east)+(-1.2cm,-1.4cm)$) circle (3.2cm);
-    \fill[sustechorange,opacity=0.85] ($(current page.north east)+(-1.2cm,-1.4cm)$) circle (1.15cm);
-    \fill[sustechgreen] ($(current page.north east)+(-1.2cm,-1.4cm)$) circle (0.7cm);
-    \node[text=white,font=\fontsize{36}{40}\selectfont\bfseries] at ($(current page.center)+(0,0.4cm)$) {谢谢！敬请批评指正};
-    \fill[sustechorange] ($(current page.center)+(-1.5cm,-0.5cm)$) rectangle ++(3cm,0.1cm);
-    \node[text=white!80!sustechcyan,font=\small] at ($(current page.center)+(0,-1.2cm)$)
-      {完整报告：\texttt{claude\_analysis/FULL\_REPORT.md}};
-  \end{tikzpicture}
-\end{frame}}
+\begin{frame}
+  \begin{center}
+    {\Huge\calligra Thanks!}\\[0.6cm]
+    {\Large 敬请老师批评指正}\\[0.4cm]
+    {\small\muted{完整报告：\texttt{claude\_analysis/FULL\_REPORT.md}}}
+  \end{center}
+\end{frame}
 
 % ================================================================ 附录
 \appendix
