@@ -1,0 +1,120 @@
+\begin{frame}{固定规则仿真里，两票加公开信息产出最高}
+  \framesubtitle{Task 3 调度优化，将 Task 2 的投票模型放入仿真，比较 351 个固定机制}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.36\textwidth}
+    {\fontsize{29}{31}\selectfont \hl{97.6\%}}\par
+    \smallskip
+    \textbf{四人中两票就开会}\\成员可见全队的问题。
+    \par\medskip
+    \small 相比一票，过早开会更少。\\
+    相比四票，更多该开的会开成。
+    \column{0.60\textwidth}
+    \small\setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lrrr@{}}
+      \toprule
+      代表性规则 & 相对最优 & 过早开会 & 该开却没开 \\
+      \midrule
+      \best 两票、公开 & \textbf{97.6\%} & 8\% & 68\% \\
+      一票、公开，等满 4 轮 & 97.4\% & 33\% & 58\% \\
+      一票、公开 & 96.8\% & 46\% & 42\% \\
+      每隔七轮开会 & 95.4\% & 35\% & 71\% \\
+      四票、公开 & 91.8\% & 约 0\% & 87\% \\
+      \bottomrule
+    \end{tabular}
+  \end{columns}
+  \vspace{0.32cm}
+  {\small 主设定采用一票与四票的实测结果来插值，估计两票下成员的基础投票倾向。}
+  \shortsource{4.1–4.4}
+\end{frame}
+
+\begin{frame}{同样积压两件，分布不同就用不同门槛}
+  \framesubtitle{Task 3 的自适应方案，编排者按积压调整门槛，成员继续自行投票}
+  \centering
+  \begin{tikzpicture}[
+    panel/.style={rounded corners=3pt,line width=0.7pt},
+    slot/.style={rounded corners=2pt,draw=black!24,fill=white,
+      minimum width=1.09cm,minimum height=0.76cm},
+    verdict/.style={font=\normalsize\bfseries,align=center}]
+    \filldraw[panel,draw=meetingteal!45,fill=meetingpale] (0,0) rectangle (6.55,-3.10);
+    \filldraw[panel,draw=sustechorange!70,fill=sustechlight] (6.9,0) rectangle (13.45,-3.10);
+    \node[font=\bfseries] at (3.275,-0.43) {两件都积在同一工位};
+    \node[font=\bfseries] at (10.175,-0.43) {两件分在两个工位};
+    \foreach \member/\x in {A/1.25,B/2.6,C/3.95,D/5.3} {
+      \node[slot] at (\x,-1.27) {};
+      \node[slot] at ({\x+6.9},-1.27) {};
+      \node[font=\footnotesize] at (\x,-1.92) {\member};
+      \node[font=\footnotesize] at ({\x+6.9},-1.92) {\member};
+    }
+    \fill[sustechorange] (1.12,-1.27) circle (0.086);
+    \fill[sustechorange] (1.38,-1.27) circle (0.086);
+    \fill[sustechorange] (8.15,-1.27) circle (0.086);
+    \fill[sustechorange] (9.50,-1.27) circle (0.086);
+    \node[verdict,text=meetingteal] at (3.275,-2.56) {要求四票};
+    \node[verdict,text=sustechdark] at (10.175,-2.56) {一票即可开会};
+  \end{tikzpicture}
+  \par\medskip
+  \raggedright
+  \small 无积压或仅一人有 1–2 件，要求四票。至少两人有积压或共积压至少三件时，放宽为一票。
+  \shortsource{4.4}
+\end{frame}
+
+\begin{frame}{自适应的主要增益来自看见积压}
+  \framesubtitle{Task 3 比较固定门槛、只按时间切换和按积压切换}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.31\textwidth}
+    \centering{\LARGE\textbf{97.6\%}}\par\smallskip 最佳固定规则
+    \column{0.31\textwidth}
+    \centering{\LARGE\textbf{97.9\%}}\par\smallskip 只按时间切换
+    \column{0.31\textwidth}
+    \centering{\LARGE\hl{99.4\%}}\par\smallskip 按积压状态切换
+  \end{columns}
+  \vspace{0.3cm}
+  {\small 上排按长期产出相对最优基准比较。以下在另 1,000 局新路径上检验收益来源。}
+  \begin{center}
+    \small\setlength{\tabcolsep}{8pt}
+    \begin{tabular}{lrrr}
+      \toprule
+      策略 & 每轮团队产出 & 过早开会 & 该开却没开 \\
+      \midrule
+      一票、公开 & 3.118 & 46\% & 42\% \\
+      两票、公开 & 3.139 & 8\% & 69\% \\
+      \best 按积压切换 & \textbf{3.197} & \textbf{约 0\%} & \textbf{39\%} \\
+      社会最优 & 3.215 & 0\% & 0\% \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \shortsource{4.4}
+\end{frame}
+
+\begin{frame}{自适应的增益在已检验的情景中保持为正}
+  \framesubtitle{Task 3 的求解器比较与稳健性（可跳过）}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \textbf{\color{sustechdark}不同求解方法}\par\medskip
+    \begin{itemize}
+      \item 精确策略迭代与线性近似动态规划都达到最优基准的 99.4\%。
+      \item 表格 Q-learning 达到 98.3\%。它使用的压缩状态省去了各工位的问题数。
+    \end{itemize}
+    \column{0.49\textwidth}
+    \textbf{\color{sustechdark}换参数与运营假设}\par\medskip
+    \begin{itemize}
+      \item 改变偏好参数、处理规则误读、加入异质性或同轮投票相关，增益仍为正。
+      \item 信息公开如果有成本，最佳固定规则可能转为两票、私有。
+    \end{itemize}
+  \end{columns}
+  \vspace{0.27cm}
+  {\small 所有增益均相对各自情景下的最佳固定规则。}
+  \shortsource{4.4}
+\end{frame}
+
+\begin{frame}{下一批用两票实验检验调度预测}
+  \begin{block}{当前发现与证据边界}
+    批次 03 在一个模型和一套提示下实测了固定的一票与四票规则。
+    两票与动态门槛的表现来自仿真。如果两票下的投票倾向更像四票，最佳固定规则可能变为一票加公开信息。
+  \end{block}
+  \begin{block}{下一批实验}
+    统一说明会后何时恢复投票。公开信息下，用同一批随机路径比较一票、两票和四票。\\
+    预先登记两票预测，\textbf{每轮团队产出约 3.14，约 11\% 的轮次开会}。
+  \end{block}
+  \shortsource{1.3、4.4、5.2–5.3}
+\end{frame}

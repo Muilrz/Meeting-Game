@@ -1,0 +1,88 @@
+\begin{frame}{一个工位遇到疑难件，要不要请全队停工？}
+  \framesubtitle{设想四名质检员分别检验不同批次的零件，四个工位独立计产}
+  \centering
+  \begin{tikzpicture}[
+    station/.style={rounded corners=2pt,draw=meetingteal!45,fill=meetingpale,
+      minimum height=1.00cm,text width=2.64cm,align=center,font=\small},
+    outcome/.style={rounded corners=3pt,minimum height=1.12cm,
+      text width=5.65cm,align=center,inner sep=5pt,font=\small},
+    route/.style={draw=black!55,line width=0.65pt},
+    choice/.style={route,-{Stealth[length=2mm]}}]
+    \node[station,draw=sustechorange,fill=sustechlight] (a) at (1.5,0)
+      {\textbf{工位 A}\\1 件待复核};
+    \node[station] (b) at (5.0,0) {\textbf{工位 B}\\无积压};
+    \node[station] (c) at (8.5,0) {\textbf{工位 C}\\无积压};
+    \node[station] (d) at (12.0,0) {\textbf{工位 D}\\无积压};
+    \draw[route] (1.5,-0.80) -- (12.0,-0.80);
+    \foreach \station/\x in {a/1.5,b/5.0,c/8.5,d/12.0} {
+      \draw[route] (\station.south) -- (\x,-0.80);
+    }
+    \node[outcome,draw=meetingteal!55,fill=meetingpale] (work) at (3.2,-2.25)
+      {\textbf{各自继续检验}\\A 产出 0.5，其余三人各 1，合计 3.5};
+    \node[outcome,draw=sustechorange!75,fill=sustechlight] (meet) at (10.3,-2.25)
+      {\textbf{四人一起复核}\\当轮四人产出都为 0，全队积压清零};
+    \draw[choice] (3.2,-0.80) -- (work.north);
+    \draw[choice] (10.3,-0.80) -- (meet.north);
+  \end{tikzpicture}
+  \par\medskip
+  \raggedright
+  \small 在这个模型里，疑难件只降低所在工位的检验效率。团队为集中复核付出整轮时间。
+  \shortsource{1.1}
+\end{frame}
+
+\begin{frame}{开会牺牲一轮产出，换来后续效率恢复}
+  \framesubtitle{会议协调博弈（Meeting Game），基于 Roels 与 Corbett（2024）}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \textbf{\color{sustechdark}每一轮的取舍}\par\smallskip
+    继续工作有当期产出，新问题可能继续积累。成员有 $x$ 个未解决问题时，当轮产出为 $0.5^x$。
+    开会会清除全队积压，会后第一轮必须生产。
+    \column{0.48\textwidth}
+    \textbf{\color{sustechdark}两条比较基准}\par\smallskip
+    \textbf{社会最优}掌握全队状态，使长期团队产出最高，记为 100\%。\par\smallskip
+    \textbf{自利均衡}假定成员按自身长期产出投票，在该规则下比较团队表现。
+  \end{columns}
+  \vspace{0.35cm}
+  {\advance\linewidth by -1pt\relax
+   \takeaway{门槛既决定多少票才能开会，也会改变大家怎么投。我们把两种作用拆开，再比较怎样设规则能提高长期产出。}}
+  \shortsource{1.1、5.1}
+\end{frame}
+
+\begin{frame}{用四个智能体做可重复的配对实验}
+  \framesubtitle{让同一个大语言模型扮演四名成员，记录逐轮投票和理由}
+  \begin{center}
+    \setlength{\tabcolsep}{10pt}
+    \begin{tabular}{lcc}
+      \toprule
+      开会门槛 & 只看自己的积压 & 看全队的积压 \\
+      \midrule
+      一票触发（PC） & 30 局 & 30 局 \\
+      四票触发（PP） & 30 局 & 30 局 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  所有条件下，成员都看不到队友的选票。四组共用 30 条随机路径。\\
+  批次 03 合计 \textbf{8,572 个团队轮次}、\textbf{29,836 次投票决策}。
+  \par\medskip
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \textbf{Task 1 观察投票} & \textbf{Task 2 解释选择} & \textbf{Task 3 设计规则} \\
+    门槛怎样改变团队结果？ & 成员怎样权衡开会收益？ & 怎样调门槛能提高产出？ \\
+  \end{tabular*}
+  \shortsource{1.2–1.3}
+\end{frame}
+
+\begin{frame}{智能体有时把可投票的一轮误读成禁会轮}
+  \framesubtitle{批次 03 的数据检查与分析处理（可跳过）}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \textbf{\color{sustechdark}误读出现在哪}\par\smallskip
+    会后已经生产一轮，按规则可以投票。此时四个条件中，有 \textbf{18.2\%–59.5\%} 的理由声称本轮不能开会。
+    之后轮次为 2.2\%–4.7\%。
+    \column{0.48\textwidth}
+    \textbf{\color{sustechdark}如何处理}\par\smallskip
+    人工抽查 40 条标记，38 条确认为误读。估计中单独控制这个轮次，并剔除该轮次及标记样本重估，主结论仍成立。
+  \end{columns}
+  \vspace{0.35cm}
+  下一批要把提示写清楚，说明会议结束后先生产一轮，\textbf{这一轮生产完就恢复投票}。
+  \shortsource{1.3、3.4、5.3}
+\end{frame}

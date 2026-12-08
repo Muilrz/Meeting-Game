@@ -1,0 +1,66 @@
+\PassOptionsToPackage{fontset=fandol}{ctex}
+\input{preamble}
+\providecommand{\shortpart}{0}
+\AtBeginSection[]{}
+\AtBeginSubsection[]{}
+\setbeamertemplate{navigation symbols}{}
+
+% 可在此填写汇报人和导师。
+\author{}
+\institute[南方科技大学]{南方科技大学}
+\title[批次 03 进展汇报]{团队什么时候该停下来开会？}
+\subtitle{基于大语言模型智能体的团队协调博弈与调度机制研究\\批次 03 进展汇报}
+\definecolor{meetingteal}{HTML}{176B66}
+\colorlet{meetingpale}{meetingteal!8}
+\newcommand{\shortsource}[1]{%
+  \par\medskip{\footnotesize\muted{资料：完整报告，第 #1 节}\par}}
+
+\begin{document}
+\kaishu
+\ifnum\shortpart>0
+  \renewcommand{\totalframes}{16}
+  \ifcase\shortpart\relax
+    \or\setcounter{framenumber}{0}
+    \or\setcounter{framenumber}{8}
+    \or\setcounter{framenumber}{11}
+  \fi
+\fi
+
+\ifnum\shortpart<2
+  \begin{frame}
+    \titlepage
+    \vspace{-0.3cm}
+    \begin{center}
+      \includegraphics[height=1.9cm]{pic/LOGO.png}
+    \end{center}
+  \end{frame}
+\fi
+
+\section{项目背景}
+\ifnum\shortpart<2
+  \input{short/00_background}
+\fi
+
+\section{Task 1 行为}
+\ifnum\shortpart<2
+  \input{short/01_behavior}
+\fi
+
+\section{Task 2 估计}
+\ifnum\shortpart=0
+  \input{short/02_estimation}
+\else
+  \ifnum\shortpart=2
+    \input{short/02_estimation}
+  \fi
+\fi
+
+\section{Task 3 调度}
+\ifnum\shortpart=0
+  \input{short/03_adaptive}
+\else
+  \ifnum\shortpart=3
+    \input{short/03_adaptive}
+  \fi
+\fi
+\end{document}

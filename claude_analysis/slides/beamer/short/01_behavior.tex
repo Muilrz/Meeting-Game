@@ -1,0 +1,66 @@
+\begin{frame}{四票规则下，成员更常赞成，团队更少开会}
+  \framesubtitle{Task 1 行为发现，公开信息条件下的实测对比}
+  \centering
+  \begin{tikzpicture}[x=0.22cm,y=0.82cm,font=\small]
+    \node[anchor=east,align=right] at (-2,2.9) {成员投赞成\\占成员投票决策};
+    \node[anchor=east,align=right] at (-2,1.25) {团队实际开会\\占全部团队轮次};
+    \foreach \tick in {0,10,20,30} {
+      \draw[black!15] (\tick,0.52) -- (\tick,3.65);
+      \node[below,text=black!65] at (\tick,0.52) {\tick\%};
+    }
+    \foreach \value/\y/\barcolor in {7.0/3.28/meetingteal,30.8/2.65/sustechorange,
+                                     15.7/1.63/meetingteal,6.7/1.00/sustechorange} {
+      \fill[\barcolor] (0,\y-0.20) rectangle (\value,\y+0.20);
+      \node[right,font=\small\bfseries] at (\value,\y) {\value\%};
+    }
+    \fill[meetingteal] (4,4.10) rectangle (5.3,4.39);
+    \node[right] at (5.3,4.24) {一票触发};
+    \fill[sustechorange] (19,4.10) rectangle (20.3,4.39);
+    \node[right] at (20.3,4.24) {四票触发};
+  \end{tikzpicture}
+  \par\smallskip
+  \raggedright
+  四票规则下，约九成基准判定该开的会没有开成。四组产出都超过了各自的自利均衡。
+  \shortsource{2.3}
+\end{frame}
+
+\begin{frame}{把同一批票重算，拆开门槛与投票反应}
+  \framesubtitle{Task 1 的贡献是量化计票规则和成员投票分别起多大作用}
+  保持日志里每一张票不变，用两套门槛分别重算同一轮会不会开。
+  \vspace{0.35cm}
+  \[
+    \underbrace{\color{sustechdark}{33.0}}_{\text{计票门槛拉开}}
+    \quad - \quad
+    \underbrace{21.4}_{\text{投票反应抵消}}
+    \quad = \quad
+    \underbrace{\color{sustechdark}{11.6}}_{\text{实测开会率差}}
+    \qquad \text{（百分点）}
+  \]
+  \vspace{0.22cm}
+  {\small 对比公开信息下一票与四票条件，只计允许开会的轮次。私有条件也抵消约三分之二。}
+  \par\medskip
+  四票下大家多投赞成，抵消了约三分之二的门槛影响。这个分解衡量当轮结果，
+  后续状态和投票怎样变化交给行为模型分析。
+  \shortsource{2.3–2.4}
+\end{frame}
+
+\begin{frame}{四组都超过各自的自利均衡}
+  \framesubtitle{Task 1 的完整条件对比（可跳过）}
+  \begin{center}
+    \small\setlength{\tabcolsep}{8pt}
+    \begin{tabular}{lrrrr}
+      \toprule
+      实测条件 & 相对最优产出 & 高于自利均衡（每轮） & 过早开会 & 该开却没开 \\
+      \midrule
+      一票、私有 & 95.7\% & $+0.095$ & 56.7\% & 45.9\% \\
+      \best 一票、公开 & \textbf{97.7\%} & $+0.160$ & 39.9\% & 47.5\% \\
+      四票、私有 & 89.5\% & $+0.262$ & 3.1\% & 89.2\% \\
+      四票、公开 & 90.0\% & $+0.279$ & 1.4\% & 87.7\% \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  {\small “过早开会”以已开会议为分母，“该开却没开”以基准判定应开的会议为分母。}
+  \par\medskip
+  一票规则下，成员只有一个问题时，多数会继续工作。公开信息后，过早会议占比由 56.7\% 降至 39.9\%。
+  \shortsource{2.3}
+\end{frame}

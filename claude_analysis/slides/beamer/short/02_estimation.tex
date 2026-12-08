@@ -1,0 +1,67 @@
+\begin{frame}{队友产出的估计权重约为自身的七成}
+  \framesubtitle{Task 2 参数估计，把短期停工和未来修复都计入开会收益}
+  先按成员可见的信息，计算开会相对继续工作的长期产出变化，
+  再用实际选票估计个人如何权衡自己和队友的产出。
+  \[
+    \text{开会的主观收益差}
+    = \text{自己的产出变化}
+      + \alpha \times \text{队友的产出变化之和}
+  \]
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \keyblock{队友相对自身的产出权重}{$\alpha=0.709$}{95\% 区间 0.681–0.741}%
+      {模型中，队友多一单位产出相当于自己多约 0.71 单位。}
+    \column{0.48\textwidth}
+    \keyblock{投票对收益差的敏感度}{$\lambda=1.414$}{95\% 区间 1.357–1.503}%
+      {开会相对继续工作越有利，赞成概率越高。这个参数衡量反应强弱。}
+  \end{columns}
+  \shortsource{3.1–3.4}
+\end{frame}
+
+\begin{frame}{四票且公开时，考虑关键票更能解释投票}
+  \framesubtitle{Task 2 检验成员是否还考虑自己这张票能不能改变结果}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{其余三种实测条件}
+      直接依据开会收益预测投票，拟合更好。
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{四票且公开信息}
+      用“自己成为决定性一票”的概率给收益加权，拟合更好。
+    \end{block}
+  \end{columns}
+  \vspace{0.35cm}
+  在四票条件下，只有另外三人都赞成，自己这张票才会改变开会结果。
+  \par\medskip
+  合并样本上，直接根据收益的主模型拟合更好。把估计参数放回仿真，
+  能复现四组团队产出的排序。这套主模型用于 Task 3。
+  \shortsource{3.4–3.5}
+\end{frame}
+
+\begin{frame}{收益模型在新路径上仍能预测投票}
+  \framesubtitle{Task 2 的留出预测、动态回放与参数检查（可跳过）}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \textbf{\color{sustechdark}按随机路径留出，预测个体选票}\par\medskip
+    \small
+    \begin{tabular}{@{}lr@{}}
+      \toprule
+      模型 & AUC \\
+      \midrule
+      只给各条件一个投票基线 & 0.717 \\
+      \best 收益模型（主设定） & \textbf{0.900} \\
+      灵活的状态预测模型 & 0.927 \\
+      \bottomrule
+    \end{tabular}
+    \par\smallskip
+    AUC 越高，区分赞成与其他选票的能力越强。
+    \column{0.49\textwidth}
+    \textbf{\color{sustechdark}能否用于团队仿真}\par\medskip
+    \begin{itemize}
+      \item 动态回放复现四组实测团队产出的排序。
+      \item 改用其他未来价值口径，合并样本的 $\alpha$ 约为 0.40–0.71。
+      \item 经验投票模型加入同轮相关后，回放产出变化不超过每轮 0.016。
+    \end{itemize}
+  \end{columns}
+  \shortsource{3.4–3.5}
+\end{frame}
