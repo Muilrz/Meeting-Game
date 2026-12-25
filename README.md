@@ -22,6 +22,8 @@
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | 每个设计选择的理由 |
 | [`docs/项目交接_HANDOFF.md`](docs/项目交接_HANDOFF.md) | 项目背景、评审意见、禁忌清单 |
 
+**独立补充材料**　[批次 03 事后追问预试](supplements/posthoc_pilot/)仅用于评估追问方法，未纳入主实验的参数估计或机制比较。
+
 ## 目录
 
 ```
