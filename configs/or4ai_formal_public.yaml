@@ -1,0 +1,21 @@
+# Formal public 3 x 3. All 30 seeds retained, including natural short episodes.
+run_id: or4ai_formal_public_v1
+output_dir: data/raw
+base_seed: 30000
+model: gpt-6-luna
+effort: low
+memory: 10
+env: {n: 4, v: 1.0, decay: 0.5, p: 0.1, delta: 0.98}
+conditions:
+  - [PC, public]
+  - [K2, public]
+  - [PP, public]
+prompt_versions: [en_v1, en_v1_self, en_v1_team]
+episodes: 30
+quiz_repeats: 0
+max_concurrency: 32
+episode_concurrency: 18
+interleave: true
+# Standard per-million token rates. Set a runtime pause threshold via CLI.
+require_cost_pause: true
+price: {input: 0.10, cached_input: 0.01, output: 0.50}

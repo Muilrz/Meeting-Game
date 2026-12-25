@@ -9,8 +9,9 @@ from meeting_game.prompting import render_system
 from meeting_game.runner import EnvParams, specs_from_config
 
 
-def test_pilot_goals_rules_and_pairs():
-    path = Path(__file__).parents[1] / "configs/or4ai_pilot.yaml"
+@pytest.mark.parametrize("name", ["or4ai_pilot", "or4ai_formal_public"])
+def test_pilot_goals_rules_and_pairs(name):
+    path = Path(__file__).parents[1] / "configs" / f"{name}.yaml"
     specs = specs_from_config(yaml.safe_load(path.read_text(encoding="utf-8")))
     assert len(specs) == len({s.episode_path(0) for s in specs}) == 9
     assert len({s.base_seed for s in specs}) == 1

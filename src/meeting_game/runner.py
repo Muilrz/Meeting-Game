@@ -232,10 +232,13 @@ async def run_cells(
     progress=None,
     *,
     round_progress: Callable[[], None] | None = None,
+    interleave: bool = False,
 ) -> list[Path]:
     """Run every (cell, episode). Finished episodes are skipped."""
     sem = asyncio.Semaphore(episode_concurrency)
-    jobs = [(s, e) for s in specs for e in episodes]
+    episodes = tuple(episodes)
+    jobs = ([(s, e) for e in episodes for s in specs] if interleave
+            else [(s, e) for s in specs for e in episodes])
 
     async def one(spec: CellSpec, e: int) -> Path:
         async with sem:

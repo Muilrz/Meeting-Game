@@ -28,6 +28,7 @@ from meeting_game.episode import draw_episode
 from meeting_game.llm import CachedClient, LLMRequest, OpenAIClient, ScriptedClient
 from meeting_game.prompting import load_quiz
 from meeting_game.runner import load_run, run_cells, run_quiz, specs_from_config
+from meeting_game.usage import MeteredClient, SpendPause
 
 ROOT = Path(__file__).resolve().parents[1]
 # rough per-call token assumptions for the estimate (replaced by observed usage)
@@ -69,6 +70,7 @@ def main() -> None:
     ap.add_argument("--yes", action="store_true", help="actually call the API")
     ap.add_argument("--episodes", type=int, help="override the number of episodes per cell")
     ap.add_argument("--skip-quiz", action="store_true")
+    ap.add_argument("--pause-usd", type=float, help="pause new calls at this estimated cumulative spend")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
@@ -84,6 +86,7 @@ def main() -> None:
     print(f"run {cfg['run_id']}: {len(specs)} cells x {cfg['episodes']} episodes, model {cfg['model']}, effort {cfg.get('effort')}")
     print(f"expected calls: ~{game_calls:,} game + {quiz_calls:,} quiz; rough cost ~${cost:,.2f}")
 
+    meter = None
     if args.dry_run:
         client = ScriptedClient(scripted_agent)
         specs = [replace(s, model="scripted") for s in specs]
@@ -92,8 +95,14 @@ def main() -> None:
         if not args.yes:
             print("estimate only; rerun with --yes to call the API")
             return
-        client = CachedClient(OpenAIClient(max_concurrency=cfg.get("max_concurrency", 16)),
-                              ROOT / ".cache" / "llm" / cfg["run_id"])
+        if cfg.get("require_cost_pause") and args.pause_usd is None:
+            ap.error("This run requires --pause-usd with the cumulative USD threshold")
+        concurrency = cfg.get("max_concurrency", 16)
+        api = OpenAIClient(max_concurrency=concurrency)
+        if args.pause_usd is not None:
+            ledger = ROOT / ".cache" / "usage" / (cfg["run_id"] + ".jsonl")
+            meter = MeteredClient(api, ledger, cfg["price"], args.pause_usd, concurrency)
+        client = CachedClient(meter or api, ROOT / ".cache" / "llm" / cfg["run_id"])
 
     out_root = Path(cfg["output_dir"]) / cfg["run_id"]
 
@@ -125,9 +134,10 @@ def main() -> None:
 
         def report():
             elapsed = int(monotonic() - started)
+            spend = f" | cumulative calls: {meter.calls:,}, estimated USD {meter.spent:.4f}" if meter else ""
             print(
                 f"[{elapsed}s] episodes saved: {len(finished)}/{total}"
-                f" | rounds processed this session: {rounds_processed:,}",
+                f" | rounds processed this session: {rounds_processed:,}{spend}",
                 flush=True,
             )
 
@@ -140,6 +150,7 @@ def main() -> None:
                 cfg.get("episode_concurrency", 16),
                 progress,
                 round_progress=round_progress,
+                interleave=cfg.get("interleave", False),
             )
         )
         while not task.done():
@@ -149,7 +160,10 @@ def main() -> None:
         await task
         report()
 
-    asyncio.run(go())
+    try:
+        asyncio.run(go())
+    except SpendPause as exc:
+        raise SystemExit(str(exc)) from None
 
     episodes, calls = load_run(out_root)
     print(f"\nfinished episodes: {len(episodes)}; agent calls logged: {len(calls)}")
