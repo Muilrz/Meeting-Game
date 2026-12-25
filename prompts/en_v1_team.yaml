@@ -1,0 +1,3 @@
+extends: en_v1
+version: en_v1_team
+objective: Your objective is to maximize the sum of all four members' cumulative outputs over the entire project.

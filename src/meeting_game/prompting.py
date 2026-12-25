@@ -1,9 +1,10 @@
 """Prompt templates (prompts/*.yaml), agent observations and rendering (Phase 1.4).
 
-The system prompt states the mechanism only: actions, aggregation rule, what a
+The neutral system prompt states the mechanism only: actions, aggregation rule, what a
 round does, how issues affect output, how often issues arise, how the project
 ends, and what the agent sees. It never states a score, an objective, team
 welfare, optimal play, or computed values (DECISIONS D-007, D-013).
+The separate goal treatments append one objective sentence (D-019).
 
 How precisely the mechanics are described is the template's "detail level"
 (D-016): the main versions use everyday words ("middle"); en_v1_vague and
@@ -124,7 +125,7 @@ def render_system(
         output_table=_output_table(t, config, member) if "output_table" in t else "",
     )
     mech = {k: v.format(**values) for k, v in t["mechanics"].items()}
-    return t["system"].format(
+    system = t["system"].format(
         n=config.n,
         rule_text=rule_text,
         output_rule=mech["output"],
@@ -132,6 +133,7 @@ def render_system(
         horizon_rule=mech["horizon"],
         info_text=t["info"][info].format(memory=memory),
     ).strip()
+    return system + "\n\n" + t["objective"] if "objective" in t else system
 
 
 # ----- observations -----------------------------------------------------------------

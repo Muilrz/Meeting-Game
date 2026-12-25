@@ -1,5 +1,7 @@
 # Prompt 与 LLM 实验框架设计（Phase 1.4）
 
+> 本页记录批次 03 的中性基线。后续 [目标干预](../OR4AI.md) 使用独立模板，[事后追问](../POSTHOC.md) 在局外执行，不改写原始观察或记忆窗口。
+
 > 模板：`prompts/en_v1.yaml`、`en_v2.yaml`、`en_v3.yaml`、`zh_v1.yaml`（中间档，03 用 en_v1，其余可选）；`en_v1_vague.yaml`、`en_v1_precise.yaml`（描述具体度对照）；`quiz.yaml`
 > 代码：`src/meeting_game/prompting.py`（观察与渲染）、`llm.py`（调用层）、`runner.py`（跑局、日志、读日志、理解检查）；命令行 `scripts/run_experiment.py`；正式运行配置 `configs/main_luna_en_v1.yaml`
 > **实际渲染出的全文见 [prompt-samples.md](prompt-samples.md)**（由 `scripts/render_prompt_samples.py` 生成）。

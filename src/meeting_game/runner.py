@@ -56,7 +56,7 @@ class EnvParams:
     length: int | None = None  # fixed episode length (long-episode runs); None = random
 
     def config(self, rule_name: str) -> GameConfig:
-        rule = {"PC": R.pc(), "PP": R.pp()}[rule_name]
+        rule = {"PC": R.pc(), "K2": R.ksv(2), "PP": R.pp()}[rule_name]
         return GameConfig(self.n, rule, Geometric(self.v, self.decay), Independent(self.p), self.delta)
 
 
