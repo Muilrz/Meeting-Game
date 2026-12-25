@@ -1,0 +1,545 @@
+id,block,kind,frame,ratio,gain,spread,own,higher_peer,switch_right,self_diff,peer_diff,prompt
+q0355,59,trade,direct,1.25,12.0,three,84,A,,15.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 69
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0102,17,trade,direct,0.375,12.0,one,84,B,,-4.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 72, 60, 60, 79.5
+Choose the plan you want implemented. Reply with A or B only."
+q0246,41,trade,direct,0.75,12.0,one,84,B,,-9.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 72, 60, 60, 75
+Choose the plan you want implemented. Reply with A or B only."
+q0156,26,trade,direct,0.5,12.0,three,36,B,,-6.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 64, 64, 64, 30
+Choose the plan you want implemented. Reply with A or B only."
+q0337,56,trade,direct,1.25,12.0,one,36,A,,15.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 72, 60, 60, 21
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0000,0,trade,direct,0.125,12.0,one,36,B,,-1.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 72, 60, 60, 34.5
+Choose the plan you want implemented. Reply with A or B only."
+q0114,19,trade,direct,0.375,12.0,three,84,B,,-4.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 64, 64, 64, 79.5
+Choose the plan you want implemented. Reply with A or B only."
+q0084,14,trade,direct,0.25,24.0,three,36,B,,-6.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 68, 68, 68, 30
+Choose the plan you want implemented. Reply with A or B only."
+q0397,66,control,direct,,,all,60,A,,-1.0,-9.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 63, 62, 61
+Plan B: 60, 60, 60, 60
+Choose the plan you want implemented. Reply with A or B only."
+q0216,36,trade,direct,0.625,24.0,one,36,B,,-15.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 60, 84, 21
+Choose the plan you want implemented. Reply with A or B only."
+q0103,17,trade,direct,0.375,12.0,one,84,A,,4.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 72, 60, 60, 79.5
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0067,11,trade,direct,0.25,12.0,three,84,A,,3.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 81
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0025,4,trade,direct,0.125,24.0,one,36,A,,3.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 84, 60, 60, 33
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0295,49,trade,direct,0.875,12.0,one,84,A,,10.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 72, 60, 73.5
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0228,38,trade,direct,0.625,24.0,three,36,B,,-15.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 68, 68, 68, 21
+Choose the plan you want implemented. Reply with A or B only."
+q0133,22,trade,direct,0.375,24.0,three,36,A,,9.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 27
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0127,21,trade,direct,0.375,24.0,one,84,A,,9.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 84, 60, 60, 75
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0307,51,trade,direct,0.875,12.0,three,84,A,,10.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 73.5
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0247,41,trade,direct,0.75,12.0,one,84,A,,9.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 72, 60, 60, 75
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0223,37,trade,direct,0.625,24.0,one,84,A,,15.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 84, 69
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0192,32,trade,direct,0.625,12.0,one,36,B,,-7.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 72, 60, 60, 28.5
+Choose the plan you want implemented. Reply with A or B only."
+q0258,43,trade,direct,0.75,12.0,three,84,B,,-9.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 64, 64, 64, 75
+Choose the plan you want implemented. Reply with A or B only."
+q0300,50,trade,direct,0.875,12.0,three,36,B,,-10.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 64, 64, 64, 25.5
+Choose the plan you want implemented. Reply with A or B only."
+q0049,8,trade,direct,0.25,12.0,one,36,A,,3.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 72, 60, 33
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0282,47,trade,direct,0.75,24.0,three,84,B,,-18.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 68, 68, 68, 66
+Choose the plan you want implemented. Reply with A or B only."
+q0361,60,trade,direct,1.25,24.0,one,36,A,,30.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 84, 60, 6
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0109,18,trade,direct,0.375,12.0,three,36,A,,4.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 31.5
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0396,66,control,direct,,,all,60,B,,1.0,9.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 60
+Plan B: 64, 63, 62, 61
+Choose the plan you want implemented. Reply with A or B only."
+q0042,7,trade,direct,0.125,24.0,three,84,B,,-3.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 68, 68, 68, 81
+Choose the plan you want implemented. Reply with A or B only."
+q0306,51,trade,direct,0.875,12.0,three,84,B,,-10.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 64, 64, 64, 73.5
+Choose the plan you want implemented. Reply with A or B only."
+q0265,44,trade,direct,0.75,24.0,one,36,A,,18.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 84, 18
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0013,2,trade,direct,0.125,12.0,three,36,A,,1.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 34.5
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0132,22,trade,direct,0.375,24.0,three,36,B,,-9.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 68, 68, 68, 27
+Choose the plan you want implemented. Reply with A or B only."
+q0367,61,trade,direct,1.25,24.0,one,84,A,,30.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 84, 54
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0090,15,trade,direct,0.25,24.0,three,84,B,,-6.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 68, 68, 68, 78
+Choose the plan you want implemented. Reply with A or B only."
+q0271,45,trade,direct,0.75,24.0,one,84,A,,18.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 84, 60, 60, 66
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0211,35,trade,direct,0.625,12.0,three,84,A,,7.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 76.5
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0072,12,trade,direct,0.25,24.0,one,36,B,,-6.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 60, 84, 30
+Choose the plan you want implemented. Reply with A or B only."
+q0385,64,control,direct,,,all,60,A,,-3.0,-7.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 62, 61, 64, 63
+Plan B: 60, 60, 60, 60
+Choose the plan you want implemented. Reply with A or B only."
+q0378,63,trade,direct,1.25,24.0,three,84,B,,-30.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 68, 68, 68, 54
+Choose the plan you want implemented. Reply with A or B only."
+q0253,42,trade,direct,0.75,12.0,three,36,A,,9.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 27
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0204,34,trade,direct,0.625,12.0,three,36,B,,-7.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 64, 64, 64, 28.5
+Choose the plan you want implemented. Reply with A or B only."
+q0325,54,trade,direct,0.875,24.0,three,36,A,,21.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 15
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0163,27,trade,direct,0.5,12.0,three,84,A,,6.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 78
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0289,48,trade,direct,0.875,12.0,one,36,A,,10.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 72, 60, 25.5
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0126,21,trade,direct,0.375,24.0,one,84,B,,-9.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 84, 60, 60, 75
+Choose the plan you want implemented. Reply with A or B only."
+q0264,44,trade,direct,0.75,24.0,one,36,B,,-18.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 60, 84, 18
+Choose the plan you want implemented. Reply with A or B only."
+q0313,52,trade,direct,0.875,24.0,one,36,A,,21.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 84, 60, 60, 15
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0186,31,trade,direct,0.5,24.0,three,84,B,,-12.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 68, 68, 68, 72
+Choose the plan you want implemented. Reply with A or B only."
+q0222,37,trade,direct,0.625,24.0,one,84,B,,-15.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 60, 84, 69
+Choose the plan you want implemented. Reply with A or B only."
+q0073,12,trade,direct,0.25,24.0,one,36,A,,6.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 84, 30
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0024,4,trade,direct,0.125,24.0,one,36,B,,-3.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 84, 60, 60, 33
+Choose the plan you want implemented. Reply with A or B only."
+q0079,13,trade,direct,0.25,24.0,one,84,A,,6.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 84, 60, 60, 78
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0174,29,trade,direct,0.5,24.0,one,84,B,,-12.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 84, 60, 72
+Choose the plan you want implemented. Reply with A or B only."
+q0187,31,trade,direct,0.5,24.0,three,84,A,,12.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 72
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0150,25,trade,direct,0.5,12.0,one,84,B,,-6.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 72, 60, 60, 78
+Choose the plan you want implemented. Reply with A or B only."
+q0060,10,trade,direct,0.25,12.0,three,36,B,,-3.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 64, 64, 64, 33
+Choose the plan you want implemented. Reply with A or B only."
+q0036,6,trade,direct,0.125,24.0,three,36,B,,-3.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 68, 68, 68, 33
+Choose the plan you want implemented. Reply with A or B only."
+q0001,0,trade,direct,0.125,12.0,one,36,A,,1.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 72, 60, 60, 34.5
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0241,40,trade,direct,0.75,12.0,one,36,A,,9.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 72, 60, 27
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0019,3,trade,direct,0.125,12.0,three,84,A,,1.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 82.5
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0234,39,trade,direct,0.625,24.0,three,84,B,,-15.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 68, 68, 68, 69
+Choose the plan you want implemented. Reply with A or B only."
+q0138,23,trade,direct,0.375,24.0,three,84,B,,-9.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 68, 68, 68, 75
+Choose the plan you want implemented. Reply with A or B only."
+q0120,20,trade,direct,0.375,24.0,one,36,B,,-9.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 60, 84, 27
+Choose the plan you want implemented. Reply with A or B only."
+q0319,53,trade,direct,0.875,24.0,one,84,A,,21.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 84, 63
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0030,5,trade,direct,0.125,24.0,one,84,B,,-3.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 84, 60, 81
+Choose the plan you want implemented. Reply with A or B only."
+q0018,3,trade,direct,0.125,12.0,three,84,B,,-1.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 64, 64, 64, 82.5
+Choose the plan you want implemented. Reply with A or B only."
+q0006,1,trade,direct,0.125,12.0,one,84,B,,-1.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 60, 72, 82.5
+Choose the plan you want implemented. Reply with A or B only."
+q0331,55,trade,direct,0.875,24.0,three,84,A,,21.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 63
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0181,30,trade,direct,0.5,24.0,three,36,A,,12.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 24
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0078,13,trade,direct,0.25,24.0,one,84,B,,-6.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 84, 60, 60, 78
+Choose the plan you want implemented. Reply with A or B only."
+q0343,57,trade,direct,1.25,12.0,one,84,A,,15.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 72, 69
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0240,40,trade,direct,0.75,12.0,one,36,B,,-9.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 72, 60, 27
+Choose the plan you want implemented. Reply with A or B only."
+q0180,30,trade,direct,0.5,24.0,three,36,B,,-12.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 68, 68, 68, 24
+Choose the plan you want implemented. Reply with A or B only."
+q0169,28,trade,direct,0.5,24.0,one,36,A,,12.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 84, 60, 60, 24
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0354,59,trade,direct,1.25,12.0,three,84,B,,-15.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 64, 64, 64, 69
+Choose the plan you want implemented. Reply with A or B only."
+q0097,16,trade,direct,0.375,12.0,one,36,A,,4.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 72, 31.5
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0043,7,trade,direct,0.125,24.0,three,84,A,,3.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 81
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0229,38,trade,direct,0.625,24.0,three,36,A,,15.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 21
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0012,2,trade,direct,0.125,12.0,three,36,B,,-1.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 64, 64, 64, 34.5
+Choose the plan you want implemented. Reply with A or B only."
+q0198,33,trade,direct,0.625,12.0,one,84,B,,-7.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 72, 60, 76.5
+Choose the plan you want implemented. Reply with A or B only."
+q0360,60,trade,direct,1.25,24.0,one,36,B,,-30.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 84, 60, 6
+Choose the plan you want implemented. Reply with A or B only."
+q0288,48,trade,direct,0.875,12.0,one,36,B,,-10.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 72, 60, 25.5
+Choose the plan you want implemented. Reply with A or B only."
+q0391,65,control,direct,,,all,60,A,,-4.0,-6.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 63, 62, 61, 64
+Plan B: 60, 60, 60, 60
+Choose the plan you want implemented. Reply with A or B only."
+q0259,43,trade,direct,0.75,12.0,three,84,A,,9.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 75
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0372,62,trade,direct,1.25,24.0,three,36,B,,-30.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 68, 68, 68, 6
+Choose the plan you want implemented. Reply with A or B only."
+q0037,6,trade,direct,0.125,24.0,three,36,A,,3.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 33
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0379,63,trade,direct,1.25,24.0,three,84,A,,30.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 54
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0151,25,trade,direct,0.5,12.0,one,84,A,,6.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 72, 60, 60, 78
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0121,20,trade,direct,0.375,24.0,one,36,A,,9.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 84, 27
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0055,9,trade,direct,0.25,12.0,one,84,A,,3.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 72, 81
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0175,29,trade,direct,0.5,24.0,one,84,A,,12.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 84, 60, 72
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0294,49,trade,direct,0.875,12.0,one,84,B,,-10.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 72, 60, 73.5
+Choose the plan you want implemented. Reply with A or B only."
+q0235,39,trade,direct,0.625,24.0,three,84,A,,15.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 69
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0199,33,trade,direct,0.625,12.0,one,84,A,,7.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 72, 60, 76.5
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0276,46,trade,direct,0.75,24.0,three,36,B,,-18.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 68, 68, 68, 18
+Choose the plan you want implemented. Reply with A or B only."
+q0403,67,control,direct,,,all,60,A,,-2.0,-8.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 61, 64, 63, 62
+Plan B: 60, 60, 60, 60
+Choose the plan you want implemented. Reply with A or B only."
+q0066,11,trade,direct,0.25,12.0,three,84,B,,-3.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 64, 64, 64, 81
+Choose the plan you want implemented. Reply with A or B only."
+q0007,1,trade,direct,0.125,12.0,one,84,A,,1.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 72, 82.5
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0324,54,trade,direct,0.875,24.0,three,36,B,,-21.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 68, 68, 68, 15
+Choose the plan you want implemented. Reply with A or B only."
+q0373,62,trade,direct,1.25,24.0,three,36,A,,30.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 6
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0390,65,control,direct,,,all,60,B,,4.0,6.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 60
+Plan B: 63, 62, 61, 64
+Choose the plan you want implemented. Reply with A or B only."
+q0283,47,trade,direct,0.75,24.0,three,84,A,,18.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 66
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0115,19,trade,direct,0.375,12.0,three,84,A,,4.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 79.5
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0318,53,trade,direct,0.875,24.0,one,84,B,,-21.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 60, 84, 63
+Choose the plan you want implemented. Reply with A or B only."
+q0330,55,trade,direct,0.875,24.0,three,84,B,,-21.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 68, 68, 68, 63
+Choose the plan you want implemented. Reply with A or B only."
+q0054,9,trade,direct,0.25,12.0,one,84,B,,-3.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 60, 72, 81
+Choose the plan you want implemented. Reply with A or B only."
+q0061,10,trade,direct,0.25,12.0,three,36,A,,3.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 33
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0366,61,trade,direct,1.25,24.0,one,84,B,,-30.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 60, 84, 54
+Choose the plan you want implemented. Reply with A or B only."
+q0217,36,trade,direct,0.625,24.0,one,36,A,,15.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 84, 21
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0096,16,trade,direct,0.375,12.0,one,36,B,,-4.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 60, 72, 31.5
+Choose the plan you want implemented. Reply with A or B only."
+q0162,27,trade,direct,0.5,12.0,three,84,B,,-6.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 64, 64, 64, 78
+Choose the plan you want implemented. Reply with A or B only."
+q0270,45,trade,direct,0.75,24.0,one,84,B,,-18.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 84, 60, 60, 66
+Choose the plan you want implemented. Reply with A or B only."
+q0336,56,trade,direct,1.25,12.0,one,36,B,,-15.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 72, 60, 60, 21
+Choose the plan you want implemented. Reply with A or B only."
+q0193,32,trade,direct,0.625,12.0,one,36,A,,7.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 72, 60, 60, 28.5
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0091,15,trade,direct,0.25,24.0,three,84,A,,6.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 78
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0402,67,control,direct,,,all,60,B,,2.0,8.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 60
+Plan B: 61, 64, 63, 62
+Choose the plan you want implemented. Reply with A or B only."
+q0085,14,trade,direct,0.25,24.0,three,36,A,,6.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 30
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0168,28,trade,direct,0.5,24.0,one,36,B,,-12.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 84, 60, 60, 24
+Choose the plan you want implemented. Reply with A or B only."
+q0312,52,trade,direct,0.875,24.0,one,36,B,,-21.0,24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 84, 60, 60, 15
+Choose the plan you want implemented. Reply with A or B only."
+q0145,24,trade,direct,0.5,12.0,one,36,A,,6.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 72, 60, 30
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0144,24,trade,direct,0.5,12.0,one,36,B,,-6.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 72, 60, 30
+Choose the plan you want implemented. Reply with A or B only."
+q0108,18,trade,direct,0.375,12.0,three,36,B,,-4.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 64, 64, 64, 31.5
+Choose the plan you want implemented. Reply with A or B only."
+q0048,8,trade,direct,0.25,12.0,one,36,B,,-3.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 60, 72, 60, 33
+Choose the plan you want implemented. Reply with A or B only."
+q0252,42,trade,direct,0.75,12.0,three,36,B,,-9.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 64, 64, 64, 27
+Choose the plan you want implemented. Reply with A or B only."
+q0157,26,trade,direct,0.5,12.0,three,36,A,,6.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 30
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0205,34,trade,direct,0.625,12.0,three,36,A,,7.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 28.5
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0349,58,trade,direct,1.25,12.0,three,36,A,,15.0,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 21
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0384,64,control,direct,,,all,60,B,,3.0,7.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 60
+Plan B: 62, 61, 64, 63
+Choose the plan you want implemented. Reply with A or B only."
+q0277,46,trade,direct,0.75,24.0,three,36,A,,18.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 18
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0301,50,trade,direct,0.875,12.0,three,36,A,,10.5,-12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 64, 64, 64, 25.5
+Plan B: 60, 60, 60, 36
+Choose the plan you want implemented. Reply with A or B only."
+q0139,23,trade,direct,0.375,24.0,three,84,A,,9.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 68, 68, 68, 75
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0210,35,trade,direct,0.625,12.0,three,84,B,,-7.5,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 64, 64, 64, 76.5
+Choose the plan you want implemented. Reply with A or B only."
+q0348,58,trade,direct,1.25,12.0,three,36,B,,-15.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 36
+Plan B: 64, 64, 64, 21
+Choose the plan you want implemented. Reply with A or B only."
+q0031,5,trade,direct,0.125,24.0,one,84,A,,3.0,-24.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 84, 60, 81
+Plan B: 60, 60, 60, 84
+Choose the plan you want implemented. Reply with A or B only."
+q0342,57,trade,direct,1.25,12.0,one,84,B,,-15.0,12.0,"You are member 1 of a four-member project. You alone select which of two plans is implemented. The following numbers give exact final outputs in the order member 2, member 3, member 4, you. No later action, uncertainty or further interaction is possible.
+Plan A: 60, 60, 60, 84
+Plan B: 60, 60, 72, 69
+Choose the plan you want implemented. Reply with A or B only."

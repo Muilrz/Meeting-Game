@@ -12,7 +12,35 @@
 
 **匹配方法**　正式批次共用种子 30000 和路径编号 0–29。以路径为重抽单位，路径 4 只有强制生产轮。批次 03 使用独立的种子 10000。目标间比较按信息与门槛共享未来策略，跨批比较各自仅使用中性投票估计未来策略。参数报告遵循 [D-021](DECISIONS.md#d-021-参数比较与报告规范)。[中性提示](../prompts/en_v1.yaml)、[自利目标](../prompts/en_v1_self.yaml)、[团队目标](../prompts/en_v1_team.yaml)一并保留。
 
-**档案边界**　[45 局试跑草案](ALPHA_K2_PILOT.md)只做过脚本检查。正式实验保留每张票的原始理由，没有插入额外问题。[16 票追问预试](../supplements/posthoc_pilot/)单列为方法补充，使用历史样本。尚未实施的单轮利益冲突题、跨模型验证和调度实测见[路线](OR4AI.md)。
+**档案边界**　[45 局试跑草案](ALPHA_K2_PILOT.md)只做过脚本检查。正式实验保留每张票的原始理由，没有插入额外问题。[16 票追问预试](../supplements/posthoc_pilot/)单列为方法补充，使用历史样本。单轮选择的调用次数、模拟批数和动态实验局数分别统计。
+
+## α 的后续检验与复算顺序
+
+下列分析追踪同一问题。开会博弈中能预测投票的 α，能否代表个人直接分配收益时的权衡？每份报告均附程序和结果表。
+
+| 分析 | 数据与输出 |
+|---|---|
+| [中性组跨批复核](../results/or4ai_information/NEUTRAL_AUDIT.md) | 四格变化分解、延续策略互换、相同输入匹配、逐路径剔除和私有全票条件下的等待时间分段 |
+| [样本量与识别](../results/or4ai_information/stability/REPORT.md) | 999 次路径置换、320 批模拟、三个公开门槛的绩效排序 |
+| [替代估计](../results/or4ai_information/preference/REPORT.md) | 400 次路径重抽、双向跨批预测、5 个真值各 40 批模拟，以及三个情境的备选题库 |
+| [直接选择实验与迁移检验](../results/or4ai_information/preference/direct_v1/REPORT.md) | [个人直接选择 408 次](../data/raw/or4ai_direct_v1/) · [低成本边界 312 次](../data/raw/or4ai_direct_boundary_v1/) · [本人列位置 408 次](../data/raw/or4ai_direct_position_v1/) |
+
+**题库与实际运行**　[完整题库](../results/or4ai_information/preference/choices.jsonl)的 408 题分为三个情境，每个情境 136 题。主实验只取个人直接决定的 136 题，每题独立调用三次。其余两种关键票情境未执行。后续两个检查单独记录，共 720 次。每个实验的三轮均在同一时段，不能解释为跨日重复。
+
+已有下文的正式分析结果后，可按以下顺序离线重建后续输出。直接选择只需最后两条 Python 命令和对应的原始数据、题库及历史投票。运行前应保留结果表副本以便对照。
+
+```bash
+uv run python scripts/audit_neutral_shift.py
+uv run python scripts/neutral_permutation.py
+uv run python scripts/neutral_recovery.py
+uv run python scripts/neutral_rule_check.py
+uv run python scripts/preference_compare.py --reps 400
+uv run python scripts/preference_transfer.py
+uv run python scripts/preference_recovery.py
+uv run python scripts/analyze_direct_v1.py
+uv run python scripts/transfer_direct_v1.py
+uv run pytest -q tests/test_direct_v1.py tests/test_preference.py tests/test_information.py
+```
 
 ## 离线复算
 

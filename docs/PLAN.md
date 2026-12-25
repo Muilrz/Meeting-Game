@@ -16,7 +16,7 @@
 | **1** | **Task 1：环境 + benchmark + LLM 行为实验** | 第 3、4 章 | 03 已完成；主要行为结果已分析 |
 | 2 | Task 2：α、λ 结构估计 | 第 5 章 | 03 首轮估计、联合投票验证与动态回放已完成 |
 | 3 | Task 3：behavioral-agent simulator + 调度优化 | 第 6 章 | 调度优化、静态与自适应比较、消融和稳健性已完成（仿真） |
-| 4.1 | 实验一，α 目标干预与解释检验 | 第 4、5 章 | [信息对照与参数估计](../results/or4ai_information/REPORT.md)已完成，利益冲突单轮题待做。追问预试单独存档 |
+| 4.1 | 实验一，α 目标干预与解释检验 | 第 4、5 章 | [信息对照与参数估计](../results/or4ai_information/REPORT.md)、[个人直接选择与跨任务检验](../results/or4ai_information/preference/direct_v1/REPORT.md)已完成。关键票题待做，追问预试单独存档 |
 | 4.2 | 实验二，实测两票与团队目标的相对收益 | 第 6 章 | [公开 9 组 270 局及配对检验](../results/or4ai_formal_public_v1/REPORT.md)已完成 |
 | 4.3 | 信息对照、跨模型、有限信息调度与端到端对照 | 第 4–6 章补充 | 私有 180 局、公开配对和共同状态描述已完成，固定情境重投和跨模型、动态调度实测待做 |
 | 5 | 论文撰写 | 全文 | ⏳ |
@@ -134,3 +134,4 @@
 | 2026-12-25 | [追问预试](../supplements/posthoc_pilot/)完成 8 对选票、32 次独立回答。仅用于评估问法。 |
 | 2026-12-25 | 取消 45 局付费预试，直接完成公开 270 局与私有 180 局。完成逐轮审计、配对检验、结构估计、留出预测、跨批复现和敏感性分析。详见[正式实验档案](FORMAL_ARCHIVE.md)。 |
 | 2026-12-25 | 完成[研究报告](RESEARCH_REPORT.md)与[补充分析](../results/or4ai_story/)。新增决策损失、两票制理性均衡、九种环境的门槛计算、挡会者分析和跨批检验。发现规则决定目标是否重要，并确认全票制信息效应的产出幅度未在批次 03 复现。 |
+| 2026-12-25 | 完成[中性组差异复核](../results/or4ai_information/NEUTRAL_AUDIT.md)、[样本量与参数恢复](../results/or4ai_information/stability/REPORT.md)、[替代估计](../results/or4ai_information/preference/REPORT.md)。另做个人直接选择 408 次、成本边界补测 312 次和列顺序补测 408 次。记录与复算入口见[实验档案](FORMAL_ARCHIVE.md)。 |

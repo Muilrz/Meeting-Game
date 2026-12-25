@@ -1,0 +1,7 @@
+batch,first_changes,sum,size,mean
+1,False,0,40,0.0
+1,True,2,88,0.022727272727272728
+2,False,0,40,0.0
+2,True,0,88,0.0
+3,False,0,40,0.0
+3,True,0,88,0.0
