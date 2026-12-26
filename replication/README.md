@@ -15,7 +15,7 @@
 ## 先读哪些材料
 
 1. [技术路线](../docs/TECHNICAL_ROUTE.pdf) 概览研究问题、数据流、估计与机制比较。
-2. [技术报告（Markdown）](../docs/TECHNICAL_REPORT.md) 包括研究设计、理论推导、实测结果和机制比较，正文可跳转至包内数据。另附[PDF 版](../docs/TECHNICAL_REPORT.pdf)。
+2. [技术报告（Markdown）](../docs/TECHNICAL_REPORT.md) 按行为发现、结构建模和机制设计三个任务展开。另附[9 页 PDF](../docs/TECHNICAL_REPORT.pdf)。
 3. [数据字典与结果索引](../docs/DATA_GUIDE.md) 将报告结论定位到日志、字段、代码与输出。
 4. [实验设计](../docs/DESIGN.md) 列出实验条件、主要检验、独立采集步骤及预算设置。
 

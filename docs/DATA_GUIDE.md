@@ -1,5 +1,15 @@
 # 数据字典与证据索引
 
+## 三项任务与证据来源
+
+| 技术报告 | 研究对象 | 证据位置 |
+|---|---|---|
+| 任务一　行为发现 | 利益冲突中的关键票 | [关键票](../results/formal_synthesis/pivotal.csv) · [实例日志](../data/raw/or4ai_formal_public_v1/PP-public/en_v1/ep0002.jsonl) |
+| 任务二　结构建模 | 两阶段估计、按整条路径留出 | [参数和区间](../results/or4ai_information/current_estimates.csv) · [预测损失](../results/formal_synthesis/prediction.csv) · [独立分配](../results/supplement/choice_counts.csv) |
+| 任务三　机制设计 | 门槛、目标、会议时机与状态切换 | [条件汇总](../results/formal_synthesis/cells.csv) · [配对对照](../results/formal_synthesis/contrasts.csv) · [决策损失](../results/formal_synthesis/states.csv) · [调度](../results/formal_synthesis/policies.csv) · [均衡](../results/or4ai_story/rational.csv) |
+
+开篇实例为公开中性全票组的路径 2、第 27 轮。日志中 period=27、tau=10、issues=[1,0,0,2]，四票全赞成。第二和第三名成员的编号为 1 和 2。沿用 formal_synthesis.pivotal 的收益估计，用 response(fit, 4) 计算投票响应，按该状态索引提取个人收益差与团队收益差。对两名无积压成员，各自的个人收益差为 −1.10741，其余三人合计为 +4.32980，团队为 +3.22238。三项均按未舍入值计算。同一轮可能产生多张关键票。
+
 ## 从一条日志读起
 
 对应原始路径例子为 data/raw/or4ai_formal_private_k2_v1/K2-private/en_v1/ep0000.jsonl。每行一个 JSON 对象。公开目录为 or4ai_formal_public_v1，私有一票和全票为 or4ai_formal_private_v1。en_v1_self、en_v1、en_v1_team 依次为 S、N、T。PC、K2、PP 分别表示一、二、四票。文件序号 0000 至 0029 是配对单位。
