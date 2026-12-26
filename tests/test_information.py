@@ -40,11 +40,14 @@ def test_symmetric_dp_matches_full(grid,private):
                                np.column_stack((dpi[0],dw-dpi[0])),atol=1e-9)
 
 
-def test_historical_reproduction_and_private_mask(grid):
-    d=analysis.get_votes(analysis.OLD)
+def test_formal_reproduction_and_private_mask(grid):
+    d=analysis.get_votes(analysis.CURRENT)
     model=analysis.Analysis(d, grid)
     p=model.estimate(np.ones(30))
-    assert p["both","N"]["alpha"] == pytest.approx(.709,abs=.001)
+    # Faculty replication package: the 360 current PC/PP games, no historical logs.
+    expected = {"private": 0.370044232, "public": 0.869782420, "both": 0.577911500}
+    for scope, value in expected.items():
+        assert p[scope,"N"]["alpha"] == pytest.approx(value,abs=2e-6)
     d.loc[d["info"]=="private",["x1","x2","x3"]]=5
     after=analysis.Analysis(d,grid).estimate(np.ones(30))
     for key in p:

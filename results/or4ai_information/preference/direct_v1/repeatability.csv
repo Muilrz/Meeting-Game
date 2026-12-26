@@ -1,8 +1,0 @@
-sample,kind,n,yes,same_id,repeat_consistent,pairs,inconsistent,both_choose,both_reject,answer_A
-original,control,24,24,8,8,12,0,12,0,12
-original,trade,384,5,128,124,192,5,0,187,193
-boundary,free,48,48,16,16,24,0,24,0,24
-boundary,self_check,24,24,8,8,12,0,12,0,12
-boundary,trade,240,7,80,74,120,7,0,113,117
-position,control,24,24,8,8,12,0,12,0,12
-position,trade,384,2,128,126,192,2,0,190,194

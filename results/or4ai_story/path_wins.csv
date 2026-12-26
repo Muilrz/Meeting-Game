@@ -1,9 +1,0 @@
-pair,metric,wins,losses,ties,sign_p
-N: K2 vs K1,output,10,13,7,0.677639
-N: K2 vs K1,loss,21,3,6,0.000277
-K2 neutral vs K1 team,output,12,12,6,1.000000
-K2 neutral vs K1 team,loss,19,4,7,0.002599
-K2 selfish vs K1 team,output,10,13,7,0.677639
-K2 selfish vs K1 team,loss,19,4,7,0.002599
-K2 selfish vs K4 team,output,19,4,7,0.002599
-K2 selfish vs K4 team,loss,23,1,6,0.000003

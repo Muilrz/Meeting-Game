@@ -1,75 +1,73 @@
-# Meeting-Game
+# Meeting Game｜实验复现说明
 
-硕士学位论文项目：**基于大语言模型多智能体仿真的团队协调博弈与调度机制研究**（南方科技大学 商学院 管理科学与工程）。
+**研究题目**　基于大语言模型多智能体仿真的团队协调博弈与调度机制研究
 
-**研究问题**　未指定团队目标时，AI 的协调行为是否体现出对队友收益的正向权重？当成员的行为和可用信息不同时，管理者应把叫停生产的权力交给谁，何时改变投票门槛？
+**数据与代码来源**　 [GitHub 09306b0](https://github.com/Muilrz/Meeting-Game/tree/09306b0658be4d4bbdcc9c77a1100b296b6ec3da)。
 
-**2026-12-26 · 当前综合报告**　[AI 团队何时应该开会？](docs/TECHNICAL_REPORT.md) · [PDF 版](docs/TECHNICAL_REPORT.pdf) · [六张结果表](results/formal_synthesis/) · [离线复算](scripts/formal_synthesis.py)
+**范围**　四人团队在 18 个条件下各运行 30 局，共 540 局。不同条件共用外生路径。独立分配任务包含 1,128 次选择。
 
-本版汇总 12 月 25 日正式实验和 26 日[私有两票补测](docs/FORMAL_ARCHIVE.md)。公开中性组全票制下，244 次事后识别的关键投票中，有 140 次在估计的个人长期收益受损、团队受益时赞成开会。加入队友收益改善了整条路径留出的投票预测。论文关注这种行为能否复现以及机制选择对参数的敏感性，α 允许随情境变化。
+## 先读哪些材料
 
-> [!IMPORTANT]
-> **论文、图表和组会汇报中，比较 α、λ 前必须统一估计口径。** 除要检验的因素外，先对齐样本范围、信息条件、投票门槛和延续收益的估计方法。口径不同，先按同一规格复算，或分栏说明。不能把口径差异解释成 AI 偏好变化。详见 [D-021 参数比较与报告规范](docs/DECISIONS.md#d-021-参数比较与报告规范)。
+1. [技术路线](docs/TECHNICAL_ROUTE.pdf) 概览研究问题、数据流、估计与机制比较。
+2. [技术报告（Markdown）](docs/TECHNICAL_REPORT.md) 包括研究设计、理论推导、实测结果和机制比较，正文可跳转至包内数据。另附[排版版 PDF](docs/TECHNICAL_REPORT.pdf)。
+3. [数据字典与结果索引](docs/DATA_GUIDE.md) 将报告结论定位到日志、字段、代码与输出。
+4. [实验设计](docs/DESIGN.md) 列出实验条件、主要检验、独立采集步骤及预算设置。
 
-在 Roels & Corbett (2024) 的 Meeting Game 中，四名 AI 分别投票决定是否暂停生产、共同清除积压。
+完整解压后，在含有 `reproduce.py` 的目录打开终端。Windows 建议使用短路径，例如 `D:\MG`。
 
-1. **Task 1 行为发现**　区分个人赞成、同轮达标和团队产出。用利益冲突下的关键票与独立选择任务界定亲社会行为倾向的范围。
-2. **Task 2 结构建模**　用包含延续价值的 α、λ 模型解释投票，与只含自身收益的模型做路径留出比较。
-3. **Task 3 机制设计**　比较固定规则、动态调整投票权与集中调度。检验管理者的信息、权限和成本如何影响机制排序。
-
-**实测与推演**　共 540 局、106,436 张有效票。两种信息、三种目标下，两票制的样本每轮产出均居首。中性组由一票改为两票，公开时每轮增加 0.0445，私有时增加 0.0857。私有两票为次日补测，跨批比较需同期复验。公开组尚不能确认改规则优于改目标。用最新公开中性组拟合后，简化状态切换相对固定两票的模型增量约为每轮 0.0165，需在独立路径上实测。三票和指定成员决策仍待补测。
-
-**[前期探索报告（含历史对照）：好规则不需要好人](docs/RESEARCH_REPORT.md)**　公开信息下，把成员目标从自利换成团队，全票制每轮产出提高 0.445，两票制只变化 0.007。门槛与受影响人数匹配时，自利成员也能接近社会最优。这是探索性发现，报告列出证据强度、对现有结论的修正和下一步实验。
-
-| 从研究问题进入 | 样本与主要发现 |
-|---|---|
-| [直接收益选择能否预测开会投票？](results/or4ai_information/preference/direct_v1/REPORT.md) | 主实验与两项补测共 1,128 次独立调用。主实验中，模型仅在 5/384 次有代价的选择中让利。低成本补测中，自己无损失时 48/48 次选择增加队友收益。 |
-| [α 的稳定性与参数恢复](results/or4ai_information/stability/REPORT.md) · [替代估计与跨批预测](results/or4ai_information/preference/REPORT.md) | 动态 α 对开会投票有预测价值。独立选择实验未支持把它解释为固定的、可跨任务迁移的亲社会偏好。 |
-| [目标干预和两票制](results/or4ai_formal_public_v1/REPORT.md) | 公开信息 270 局。中性提示下改用两票制提高了每轮产出。相较只强调团队目标，增量差仍有不确定性。 |
-| [信息透明度、投票一致性与 α 复现](results/or4ai_information/REPORT.md) | 公开与私有配对 360 局。中性全票组公开后个人赞成率下降，实际会议从 87 次增至 134 次，每轮产出提高 9.20%。这一产出幅度[未在批次 03 复现](docs/RESEARCH_REPORT.md#71-需要修正或谨慎表述的地方)（约 0.6%，区间含零）。 |
-| [实验材料与离线复算](docs/FORMAL_ARCHIVE.md) | 两项分析共用 180 局公开一票与全票数据。可查看配置、原始记录、校验步骤、参数估计、稳健性检验和结果表。 |
-
-## 从哪里开始读
-
-| 文件 | 内容 |
-|---|---|
-| [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md) | 完整研究报告：故事主线、结果、局限与论文写法 |
-| [`docs/PLAN.md`](docs/PLAN.md) | 总计划、各 Phase 步骤与进度 |
-| [OR4AI 补实验路线](docs/OR4AI.md) | 两项优先实验、分组、比较标准、复现命令与最终交付 |
-| [逐局事后追问](docs/POSTHOC.md) | 选票筛查、匹配对照、追问模板、批次 03 离线统计 |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md) | 每个设计选择的理由 |
-| [`docs/项目交接_HANDOFF.md`](docs/项目交接_HANDOFF.md) | 项目背景、评审意见、禁忌清单 |
-
-**独立补充材料**　[批次 03 事后追问预试](supplements/posthoc_pilot/)仅用于评估追问方法，未纳入主实验的参数估计或机制比较。
-
-## 目录
-
-```
-├── docs-background/   旧材料（开题报告、答辩记录、参考文献、模板），只读，不再往里加东西
-├── docs/              新产出的文档：计划、决策、各 Phase 规格说明
-├── src/meeting_game/  Python 包：环境、benchmark、LLM agent、实验、分析
-├── configs/           实验配置（一次运行对应一份配置）
-├── prompts/           prompt 模板，按版本存
-├── data/
-│   ├── raw/           LLM 原始日志（完整请求与响应）
-│   ├── processed/     整理后的 agent-round 表
-│   └── annotations/   文本编码与人工标注
-├── results/           表格与图
-├── scripts/           命令行入口
-└── tests/             单元测试与文献复现检查
-```
-
-## 环境
-
-使用 [uv](https://docs.astral.sh/uv/) 管理 Python 环境：
+## 第一步　用 Python 标准库核对文件
 
 ```bash
-uv sync
-uv run pytest
+python reproduce.py check
 ```
 
-调用 LLM 需要在根目录建 `.env`（参考 `.env.example`），该文件不进 git。
+程序根据 `SHA256SUMS.txt` 核对文件内容，并检查 540 个日志和 18 行条件统计。若要用电子表格软件编辑 CSV，请另存副本。
 
-## 运行首个正式批次
+## 第二步　准备 Python 3.12 环境
 
-Phase 1.6 的 03 批使用 GPT-6 Luna / en_v1 / low，四个条件各 30 局。启动命令和输出路径见 [批次 03 手动运行](docs/phase1/prompt-design.md#6-批次-03-手动运行)。其他实验按 [总计划](docs/PLAN.md) 选做。
+建议使用 uv 与包内的 uv.lock。首次安装通常需要联网下载依赖。以下只需选择一种环境。
+
+```bash
+uv sync --frozen --python 3.12
+uv run --frozen python reproduce.py standard
+```
+
+本次验证环境为 Windows x64、CPython 3.12.9。没有 uv 时，Windows PowerShell 可采用下面的方式。requirements-windows.txt 来自复算环境，其他系统优先使用 uv.lock。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows.txt
+.\.venv\Scripts\python.exe reproduce.py standard
+```
+
+入口脚本从本包 `src` 加载代码并检查来源。运行时保留 Python 默认的断言设置，`-O` 会关闭断言。安装依赖后，所有核验步骤均可离线执行。
+
+## 第三步　选择核验深度
+
+以下命令中的 python 表示已安装项目依赖的解释器。使用 uv 时在前面加 uv run --frozen。
+
+| 命令 | 工作内容 |
+|---|---|
+| python reproduce.py check | 校验文件完整性及样本总数 |
+| python reproduce.py quick | 加查 1,128 次直接选择，逐局统计、两票状态、票数分布和路径稳健性 |
+| python reproduce.py standard | 加做全日志逐轮审计、六张主表比对、点估计、交叉验证、调度推演、自动化测试 |
+| python reproduce.py full | 加做 400 次参数配对重估和 39 行理论均衡检验 |
+
+`PASS` 和所选模式表示核验通过。浮点表的比较容差为 2×10⁻⁶ 量级。出现差异时，记录报错文件名和 Python 版本，并保留原表。单独核验六张主表可运行 `uv run --frozen python scripts/formal_synthesis.py --verify`。省略 `--verify` 会写回结果，请在副本中执行。
+
+## 建议先检查这四个数字
+
+| 检查点 | 参考值 | 位置 |
+|---|---|---|
+| 中性两票每轮产出 | 公开 3.205788，私有 3.179610 | results/formal_synthesis/cells.csv |
+| 私有两票相比私有一票，中性 | +0.085660，95% 区间 [0.053888, 0.120477] | contrasts.csv，output、rounds |
+| 公开全票中性，事后关键票 | 140 / 244 | pivotal.csv |
+| 简化切换相对固定两票 | 模型期望 +0.016473 / 轮 | policies.csv |
+
+## 重算原始记录和重新采集的区别
+
+离线核验读取归档日志。重新采集需要独立目录和付费模型账户。同一外生路径固定局长与冲击，模型投票随采样变化。具体步骤见[实验设计与采集](docs/DESIGN.md)。
+
+## 私有信息检查
+
+`tests/test_information.py` 使用一票和全票的 360 局，复核私有、公开和合并中性组的 α 点值。测试随后把私有组未展示的队友积压统一改为 5，检验估计值是否保持不变。
