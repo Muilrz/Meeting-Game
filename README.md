@@ -4,12 +4,13 @@
 
 **研究问题**　未指定团队目标时，AI 的协调行为是否体现出对队友收益的正向权重？当成员的行为和可用信息不同时，管理者应把叫停生产的权力交给谁，何时改变投票门槛？
 
-**2026-12-26 · 当前综合报告**　[AI 团队何时应该开会？](docs/TECHNICAL_REPORT.md) · [PDF 版](docs/TECHNICAL_REPORT.pdf) · [六张结果表](results/formal_synthesis/) · [离线复算](scripts/formal_synthesis.py)
+**技术报告**　[AI 团队何时应该开会？](docs/TECHNICAL_REPORT.md) · [PDF 版](docs/TECHNICAL_REPORT.pdf) · [技术路线](docs/TECHNICAL_ROUTE.pdf)
 
-本版汇总 12 月 25 日正式实验和 26 日[私有两票补测](docs/FORMAL_ARCHIVE.md)。公开中性组全票制下，244 次事后识别的关键投票中，有 140 次在估计的个人长期收益受损、团队受益时赞成开会。加入队友收益改善了整条路径留出的投票预测。论文关注这种行为能否复现以及机制选择对参数的敏感性，α 允许随情境变化。
+**实验复现**　[下载完整复现包](https://github.com/Muilrz/Meeting-Game/archive/refs/heads/replication-540.zip) · [复现步骤](replication/README.md) · [实验设计](docs/DESIGN.md) · [数据字典](docs/DATA_GUIDE.md) · [主结果](results/formal_synthesis/) · [辅助分析](results/supplement/)
 
-> [!IMPORTANT]
-> **论文、图表和组会汇报中，比较 α、λ 前必须统一估计口径。** 除要检验的因素外，先对齐样本范围、信息条件、投票门槛和延续收益的估计方法。口径不同，先按同一规格复算，或分栏说明。不能把口径差异解释成 AI 偏好变化。详见 [D-021 参数比较与报告规范](docs/DECISIONS.md#d-021-参数比较与报告规范)。
+公开信息、中性提示、全票制下，研究者事后识别出 244 次利益冲突中的关键投票机会。按拟合的延续策略，开会降低投票人本人的长期收益、提高团队的长期收益。其中 140 次投票支持开会。加入队友收益后，公开组与私有组的五折留出预测均有改善。
+
+比较 α 和 λ 时，需控制样本范围、信息条件、投票门槛和延续收益的估计方法。详见[参数比较与报告规范](docs/DECISIONS.md#d-021-参数比较与报告规范)。
 
 在 Roels & Corbett (2024) 的 Meeting Game 中，四名 AI 分别投票决定是否暂停生产、共同清除积压。
 
@@ -17,13 +18,13 @@
 2. **Task 2 结构建模**　用包含延续价值的 α、λ 模型解释投票，与只含自身收益的模型做路径留出比较。
 3. **Task 3 机制设计**　比较固定规则、动态调整投票权与集中调度。检验管理者的信息、权限和成本如何影响机制排序。
 
-**实测与推演**　共 540 局、106,436 张有效票。两种信息、三种目标下，两票制的样本每轮产出均居首。中性组由一票改为两票，公开时每轮增加 0.0445，私有时增加 0.0857。私有两票为次日补测，跨批比较需同期复验。公开组尚不能确认改规则优于改目标。用最新公开中性组拟合后，简化状态切换相对固定两票的模型增量约为每轮 0.0165，需在独立路径上实测。三票和指定成员决策仍待补测。
+**实测与推演**　2 种信息条件、3 种投票门槛与 3 种目标指令组成 18 个实验条件，共 540 局、106,436 张有效票。在三个实测门槛中，两票制在六种信息与目标组合下的平均每轮产出均居首。中性组从一票改为两票，公开时每轮多产出 0.0445，私有时多产出 0.0857。公开组中，改变门槛与改变目标的增益差区间跨零。根据公开中性组拟合的模型，按积压状态切换门槛比固定两票制每轮多产出约 0.0165。
 
 **[前期探索报告（含历史对照）：好规则不需要好人](docs/RESEARCH_REPORT.md)**　公开信息下，把成员目标从自利换成团队，全票制每轮产出提高 0.445，两票制只变化 0.007。门槛与受影响人数匹配时，自利成员也能接近社会最优。这是探索性发现，报告列出证据强度、对现有结论的修正和下一步实验。
 
 | 从研究问题进入 | 样本与主要发现 |
 |---|---|
-| [直接收益选择能否预测开会投票？](results/or4ai_information/preference/direct_v1/REPORT.md) | 主实验与两项补测共 1,128 次独立调用。主实验中，模型仅在 5/384 次有代价的选择中让利。低成本补测中，自己无损失时 48/48 次选择增加队友收益。 |
+| [直接收益选择能否预测开会投票？](results/or4ai_information/preference/direct_v1/REPORT.md) | 三项选择任务共 1,128 次独立调用。主实验中，模型仅在 5/384 次有代价的选择中让利。自己无损失时 48/48 次选择增加队友收益。 |
 | [α 的稳定性与参数恢复](results/or4ai_information/stability/REPORT.md) · [替代估计与跨批预测](results/or4ai_information/preference/REPORT.md) | 动态 α 对开会投票有预测价值。独立选择实验未支持把它解释为固定的、可跨任务迁移的亲社会偏好。 |
 | [目标干预和两票制](results/or4ai_formal_public_v1/REPORT.md) | 公开信息 270 局。中性提示下改用两票制提高了每轮产出。相较只强调团队目标，增量差仍有不确定性。 |
 | [信息透明度、投票一致性与 α 复现](results/or4ai_information/REPORT.md) | 公开与私有配对 360 局。中性全票组公开后个人赞成率下降，实际会议从 87 次增至 134 次，每轮产出提高 9.20%。这一产出幅度[未在批次 03 复现](docs/RESEARCH_REPORT.md#71-需要修正或谨慎表述的地方)（约 0.6%，区间含零）。 |
@@ -33,9 +34,9 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md) | 完整研究报告：故事主线、结果、局限与论文写法 |
+| [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md) | 前期研究记录与历史对照 |
 | [`docs/PLAN.md`](docs/PLAN.md) | 总计划、各 Phase 步骤与进度 |
-| [OR4AI 补实验路线](docs/OR4AI.md) | 两项优先实验、分组、比较标准、复现命令与最终交付 |
+| [OR4AI 实验方案](docs/OR4AI.md) | 两项优先实验、分组、比较标准、复现命令与最终交付 |
 | [逐局事后追问](docs/POSTHOC.md) | 选票筛查、匹配对照、追问模板、批次 03 离线统计 |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | 每个设计选择的理由 |
 | [`docs/项目交接_HANDOFF.md`](docs/项目交接_HANDOFF.md) | 项目背景、评审意见、禁忌清单 |
@@ -59,7 +60,19 @@
 └── tests/             单元测试与文献复现检查
 ```
 
-## 环境
+## 使用完整仓库离线复算
+
+在仓库根目录运行以下命令。主程序核对六张结果表，辅助程序核对逐局产出、路径配对、两票状态、赞成票分布与独立选择。安装依赖后，两项核验均无需模型密钥。
+
+```bash
+uv sync --frozen --python 3.12
+uv run --frozen python scripts/formal_synthesis.py --verify
+uv run --frozen python scripts/supplement.py --verify
+```
+
+在第一条分析命令后加 `--bootstrap` 可核对 400 次参数重估区间。在第二条分析命令后加 `--theory` 可复算 39 组均衡结果。使用独立复现包时，解压后按包内说明运行 `python reproduce.py standard`。
+
+## 开发环境
 
 使用 [uv](https://docs.astral.sh/uv/) 管理 Python 环境：
 
@@ -70,6 +83,6 @@ uv run pytest
 
 调用 LLM 需要在根目录建 `.env`（参考 `.env.example`），该文件不进 git。
 
-## 运行首个正式批次
+## 历史实验入口
 
 Phase 1.6 的 03 批使用 GPT-6 Luna / en_v1 / low，四个条件各 30 局。启动命令和输出路径见 [批次 03 手动运行](docs/phase1/prompt-design.md#6-批次-03-手动运行)。其他实验按 [总计划](docs/PLAN.md) 选做。
