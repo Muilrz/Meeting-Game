@@ -4,7 +4,7 @@
 
 建议阅读顺序
 1. docs/TECHNICAL_ROUTE.pdf      2 页技术路线
-2. docs/TECHNICAL_REPORT.md      技术报告，含数据链接（另附 18 页 PDF）
+2. docs/TECHNICAL_REPORT.md      三个研究任务与核心结论（另附 9 页 PDF）
 3. README.md                     环境安装和验证步骤（可用记事本打开）
 4. docs/DATA_GUIDE.md            报告、统计表、日志、代码对照
 5. docs/DESIGN.md                实验设计和独立采集说明
