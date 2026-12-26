@@ -1,0 +1,38 @@
+metric,weight,contrast,estimate,low,high
+output,rounds,T-N|public|K1,0.02530541,-0.00217268,0.04933173
+output,rounds,T-S|public|K2,0.00668994,-0.02614254,0.03390851
+output,rounds,T-S|public|K4,0.44518979,0.37029623,0.51220769
+output,rounds,span K4 - span K2 |public,0.43849985,0.37805646,0.49508356
+output,rounds,K2-K1|public|N,0.04450262,0.00549004,0.08105203
+output,rounds,public-private|K4|N,0.25487202,0.17249979,0.34465620
+output,rounds,neutral K2 - team K1 |public,0.01919721,-0.01908679,0.05955012
+output,rounds,K4 overlap (both - info - goal),-0.18982693,-0.28202256,-0.10591500
+output,episodes,T-N|public|K1,0.00500214,-0.02419070,0.03396518
+output,episodes,T-S|public|K2,-0.01352701,-0.04896755,0.01980885
+output,episodes,T-S|public|K4,0.32955203,0.24128084,0.41696168
+output,episodes,span K4 - span K2 |public,0.34307904,0.25491292,0.43065429
+output,episodes,K2-K1|public|N,0.00406487,-0.03597911,0.04452736
+output,episodes,public-private|K4|N,0.21543493,0.13782779,0.30046670
+output,episodes,neutral K2 - team K1 |public,-0.00093727,-0.04930682,0.05158272
+output,episodes,K4 overlap (both - info - goal),-0.15270988,-0.24909924,-0.06566386
+loss_reduction,rounds,T-N|public|K1,0.01930042,0.00746985,0.02897413
+loss_reduction,rounds,T-S|public|K2,-0.01179090,-0.02045943,-0.00160019
+loss_reduction,rounds,T-S|public|K4,0.43769477,0.37557217,0.49675859
+loss_reduction,rounds,span K4 - span K2 |public,0.44948567,0.38683100,0.50681216
+loss_reduction,rounds,K2-K1|public|N,0.04896760,0.03723146,0.05983774
+loss_reduction,rounds,public-private|K4|N,0.25242344,0.18410619,0.32435555
+loss_reduction,rounds,neutral K2 - team K1 |public,0.02966718,0.02155612,0.03795411
+loss_reduction,rounds,K4 overlap (both - info - goal),-0.18391166,-0.25520266,-0.11442308
+loss_reduction,episodes,T-N|public|K1,0.01013070,-0.00915372,0.02769150
+loss_reduction,episodes,T-S|public|K2,-0.00680914,-0.01627930,0.00237589
+loss_reduction,episodes,T-S|public|K4,0.33712077,0.25303367,0.42450146
+loss_reduction,episodes,span K4 - span K2 |public,0.34392991,0.25986839,0.42871235
+loss_reduction,episodes,K2-K1|public|N,0.03306342,0.02004517,0.04680499
+loss_reduction,episodes,public-private|K4|N,0.22295786,0.15439908,0.29604860
+loss_reduction,episodes,neutral K2 - team K1 |public,0.02293273,0.01088243,0.03693388
+loss_reduction,episodes,K4 overlap (both - info - goal),-0.15279852,-0.22367956,-0.08821102
+output,rounds,K2-N minus FI7,0.12594532,0.09119160,0.16358851
+output,rounds,K2-N minus FI8,0.13648924,0.10591648,0.15707672
+output,rounds,K2-N minus central_count,-0.01702480,-0.05008972,0.01071071
+early_loss,rounds,T-S|public|K2,0.01941571,0.01478694,0.02406788
+miss_loss,rounds,T-S|public|K2,-0.00762481,-0.01474374,-0.00247001
