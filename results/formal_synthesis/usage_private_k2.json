@@ -1,0 +1,11 @@
+{
+  "episodes": 90,
+  "rounds": 5157,
+  "valid_votes": 17588,
+  "unique_calls": 17588,
+  "parse_retries": 0,
+  "uncached": 11797462,
+  "cached": 0,
+  "output": 3411853,
+  "usd": 2.8856727
+}

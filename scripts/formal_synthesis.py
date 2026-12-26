@@ -17,37 +17,74 @@ from meeting_game.runner import specs_from_config
 OUT = fa.ROOT / "results/formal_synthesis"
 dp = fa.dp
 KS = (1, 2, 4)
+SUPPLEMENT = "or4ai_formal_private_k2"
 
 
 def formal_rounds():
     frames, audit = [], []
-    for name in ei.CURRENT:
+    for name in (*ei.CURRENT, SUPPLEMENT):
         conf = yaml.safe_load((fa.ROOT / "configs" / (name + ".yaml")).read_text(encoding="utf8"))
         conf["output_dir"] = fa.ROOT / conf["output_dir"]
         for spec in specs_from_config(conf):
             assert spec.base_seed == 30000 and conf["episodes"] == 30
+            folder = spec.episode_path(0).parent
+            expected = {spec.episode_path(e) for e in range(30)}
+            if set(folder.glob("ep*.jsonl")) != expected:
+                raise ValueError(f"Expected exactly 30 complete paths in {folder}")
             for e in range(30):
-                audit.append(audit_episode(spec, e))
-            frames.extend(sa.read_cell(("new", spec.info, spec.episode_path(0).parent)))
+                audit.append(dict(info=spec.info, **audit_episode(spec, e)))
+            frames.extend(sa.read_cell(("new", spec.info, folder)))
     checks = pd.DataFrame(audit)
-    assert len(checks) == 450 and checks.calls.sum() == 88848
+    new = (checks["info"] == "private") & (checks.k == 2)
+    assert len(checks) == 540 and new.sum() == 90 and checks.loc[~new, "calls"].sum() == 88848
+    assert checks.groupby("episode").length.nunique().eq(1).all()
     assert checks[["invalid", "parse_fail", "model_mismatch"]].sum().sum() == 0
     d = pd.DataFrame(frames)
     d["loss"] = d.early_loss + d.miss_loss
     d["n_yes"] = d.votes.map(sum)
     d["n_hit"] = d.issues.map(lambda s: sum(a > 0 for a in s))
-    assert len(d) == checks.length.sum() == 25785
+    assert len(d) == checks.length.sum() == 30942
     assert len(d[~d.forced])*4 == checks.calls.sum()
     assert np.isclose(d.output.sum(), checks.output.sum())
     assert all(len(g) == 1719 and g.path.nunique() == 30 for g in sa.by_cell(d).values())
     return sa.by_cell(d)
 
 
+def private_k2_contrasts(cells):
+    """Exploratory paired comparisons. The original public tests remain unchanged."""
+    rows = []
+    for metric, sign in (("output", 1), ("loss_reduction", -1)):
+        col = "output" if sign == 1 else "loss"
+        for weight in ("rounds", "episodes"):
+            def value(info, k, goal):
+                d = cells["new", info, k, goal]
+                if weight == "rounds":
+                    return sign * sa.ratio(d, col)
+                means = d.groupby("path")[col].mean().reindex(range(30))
+                return sign * (sa.W @ means.to_numpy()) / 30
+
+            def add(label, delta):
+                rows.append(sa.ci(delta, metric=metric, weight=weight, contrast=label))
+
+            k2 = {g: value("private", 2, g) for g in "SNT"}
+            for g in "SNT":
+                for k in (1, 4):
+                    add(f"K2-K{k}|private|{g}", k2[g] - value("private", k, g))
+                add(f"public-private|K2|{g}", value("public", 2, g) - k2[g])
+            for a, b in ("TS", "NS", "TN"):
+                add(f"{a}-{b}|private|K2", k2[a] - k2[b])
+            add("span K4 - span K2 |private",
+                value("private", 4, "T") - value("private", 4, "S") - (k2["T"] - k2["S"]))
+            add("neutral K2 - team K1 |private", k2["N"] - value("private", 1, "T"))
+    return pd.DataFrame(rows)
+
+
 def evidence(cells):
     seed = sa.SEED["new"]
     fb = sa.replay(seed, lambda x, t: sa.gain(x) > 1e-9)
     stats = sa.outcomes(cells, {("new", "first_best"): fb})
-    assert len(stats) == 15
+    assert len(stats) == 18
+    stats["valid_votes"] = [4 * int((~d.forced).sum()) for d in cells.values()]
     contrasts = sa.goal_sensitivity(cells)
     selected = ["T-S|public|K2", "T-S|public|K4", "span K4 - span K2 |public",
                 "K2-K1|public|N", "T-N|public|K1", "neutral K2 - team K1 |public",
@@ -72,7 +109,8 @@ def evidence(cells):
     states["loss_share"] = states.loss / states.loss.sum()
     states = states.sort_values("loss", ascending=False)
     return {"cells": stats.drop(columns="batch"), "states": states,
-            "contrasts": pd.concat([intervals, pd.DataFrame(additional)], ignore_index=True)}
+            "contrasts": pd.concat([intervals, pd.DataFrame(additional), private_k2_contrasts(cells)],
+                                   ignore_index=True)}
 
 
 def structural():

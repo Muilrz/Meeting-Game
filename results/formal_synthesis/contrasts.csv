@@ -36,3 +36,59 @@ output,rounds,K2-N minus FI8,0.13648924,0.10591648,0.15707672
 output,rounds,K2-N minus central_count,-0.01702480,-0.05008972,0.01071071
 early_loss,rounds,T-S|public|K2,0.01941571,0.01478694,0.02406788
 miss_loss,rounds,T-S|public|K2,-0.00762481,-0.01474374,-0.00247001
+output,rounds,K2-K1|private|S,0.07577080,0.05082519,0.09754498
+output,rounds,K2-K4|private|S,0.51583406,0.44174425,0.56700151
+output,rounds,public-private|K2|S,0.00523560,-0.01380135,0.03186894
+output,rounds,K2-K1|private|N,0.08566027,0.05388760,0.12047716
+output,rounds,K2-K4|private|N,0.41030396,0.33134110,0.49071089
+output,rounds,public-private|K2|N,0.02617801,-0.00420985,0.05110202
+output,rounds,K2-K1|private|T,0.03003200,0.00478466,0.05334191
+output,rounds,K2-K4|private|T,0.09296830,0.06115268,0.12079095
+output,rounds,public-private|K2|T,0.06377254,0.03716204,0.09302630
+output,rounds,T-S|private|K2,-0.05184700,-0.06961634,-0.03586371
+output,rounds,N-S|private|K2,-0.00407213,-0.02545552,0.02066412
+output,rounds,T-N|private|K2,-0.04777487,-0.07641210,-0.02326348
+output,rounds,span K4 - span K2 |private,0.42286576,0.35469563,0.46989613
+output,rounds,neutral K2 - team K1 |private,0.07780686,0.05554465,0.10592671
+output,episodes,K2-K1|private|S,0.09664729,0.03361558,0.16628218
+output,episodes,K2-K4|private|S,0.34579275,0.24561228,0.43772394
+output,episodes,public-private|K2|S,0.00919054,-0.01776958,0.03833999
+output,episodes,K2-K1|private|N,0.09165704,0.03815064,0.14859539
+output,episodes,K2-K4|private|N,0.31093027,0.20963497,0.41196939
+output,episodes,public-private|K2|N,0.00606957,-0.02836484,0.03985386
+output,episodes,K2-K1|private|T,0.04269446,-0.00416437,0.09368698
+output,episodes,K2-K4|private|T,0.08874814,0.04020244,0.14201171
+output,episodes,public-private|K2|T,0.01677537,-0.02495917,0.05511212
+output,episodes,T-S|private|K2,-0.02111184,-0.05644213,0.02194627
+output,episodes,N-S|private|K2,-0.00315035,-0.03123425,0.02435536
+output,episodes,T-N|private|K2,-0.01796149,-0.05547012,0.02655104
+output,episodes,span K4 - span K2 |private,0.25704462,0.16038147,0.35581354
+output,episodes,neutral K2 - team K1 |private,0.06065595,0.01490266,0.10733717
+loss_reduction,rounds,K2-K1|private|S,0.08761171,0.07847581,0.09385250
+loss_reduction,rounds,K2-K4|private|S,0.50978492,0.43913524,0.55426137
+loss_reduction,rounds,public-private|K2|S,0.00860144,0.00029514,0.01496006
+loss_reduction,rounds,K2-K1|private|N,0.08307031,0.06863659,0.09741889
+loss_reduction,rounds,K2-K4|private|N,0.38462324,0.31719834,0.45495193
+loss_reduction,rounds,public-private|K2|N,0.02477817,0.01568407,0.03061372
+loss_reduction,rounds,K2-K1|private|T,0.03833236,0.02760638,0.05540148
+loss_reduction,rounds,K2-K4|private|T,0.08150495,0.05515828,0.10930946
+loss_reduction,rounds,public-private|K2|T,0.05758271,0.04295379,0.06911482
+loss_reduction,rounds,T-S|private|K2,-0.06077216,-0.07255661,-0.04562455
+loss_reduction,rounds,N-S|private|K2,-0.01951781,-0.02703336,-0.00954853
+loss_reduction,rounds,T-N|private|K2,-0.04125435,-0.05256910,-0.02771858
+loss_reduction,rounds,span K4 - span K2 |private,0.42827997,0.35690751,0.47532812
+loss_reduction,rounds,neutral K2 - team K1 |private,0.07958671,0.06432604,0.09957034
+loss_reduction,episodes,K2-K1|private|S,0.07709411,0.05833237,0.09594611
+loss_reduction,episodes,K2-K4|private|S,0.36108739,0.27480030,0.45156228
+loss_reduction,episodes,public-private|K2|S,0.00549888,-0.00138848,0.01258198
+loss_reduction,episodes,K2-K1|private|N,0.08075725,0.05492770,0.11518847
+loss_reduction,episodes,K2-K4|private|N,0.32955691,0.24500388,0.41840441
+loss_reduction,episodes,public-private|K2|N,0.01474322,0.00733308,0.02187977
+loss_reduction,episodes,K2-K1|private|T,0.04835709,0.02456467,0.07443561
+loss_reduction,episodes,K2-K4|private|T,0.09009428,0.05527879,0.13091910
+loss_reduction,episodes,public-private|K2|T,0.03422531,0.01983380,0.04892184
+loss_reduction,episodes,T-S|private|K2,-0.03553558,-0.05106347,-0.02050209
+loss_reduction,episodes,N-S|private|K2,-0.01166331,-0.02028916,-0.00272052
+loss_reduction,episodes,T-N|private|K2,-0.02387227,-0.03689508,-0.01135061
+loss_reduction,episodes,span K4 - span K2 |private,0.27099311,0.19103930,0.35336079
+loss_reduction,episodes,neutral K2 - team K1 |private,0.07222936,0.04746857,0.09833440
