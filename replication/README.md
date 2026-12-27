@@ -2,9 +2,9 @@
 
 **研究题目**　基于大语言模型多智能体仿真的团队协调博弈与调度机制研究
 
-**数据与代码来源**　 [GitHub 09306b0](https://github.com/Muilrz/Meeting-Game/tree/09306b0658be4d4bbdcc9c77a1100b296b6ec3da)。
+**正式实验原始版本**　 [GitHub 09306b0](https://github.com/Muilrz/Meeting-Game/tree/09306b0658be4d4bbdcc9c77a1100b296b6ec3da)。
 
-**范围**　四人团队在 18 个条件下各运行 30 局，共 540 局。不同条件共用外生路径。独立分配任务包含 1,128 次选择。
+**范围**　四人团队在 18 个条件下各运行 30 局，共 540 局。不同条件共用外生路径。补充材料含历史公开中性组 60 局的逐轮摘录与 1,128 次独立分配选择。两项均不计入 540 局。
 
 [下载复现包（ZIP）](https://github.com/Muilrz/Meeting-Game/archive/refs/heads/replication-540.zip) · [浏览复现分支](https://github.com/Muilrz/Meeting-Game/tree/replication-540)
 
@@ -15,9 +15,10 @@
 ## 先读哪些材料
 
 1. [技术路线](../docs/TECHNICAL_ROUTE.pdf) 概览研究问题、数据流、估计与机制比较。
-2. [技术报告（Markdown）](../docs/TECHNICAL_REPORT.md) 按行为发现、结构建模和机制设计三个任务展开。另附[9 页 PDF](../docs/TECHNICAL_REPORT.pdf)。
+2. [技术报告（Markdown）](../docs/TECHNICAL_REPORT.md) 按行为发现、结构建模和机制设计三个任务展开。另附[10 页 PDF](../docs/TECHNICAL_REPORT.pdf)。
 3. [数据字典与结果索引](../docs/DATA_GUIDE.md) 将报告结论定位到日志、字段、代码与输出。
 4. [实验设计](../docs/DESIGN.md) 列出实验条件、主要检验、独立采集步骤及预算设置。
+5. [补充分析](../docs/SUPPLEMENT.md) 说明单轮分配、跨批关键票和两种调度模型的区别。
 
 Windows 建议使用短路径，例如 `D:\MG`。
 
@@ -56,12 +57,12 @@ py -3.12 -m venv .venv
 |---|---|
 | python reproduce.py check | 校验文件完整性及样本总数 |
 | python reproduce.py quick | 加查 1,128 次直接选择，逐局统计、两票状态、票数分布和路径稳健性 |
-| python reproduce.py standard | 加做全日志逐轮审计、六张主表比对、点估计、交叉验证、调度推演、自动化测试 |
+| python reproduce.py standard | 加做全日志逐轮审计、六张主表比对、点估计、交叉验证、调度推演、跨批关键票、结构模型对照、自动化测试 |
 | python reproduce.py full | 加做 400 次参数配对重估和 39 行理论均衡检验 |
 
 `PASS` 和所选模式表示核验通过。浮点表的比较容差为 2×10⁻⁶ 量级。出现差异时，记录报错文件名和 Python 版本，并保留原表。单独核验六张主表可运行 `uv run --frozen python scripts/formal_synthesis.py --verify`。省略 `--verify` 会写回结果，请在副本中执行。
 
-## 建议先检查这四个数字
+## 建议先检查这些数字
 
 | 检查点 | 参考值 | 位置 |
 |---|---|---|
@@ -69,6 +70,8 @@ py -3.12 -m venv .venv
 | 私有两票相比私有一票，中性 | +0.085660，95% 区间 [0.053888, 0.120477] | contrasts.csv，output、rounds |
 | 公开全票中性，事后关键票 | 140 / 244 | pivotal.csv |
 | 简化切换相对固定两票 | 模型期望 +0.016473 / 轮 | policies.csv |
+| 旧批公开中性全票，固定正式收益模型 | 108 / 218 | results/review/pivotal_batches.csv |
+| 状态切换相对固定两票，结构响应 | 模型期望 +0.031190 / 轮 | results/review/policy_bridge.csv |
 
 ## 重算原始记录和重新采集的区别
 
