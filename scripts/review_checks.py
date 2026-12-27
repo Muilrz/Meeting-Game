@@ -11,13 +11,11 @@ from scipy.special import expit
 fa, dp, sa = fs.fa, fs.dp, fs.sa
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "review"
-OLD = ROOT / "data" / "raw" / sa.RUNS["batch03"]
-PANEL = OUT / "batch03_public_rounds.csv"
 
 
 def panel(root):
     rows = []
-    for rule in ["PC", "PP"]:
+    for rule in ["PC", "K2", "PP"]:
         folder = root / (rule + "-public") / "en_v1"
         if len(list(folder.glob("ep*.jsonl"))) != 30:
             raise ValueError(f"Incomplete cell: {folder}")
@@ -37,11 +35,11 @@ def vote_fit(d):
     return fa.Fit(pd.DataFrame(rows, columns="goal k path tau own x1 x2 x3 vote".split()), 30)
 
 
-def pivotal(d, fit, batch, method):
+def pivotal(d, fit, method):
     """Actual votes of the other three identify ex-post pivotal opportunities."""
     pr = fit.pr
     for k, cell in d.groupby("k"):
-        q = fs.response(fit, k)
+        q = dp.fb_need(pr).astype(float) if method == "optimal" else fs.response(fit, k)
         own, total = dp.gains(pr, dp.evaluate(pr, q))
         x = cell[["x0", "x1", "x2", "x3"]].to_numpy()
         y = cell[["y0", "y1", "y2", "y3"]].to_numpy()
@@ -54,7 +52,7 @@ def pivotal(d, fit, batch, method):
         conflict = eligible & (own[:, idx].T < 0) & (total[idx, None] > 0)
         a = pd.DataFrame(dict(path=cell.path.to_numpy()[keep],
                               n=conflict.sum(1), yes=(conflict*y).sum(1)))
-        yield sa.ci(sa.ratio(a, "yes", "n"), batch=batch, model=method, k=k,
+        yield sa.ci(sa.ratio(a, "yes", "n"), model=method, k=k,
                     paths=a.loc[a.n > 0, "path"].nunique(), n=a.n.sum(), yes=a.yes.sum())
 
 
@@ -114,31 +112,20 @@ def main():
     args = parser.parse_args()
     if not args.verify:
         OUT.mkdir(parents=True, exist_ok=True)
-    if OLD.exists():
-        old = panel(OLD)
-        if args.verify:
-            pd.testing.assert_frame_equal(old, pd.read_csv(PANEL))
-        else:
-            old.to_csv(PANEL, index=False, lineterminator="\n")
-    else:
-        old = pd.read_csv(PANEL)
-    new = panel(ROOT/"data/raw"/sa.RUNS["new_public"])
-    assert len(old)*4 == 15008 and len(new)*4 == 11864
+    d = panel(ROOT/"data/raw"/sa.RUNS["new_public"])
+    assert len(d)*4 == 17692 and not d.duplicated(["k", "path", "period"]).any()
     pooled = fa.Fit(fa.decisions()[0], 30)
-    rows = []
-    for label, d in [("batch03", old), ("formal", new)]:
-        assert not d.duplicated(["k", "path", "period"]).any()
-        rows.extend(pivotal(d, pooled, label, "formal_pooled"))
-        rows.extend(pivotal(d, vote_fit(d), label, "within_neutral"))
-    rates = pd.DataFrame(rows)
+    rates = pd.DataFrame([*pivotal(d, pooled, "pooled"),
+                          *pivotal(d, vote_fit(d), "neutral"),
+                          *pivotal(d, pooled, "optimal")])
     ref = pd.read_csv(ROOT/"results/formal_synthesis/pivotal.csv")
-    for k in [1, 4]:
-        m = rates.query("batch == 'formal' and model == 'formal_pooled' and k == @k")
+    for k in fs.KS:
+        m = rates.query("model == 'pooled' and k == @k")
         r = ref.query("goal == 'N' and k == @k")
         for field in ("n", "yes", "paths", "estimate", "low", "high"):
             np.testing.assert_allclose(m[field].values, r[field].values, atol=2e-6)
     output, coef = bridge(pooled)
-    for name, table in [("pivotal_batches", rates), ("policy_bridge", output), ("bridge_coef", coef)]:
+    for name, table in [("pivotal_sensitivity", rates), ("policy_bridge", output), ("bridge_coef", coef)]:
         dest = OUT/(name+".csv")
         if args.verify:
             pd.testing.assert_frame_equal(table, pd.read_csv(dest), check_dtype=False,

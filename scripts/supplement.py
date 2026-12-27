@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 
 import formal_synthesis as fs
-import analyze_direct_v1 as da
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'results' / 'supplement'
@@ -62,24 +61,12 @@ def paired_paths(cells):
                 votes_by_count=pd.DataFrame(margins))
 
 
-def choices():
-    x,_ = da.audit(da.RUN,da.questions(),661900)
-    b,_ = da.audit(da.RUN2,da.boundary(),da.SEED)
-    p,_ = da.audit(da.RUN3,da.reordered(),da.SEED3)
-    assert len(x)+len(b)+len(p)==1128
-    assert pd.concat([x,b,p]).response_digest.is_unique
-    rows=[]
-    for name,d,mask in [('original',x,x.kind=='trade'),('boundary',b,(b.cost==0)&(b.gain>0)),('position',p,p.kind=='trade')]:
-        rows.append(dict(task=name,total=len(d),eligible=int(mask.sum()),pro_peer=int(d.loc[mask,'peer'].sum())))
-    return pd.DataFrame(rows)
-
-
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify',action='store_true')
     parser.add_argument('--theory',action='store_true',help='Recompute all 39 equilibrium rows, two workers')
     args=parser.parse_args()
-    tables={'choice_counts':choices()}
+    tables={}
     cells={}
     for name in [*fs.ei.CURRENT,fs.SUPPLEMENT]:
         for folder in sorted((ROOT/'data/raw'/(name+'_v1')).glob('*/*')):

@@ -1,7 +1,7 @@
 """Paired PC/PP information experiment. No network. Exclude all K2 cells.
 
 Primary comparison: one policy per rule and information regime, shared by goals.
-Historical replication: estimate each neutral policy within its own batch.
+Sensitivity: refit the policy for the neutral group alone.
 """
 from __future__ import annotations
 
@@ -22,7 +22,6 @@ from check_formal_public import audit_episode
 
 OUT = ROOT / "results/or4ai_information"
 CURRENT = ("or4ai_formal_public", "or4ai_formal_private")
-OLD = ("main_luna_en_v1",)
 SCOPES = ("private", "public", "both")
 GOALS = ("S", "N", "T")
 
@@ -84,7 +83,7 @@ class ReducedSpace:
             occ = dp.occupancy(self.pr, q)
             key = self.private_key
             den = np.bincount(key, occ)
-            # Match batch 03's rare-state fallback across all labelled states.
+            # For rare states, average across all labelled states.
             def conditional(z):
                 num = np.bincount(key, z * occ)
                 fallback = np.bincount(key, z*self.multiplicity) / np.bincount(key,self.multiplicity)
@@ -209,38 +208,37 @@ def init(frame):
 
 def replicate(w):
     result = params(engine.estimate(w))
-    # Also refit the neutral-only alternative for the cross-batch replication.
+    # Also refit the neutral-only alternative for sensitivity analysis.
     if len(engine.groups)>1:
         result.update({"neutral|"+k:v for k,v in params(engine.estimate(w,"neutral")).items()})
     return result
 
 
-def run_structural(history=False, reps=400, workers=2):
+def run_structural(reps=400, workers=2):
     OUT.mkdir(parents=True, exist_ok=True)
-    tag = "batch03" if history else "current"
-    data = get_votes(OLD if history else CURRENT)
+    tag = "current"
+    data = get_votes(CURRENT)
     init(data)
     w = np.ones(30)
     recs = []
-    for mode in (["shared"] if history else ["shared","own","within"]):
+    for mode in ["shared","own","within"]:
         fit = engine.estimate(w, mode, single=True, detailed=True)
         for (scope,g), values in fit.items():
             recs.append(dict(mode=mode, scope=scope, goal=g, **values))
     models=pd.DataFrame(recs)
     models.to_csv(OUT/f"{tag}_models.csv", index=False)
     print(models[models["mode"]=="shared"].to_string(index=False),flush=True)
-    if not history:
-        folds = []
-        for fold, idx in enumerate(np.array_split(np.random.default_rng(77).permutation(30),5)):
-            test=np.isin(np.arange(30),idx).astype(float)
-            est=engine.estimate(w-test,test=test)
-            for (scope,g), values in est.items():
-                folds.append(dict(fold=fold, scope=scope, goal=g, **values))
-        pd.DataFrame(folds).to_csv(OUT/"heldout.csv", index=False)
+    folds = []
+    for fold, idx in enumerate(np.array_split(np.random.default_rng(77).permutation(30),5)):
+        test=np.isin(np.arange(30),idx).astype(float)
+        est=engine.estimate(w-test,test=test)
+        for (scope,g), values in est.items():
+            folds.append(dict(fold=fold, scope=scope, goal=g, **values))
+    pd.DataFrame(folds).to_csv(OUT/"heldout.csv", index=False)
     if not reps:
         return
     point=replicate(w)
-    rng=np.random.default_rng(30002 if not history else 10002)
+    rng=np.random.default_rng(30002)
     weights=[np.bincount(rng.integers(30,size=30),minlength=30) for _ in range(reps)]
     rows=[]
     with ProcessPoolExecutor(max_workers=workers, initializer=init,initargs=(data,)) as pool:
@@ -254,28 +252,11 @@ def run_structural(history=False, reps=400, workers=2):
                      "valid":draws.count()})
     ci.index.name="parameter"
     ci.to_csv(OUT/f"{tag}_estimates.csv")
-    if not history:
-        old=pd.read_csv(OUT/"batch03_estimates.csv",index_col=0)
-        old_draw=pd.read_csv(OUT/"batch03_draws.csv")
-        if len(old_draw)!=reps:
-            raise ValueError("Use the same number of independent draws in the two batches")
-        diff=[]
-        for col in old_draw.columns:
-            if 'public-private' in col:
-                continue
-            new="neutral|"+col
-            delta=draws[new]-old_draw[col]
-            diff.append(dict(parameter=col, old=old.loc[col,"estimate"], current=point[new],
-                             change=point[new]-old.loc[col,"estimate"], low=delta.quantile(.025),
-                             high=delta.quantile(.975), valid=delta.count()))
-        print(pd.DataFrame(diff))
-        pd.DataFrame(diff).to_csv(OUT/"neutral_replication.csv",index=False)
 
 
 if __name__ == "__main__":
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--historical",action="store_true")
     ap.add_argument("--reps",type=int,default=400)
     ap.add_argument("--workers",type=int,default=2)
     args=ap.parse_args()
-    run_structural(args.historical,args.reps,args.workers)
+    run_structural(args.reps,args.workers)

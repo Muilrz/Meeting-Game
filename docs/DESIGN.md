@@ -29,4 +29,3 @@
    uv run --frozen python scripts/run_experiment.py --config configs/or4ai_formal_private_k2.yaml --yes --pause-usd 1
    ```
 5. 独立采集后，按条件汇总新样本的轮数、产出、投票和状态分布，再比较估计区间。`reproduce.py` 按归档的局数、票数和参数值验证原始实验。重新采样时，同一外生路径保留局长与冲击，投票随模型采样、服务时段和模型版本变化。
-6. 单轮分配实验的采集程序为 `scripts/run_direct_v1.py`、`scripts/run_direct_boundary.py` 和 `scripts/run_direct_position.py`。题库、原始输出和编码见[数据字典](DATA_GUIDE.md)。运行 `python reproduce.py quick` 即可核对已有选择记录。

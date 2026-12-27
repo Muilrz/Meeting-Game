@@ -23,7 +23,10 @@ def integrity():
     assert len(rows) == 18
     assert sum(int(r['rounds']) for r in rows) == 30942
     assert sum(int(r['valid_votes']) for r in rows) == 106436
-    assert len(list((ROOT/'data/raw').glob('or4ai_formal*/*/*/ep*.jsonl'))) == 540
+    raw = ROOT / 'data/raw'
+    assert {f.name for f in raw.iterdir() if f.is_dir()} == {
+        'or4ai_formal_public_v1', 'or4ai_formal_private_v1', 'or4ai_formal_private_k2_v1'}
+    assert len(list(raw.rglob('*.jsonl'))) == len(list(raw.glob('or4ai_formal*/*/*/ep*.jsonl'))) == 540
     print(f'Integrity PASS: {len(lines)} files, 18 cells, 540 games, 30942 rounds, 106436 votes.',flush=True)
 
 

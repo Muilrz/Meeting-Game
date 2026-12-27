@@ -1,19 +1,4 @@
-"""Supplementary analysis behind docs/RESEARCH_REPORT.md. Offline, read-only on data/raw.
-
-Exploratory: these comparisons were chosen after seeing the formal results.
-
-1. Losses against the first best. For any play, expected total output equals the
-   first-best value minus the expected sum of per-round decision losses
-   (performance difference identity; random termination plays the role of delta).
-   Summing losses instead of realised output removes luck in issue arrivals.
-2. Sensitivity of each threshold to the members' stated objective.
-3. Who blocks needed meetings, and how votes line up.
-4. Batch 03 as an independent check, and its simulated two-vote prediction.
-5. Purely selfish rational play under each threshold (project equilibrium solver).
-
-The first best is solved here on its own (sorted states, larger grid), so it also
-cross-checks meeting_game.dp.
-"""
+"""Shared primitives for the formal experiment, including paired inference and theoretical benchmarks."""
 
 from __future__ import annotations
 
@@ -37,10 +22,10 @@ from meeting_game.runner import EnvParams
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/or4ai_story"
 RUNS = {"new_public": "or4ai_formal_public_v1", "new_private": "or4ai_formal_private_v1",
-        "batch03": "phase1_6_batch03_luna_en_v1"}
+        "new_private_k2": "or4ai_formal_private_k2_v1"}
 GOAL = {"en_v1": "N", "en_v1_self": "S", "en_v1_team": "T"}
 K = {"PC": 1, "K2": 2, "PP": 4}
-SEED = {"new": 30000, "batch03": 10000}
+SEED = {"new": 30000}
 N, P, DELTA, XMAX = 4, 0.1, 0.98, 12
 REPS = 10000
 
@@ -335,39 +320,6 @@ def retally(cells):
     return pd.DataFrame(rows)
 
 
-def prediction(cells, bench):
-    """Two-vote forecasts registered in claude_analysis/FULL_REPORT.md section 5.3."""
-    d = cells["new", "public", 2, "N"]
-    fb = bench["new", "first_best"]
-    v = members(d)
-    fb_rate = (W @ fb.output.to_numpy()) / (W @ fb.length.to_numpy())
-    v["converted"] = v.yes * v.met
-    return pd.DataFrame([
-        ci(ratio(d, "output"), quantity="output per round", forecast=3.14),
-        ci(ratio(d, "output") / fb_rate, quantity="efficiency", forecast=0.976),
-        ci(ratio(d, "met"), quantity="meeting rate", forecast=0.11),
-        ci(ratio(v, "yes"), quantity="yes rate", forecast=0.127),
-        ci(ratio(v, "converted", "yes"), quantity="votes inside meetings", forecast=0.55)])
-
-
-def replication(cells):
-    """Information effect under unanimity, neutral prompt, in each batch on its own paths."""
-    rows = []
-    for b in ("batch03", "new"):
-        for k in (1, 4):
-            a, z = cells[b, "private", k, "N"], cells[b, "public", k, "N"]
-            for name, f in dict(
-                    output=lambda d: ratio(d, "output"), loss=lambda d: ratio(d, "loss"),
-                    meet_rate=lambda d: ratio(d, "met"),
-                    yes_rate=lambda d: ratio(members(d), "yes"),
-                    clean_yes_when_needed=lambda d: ratio(members(d).query("needed and own == 0"), "yes"),
-                    affected_yes_when_needed=lambda d: ratio(members(d).query("needed and own > 0"), "yes"),
-            ).items():
-                x, y = f(a), f(z)
-                rows.append(ci(y - x, batch=b, k=k, metric=name, private=x[0], public=y[0]))
-    return pd.DataFrame(rows)
-
-
 def equilibrium_row(args):
     """Selfish equilibrium for one threshold and environment (one equilibrium; others may exist,
     including the trivial one in which nobody ever asks for a meeting when K > 1)."""
@@ -408,61 +360,3 @@ def rational():
 def ref_value(ref):
     zero = ref.space.x_index(np.zeros(N, int))
     return float(ref.q_produce[:, zero, 0].sum())
-
-
-def batch_gap(cells):
-    """Is the information effect the same in the two batches? Independent path draws."""
-    other = boot_weights(10001)
-    rows = []
-    for k in (1, 4):
-        for metric in ("output", "loss"):
-            effect = {b: ratio(cells[b, "public", k, "N"], metric, weights=w)
-                      - ratio(cells[b, "private", k, "N"], metric, weights=w)
-                      for b, w in (("batch03", other), ("new", W))}
-            rows.append(ci(effect["new"] - effect["batch03"], k=k, metric=metric,
-                           batch03=effect["batch03"][0], new=effect["new"][0]))
-    return pd.DataFrame(rows)
-
-
-def path_wins(cells):
-    """How many paths favour each side. Loss is per path total."""
-    rows = []
-    pairs = {"N: K2 vs K1": ((2, "N"), (1, "N")), "K2 neutral vs K1 team": ((2, "N"), (1, "T")),
-             "K2 selfish vs K1 team": ((2, "S"), (1, "T")), "K2 selfish vs K4 team": ((2, "S"), (4, "T"))}
-    for name, (a, b) in pairs.items():
-        for metric, sign in (("output", 1), ("loss", -1)):
-            x, y = (cells["new", "public", *key].groupby("path")[metric].sum() for key in (a, b))
-            diff = sign * (x - y)
-            wins, losses = int((diff > 1e-9).sum()), int((diff < -1e-9).sum())
-            rows.append(dict(pair=name, metric=metric, wins=wins, losses=losses, ties=30 - wins - losses,
-                             sign_p=binomtest(wins, wins + losses).pvalue))
-    return pd.DataFrame(rows)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--no-theory", action="store_true", help="skip the equilibrium grid (about a minute)")
-    args = parser.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    df = load()
-    cells = by_cell(df)
-    assert len(cells) == 19 and all(d.path.nunique() == 30 for d in cells.values())
-    bench = benchmarks()
-    assert (df.output >= 0).all()
-    table, versus = benchmark_table(cells, bench)
-    block, dose = blockers(cells)
-    results = dict(outcomes=outcomes(cells, bench), benchmarks=table, versus_timer=versus,
-                   sensitivity=goal_sensitivity(cells), blockers=block, dose=dose,
-                   alignment=alignment(cells), quorum=quorum(cells), retally=retally(cells),
-                   forecast=prediction(cells, bench), replication=replication(cells),
-                   batch_gap=batch_gap(cells), path_wins=path_wins(cells))
-    if not args.no_theory:
-        results["rational"] = rational()
-    print(f"First best value per round: {V0 * (1 - DELTA):.4f}. States above the grid: "
-          f"{sum(max(s) > XMAX for s in df.issues)}")
-    for name, t in results.items():
-        t.to_csv(OUT / f"{name}.csv", index=False, float_format="%.6f", lineterminator="\n")
-
-
-if __name__ == "__main__":
-    main()

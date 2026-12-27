@@ -22,7 +22,7 @@ import yaml
 from check_formal_public import CONFIG, GOAL, K, ROOT
 from meeting_game.runner import specs_from_config
 
-# Use the project's existing dynamic program without loading the batch 03 data.
+# Use the project dynamic program.
 sys.path.insert(0, str(ROOT / "claude_analysis"))
 import behavior_dp as dp
 
@@ -70,7 +70,6 @@ def logit(x, y, weights, ridge=0.0):
 
 
 def features(own, affected, total, tau):
-    # Same public feature set and reference categories as batch 03.
     tbin = np.searchsorted([1, 2, 4, 7, 11], np.maximum(1, tau))
     at_least_one = (own > 0)
     return np.stack([np.ones_like(own), *[np.minimum(own, 3) == j for j in (1, 2, 3)],

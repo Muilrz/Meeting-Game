@@ -1,8 +1,8 @@
 """Run an LLM experiment from a config: comprehension quiz, then episodes.
 
-    uv run python scripts/run_experiment.py --config configs/main_luna_en_v1.yaml --dry-run
-    uv run python scripts/run_experiment.py --config configs/main_luna_en_v1.yaml          # estimate only
-    uv run python scripts/run_experiment.py --config configs/main_luna_en_v1.yaml --yes    # spend money
+    uv run python scripts/run_experiment.py --config configs/or4ai_formal_public.yaml --dry-run
+    uv run python scripts/run_experiment.py --config configs/or4ai_formal_public.yaml          # estimate only
+    uv run python scripts/run_experiment.py --config configs/or4ai_formal_public.yaml --yes    # spend money
 
 --dry-run uses a scripted agent (no network, no cost) and writes under
 data/raw/dryrun/. A real run needs OPENAI_API_KEY in .env, prints the expected
