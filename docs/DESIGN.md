@@ -16,8 +16,6 @@
 
 ## 复现与再次采集
 
-以下命令在[独立复现包](https://github.com/Muilrz/Meeting-Game/archive/refs/heads/replication-540.zip)的解压目录中执行。使用完整仓库时，请按[仓库首页](../README.md)的命令核验。
-
 1. 首选根目录 README.md 的离线模式。它从归档重建真实输入、状态转移和统计结果。重新请求模型只用于开展独立重复研究。
 2. 在解压副本中执行以下命令，用脚本代理演练采集。演练离线运行，结果写入 `data/raw/dryrun`。
    
@@ -31,4 +29,3 @@
    uv run --frozen python scripts/run_experiment.py --config configs/or4ai_formal_private_k2.yaml --yes --pause-usd 1
    ```
 5. 独立采集后，按条件汇总新样本的轮数、产出、投票和状态分布，再比较估计区间。`reproduce.py` 按归档的局数、票数和参数值验证原始实验。重新采样时，同一外生路径保留局长与冲击，投票随模型采样、服务时段和模型版本变化。
-6. 单轮分配实验的采集程序为 `scripts/run_direct_v1.py`、`scripts/run_direct_boundary.py` 和 `scripts/run_direct_position.py`。题库、原始输出和编码见[数据字典](DATA_GUIDE.md)。运行 `python reproduce.py quick` 即可核对已有选择记录。
