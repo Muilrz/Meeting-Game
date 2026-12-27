@@ -53,6 +53,7 @@ def main():
     run('scripts/supplement.py','--verify',*(['--theory'] if args.mode=='full' else []))
     if args.mode!='quick':
         run('scripts/formal_synthesis.py','--verify',*(['--bootstrap'] if args.mode=='full' else []))
+        run('scripts/review_checks.py','--verify')
         run('-m','pytest','-q','tests','-p','no:cacheprovider')
     print('PASS:',args.mode,'(offline, no new model calls)')
 

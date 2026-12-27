@@ -4,10 +4,11 @@
 
 建议阅读顺序
 1. docs/TECHNICAL_ROUTE.pdf      2 页技术路线
-2. docs/TECHNICAL_REPORT.md      三个研究任务与核心结论（另附 9 页 PDF）
+2. docs/TECHNICAL_REPORT.md      三个研究任务与核心结论（另附 10 页 PDF）
 3. README.md                     环境安装和验证步骤（可用记事本打开）
 4. docs/DATA_GUIDE.md            报告、统计表、日志、代码对照
 5. docs/DESIGN.md                实验设计和独立采集说明
+6. docs/SUPPLEMENT.md           跨批次复核、结构调度对照和单轮分配结果
 
 在本文件所在目录打开终端，用 Python 3.12 执行
 python reproduce.py check
@@ -17,7 +18,7 @@ python reproduce.py quick
 python reproduce.py standard
 
 full 模式额外重估参数和重求均衡，耗时较长。
-上述四种模式均使用归档日志，无须大模型账号或 API 密钥。
+上述四种模式均使用归档日志和历史逐轮摘录，无须大模型账号或 API 密钥。
 只有重新采集模型回答才需要单独配置账号，可能产生费用。
 
 data/raw/ 保存全部 540 局博弈日志与 1,128 次独立选择记录。

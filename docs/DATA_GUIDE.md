@@ -10,6 +10,17 @@
 
 开篇实例为公开中性全票组的路径 2、第 27 轮。日志中 period=27、tau=10、issues=[1,0,0,2]，四票全赞成。第二和第三名成员的编号为 1 和 2。沿用 formal_synthesis.pivotal 的收益估计，用 response(fit, 4) 计算投票响应，按该状态索引提取个人收益差与团队收益差。对两名无积压成员，各自的个人收益差为 −1.10741，其余三人合计为 +4.32980，团队为 +3.22238。三项均按未舍入值计算。同一轮可能产生多张关键票。
 
+## 跨批关键票与调度复核
+
+[补充分析](SUPPLEMENT.md)说明独立分配、参数恢复、跨批投票及模型敏感性。新增表格见 [results/review/](../results/review/)，在已安装依赖的项目根目录运行 `python scripts/review_checks.py --verify`。
+
+| 表 | 字段与解读 |
+|---|---|
+| batch03_public_rounds.csv | 历史批次公开中性一票和全票的 3,752 个可投票轮。k、path、period、tau 定位轮次，x0 至 x3 为轮首积压，y0 至 y3 为同轮选票。仅用于历史复核 |
+| pivotal_batches.csv | formal_pooled 固定正式批次按门槛、三目标共用的策略。within_neutral 按批次和门槛分别拟合中性策略。区间按整局重抽，未跨批配对 |
+| bridge_coef.csv | 公开中性结构模型。b1、b4 由一票与全票联合估计，b2 单独校准。sensitivity 为 λ，peer 为 β，alpha 为 β/λ |
+| policy_bridge.csv | empirical 与 structural 分别来自经验与结构投票响应。K1、K2、K4、state、time 是每轮期望产出。增量使用同行 K2 为基准 |
+
 ## 从一条日志读起
 
 对应原始路径例子为 data/raw/or4ai_formal_private_k2_v1/K2-private/en_v1/ep0000.jsonl。每行一个 JSON 对象。公开目录为 or4ai_formal_public_v1，私有一票和全票为 or4ai_formal_private_v1。en_v1_self、en_v1、en_v1_team 依次为 S、N、T。PC、K2、PP 分别表示一、二、四票。文件序号 0000 至 0029 是配对单位。
