@@ -4,7 +4,11 @@
 
 **研究问题**　未指定团队目标时，AI 的协调行为是否体现出对队友收益的正向权重？当成员的行为和可用信息不同时，管理者应把叫停生产的权力交给谁，何时改变投票门槛？
 
-**技术报告**　[AI 团队何时应该开会？](docs/TECHNICAL_REPORT.md) · [PDF 版](docs/TECHNICAL_REPORT.pdf) · [技术路线](docs/TECHNICAL_ROUTE.pdf)
+**导师提交版（1229）**　[动态协作中的亲社会行为倾向与团队协调机制设计](https://github.com/Muilrz/Meeting-Game/blob/5b8a816ee84e3f0456e06a04c7cb7ec7c9158ccb/MeetingGame_Submission_1209/01_TECHNICAL_REPORT.md) · [下载提交内容](https://github.com/Muilrz/Meeting-Game/archive/5b8a816ee84e3f0456e06a04c7cb7ec7c9158ccb.zip) · [原件还原及校验说明](https://github.com/Muilrz/Meeting-Game/tree/f6d23908a4878a8eeccae1e11e120f80acc5c3b2)
+
+预答辩以此版为准。原包内目录名保留为 `MeetingGame_Submission_1209`。运行复现程序请使用下方独立复现包。
+
+**前版技术报告**　[AI 团队何时应该开会？](docs/TECHNICAL_REPORT.md) · [PDF 版](docs/TECHNICAL_REPORT.pdf) · [技术路线](docs/TECHNICAL_ROUTE.pdf)
 
 **实验复现**　[下载完整复现包](https://github.com/Muilrz/Meeting-Game/archive/refs/heads/replication-540.zip) · [复现步骤](replication/README.md) · [实验设计](docs/DESIGN.md) · [数据字典](docs/DATA_GUIDE.md) · [主结果](results/formal_synthesis/) · [辅助分析](results/supplement/)
 
@@ -22,7 +26,7 @@
 
 提交版只用 540 局正式实验。投票权重的跨任务适用性仍需检验。动态调度尚未在线实测。
 
-## 报告阅读顺序
+## 前版 PDF 阅读顺序
 
 - 第 1–4 页从关键票识别个人成本，再检查延续策略怎样影响结论。
 - 第 5–7 页比较加入队友收益前后的预测，并考察信息与目标指令下的行为权重。
